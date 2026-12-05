@@ -1,0 +1,194 @@
+---
+title: Builtin Macros
+description: Compiler macros for casts, sizes, memory, printing, panics and enums.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+A macro is written `@name(...)` and handled by the compiler. No import provides it and it cannot be redefined. Its arguments follow rules a function signature cannot express, such as a type in the first position or a literal format string.
+
+## Values and types
+
+| Macro | Result |
+|---|---|
+| `@as(T, expr)` | `T` |
+| `@sizeof(T)` | `usize` |
+| `@alignof(T)` | `usize` |
+| `@typename(T)` | `[]const char` |
+| `@uninit()` | the expected type |
+
+`@as` truncates a numeric cast to the target width, so `@as(u8, 300)` is `44`. Pointers and function values cast between each other. Casting an integer to an enum builds a variant without a payload, while the reverse cast and an integer to a payload enum are both rejected. [Enums](/functions-closures/enums/) has the full set of rules.
+
+`@sizeof` and `@alignof` return `usize` at runtime and `comptime_int` in comptime. `@typename(T)` gives the type name, and `@typename(typeof value)` reports the type inferred for a binding.
+
+```zn
+struct Point {
+  pub x: i32,
+  pub y: f64,
+}
+
+fn main() {
+  const byte: u8 = @as(u8, 300);
+
+  @println("{} {} {}", byte, @sizeof(Point), @alignof(Point));
+  @println("{} {}", @typename(i32), @typename(Point));
+}
+```
+
+```text
+44 16 8
+i32 Point
+```
+
+`@uninit()` produces a value of the expected type with uninitialized memory, so the annotation has to supply that type. Write every field before reading it, since a read of a field that was never written is undefined behavior. It covers cases a literal cannot express, such as a large array filled field by field.
+
+```zn
+struct Pair {
+  pub a: i32,
+  pub b: i32,
+}
+
+fn make() Pair {
+  let pair: Pair = @uninit();
+
+  pair.a = 1;
+  pair.b = 2;
+
+  return pair;
+}
+
+fn main() {
+  const pair = make();
+
+  @println("{} {}", pair.a, pair.b);
+}
+```
+
+## Memory
+
+`@memset` fills a byte buffer and `@memcpy` copies bytes into it. Both take a mutable destination, return `void` and are written as statements.
+
+| Macro | Destination | Source |
+|---|---|---|
+| `@memset(dest, byte)` | `[]u8`, `*[N]u8`, `[]char`, `*[N]char` | `u8` |
+| `@memcpy(dest, src)` | same | the same types, mutable or `const` |
+
+`u8` and `char` are one byte each, so strings copy without casts. Any other element type, or a `const` destination, reports `zeen::typechecker::invalid_memory_operand`. `&` on a `const` binding gives `*const T`, so the destination of `@memset` needs a `let`.
+
+A fixed-size destination has a known length, and a different source length is a compile error. With slices the lengths are compared in Debug builds, where a mismatch panics with `attempt to copy between buffers of different lengths`. Release skips the check and copies the destination length.
+
+<Aside type="caution" title="Overlapping buffers">
+  `@memcpy` is `memcpy`, not `memmove`. Overlapping buffers such as `@memcpy(buf[1..5], buf[0..4])` are undefined behavior. Shift inside one buffer with a temporary or a manual loop.
+</Aside>
+
+```zn
+fn fill(dest: []u8, byte: u8) {
+  @memset(dest, byte);
+}
+
+fn main() {
+  let buf: [8]u8 = {1, 2, 3, 4, 5, 6, 7, 8};
+  const src: [4]u8 = {9, 8, 7, 6};
+
+  @memset(&buf, 0);
+  @memcpy(buf[0..4], src[..]);
+  fill(buf[4..], 1);
+
+  @println("{:?}", buf);
+
+  let dst: [4]u8 = {0; 4};
+  @memcpy(&dst, &src);
+
+  @println("{:?}", dst);
+}
+```
+
+```text
+{9, 8, 7, 6, 1, 1, 1, 1}
+{9, 8, 7, 6}
+```
+
+## Printing
+
+| Macro | Result | Behavior |
+|---|---|---|
+| `@print(fmt, ...)` | `void` | writes to stdout |
+| `@println(fmt, ...)` | `void` | writes to stdout with a newline |
+| `@format(fmt, ...)` | `String` | builds a heap string |
+| `@dbg(expr)` | the value of `expr` | prints the source location and value in Debug |
+
+The format string has to be a literal, because every specifier is checked at compile time. `@dbg` prints nothing in Release and returns the value unchanged. [Printing and Formatting](/language-basics/printing-formatting/) covers the specifiers, width and the `Display` and `Debug` interfaces.
+
+## Panics
+
+| Macro | Result | Behavior |
+|---|---|---|
+| `@panic(fmt, ...)` | `never` | stops the program with a message |
+| `@unreachable()` | `never` | reports `entered unreachable code` |
+| `@todo()` | `never` | reports `not implemented yet` |
+
+`@panic` takes the same literal format string as `@println`. All three have the `never` type, so they fit in a branch that would otherwise need to return a value.
+
+## Enums
+
+| Macro | Result |
+|---|---|
+| `@enumTag(value)` | `u8` |
+| `@variantNames(T)` | `[N][]const char` |
+| `@variantCount(T)` | `comptime_int` |
+
+`@enumTag` returns the runtime tag of an enum value. `@variantNames` and `@variantCount` take the enum type and work on enums with payloads too. [Enums](/functions-closures/enums/) explains the tag representation.
+
+```zn
+enum Color {
+  red,
+  green,
+  blue,
+}
+
+fn main() {
+  @println("{} {}", @enumTag(Color.green), @variantCount(Color));
+  @println("{:?}", @variantNames(Color));
+}
+```
+
+```text
+1 3
+{"red", "green", "blue"}
+```
+
+## Compile-time macros
+
+A second group runs only inside comptime code: `@zeen_type`, `@zeen_expr`, `@zeen_decl`, `@emit`, `@fresh_name`, and the reflection macros `@fields`, `@variants`, `@typeInfo`, `@hasField`, `@fieldType`. Outside comptime they report `zeen::typechecker::unknown_macro`. [Compile Time Engine](/ownership-types/compile-time-engine/) covers the captures, `@emit` and the reflection records.
+
+## Macros Reference
+
+| Macro | Description |
+|---|---|
+| `@as(T, expr) T` | Casts `expr` to `T`, with numeric truncation and enum rules. |
+| `@sizeof(T) usize` | Size of `T` in bytes. |
+| `@alignof(T) usize` | Alignment of `T` in bytes. |
+| `@typename(T) []const char` | Type name as a string slice. |
+| `@uninit() T` | Uninitialized value of the expected type. |
+| `@print(fmt, ...) void` | Writes formatted text to stdout. |
+| `@println(fmt, ...) void` | Writes formatted text to stdout with a newline. |
+| `@format(fmt, ...) String` | Builds a formatted heap `String`. |
+| `@dbg(expr) T` | Prints `expr` in Debug and returns it unchanged. |
+| `@panic(fmt, ...) never` | Stops the program with a formatted message. |
+| `@unreachable() never` | Panics with `entered unreachable code`. |
+| `@todo() never` | Panics with `not implemented yet`. |
+| `@enumTag(value) u8` | Runtime tag of an enum value. |
+| `@variantNames(T) [N][]const char` | Names of all variants in an enum. |
+| `@variantCount(T) comptime_int` | Number of variants in an enum. |
+| `@memset(dest, byte) void` | Fills a byte buffer with one byte. |
+| `@memcpy(dest, src) void` | Copies bytes from `src` into `dest`. |
+| `@zeen_type(T) zeen_type` | Captures a type for comptime code. |
+| `@zeen_expr(expr) zeen_expr` | Captures an expression for comptime code. |
+| `@zeen_decl(decl) zeen_decl` | Captures a declaration for comptime code. |
+| `@emit(decl) void` | Emits a captured declaration into the module. |
+| `@fresh_name(prefix) comptime_str` | Unique name `prefix_N`. |
+| `@fields(T) [N]Field` | Field records of a struct. |
+| `@variants(T) [N]Variant` | Variant records of an enum. |
+| `@typeInfo(T) comptime_str` | `"struct"` or `"enum"`. |
+| `@hasField(T, name) bool` | Whether a struct has the named field. |
+| `@fieldType(T, name) zeen_type` | Type of a struct field. |
