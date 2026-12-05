@@ -66,6 +66,18 @@ let boxed: Box[i32] = .{ .value = 5 };
 
 `Box#[i32] { .value = 5 }` is the same thing without the annotation.
 
+## Const parameters
+
+A parameter can also carry a compile-time value, and the two kinds mix in one list:
+
+```zn
+struct Buffer[N: comptime_uint, T] {
+  pub data: [N]T,
+}
+```
+
+`N` is a const parameter and `T` is a type parameter. Const parameters size arrays, count loops and select specialized `implement` blocks. [Const Generics](/ownership-types/const-generics/) covers the kinds, argument forms and expressions in lengths.
+
 ## Monomorphization
 
 Generics produce a separate copy per concrete type. `Box[i32]` and `Box[f64]` are different types at runtime. A generic function is stamped per call site, so a fat parameter keeps its concrete storage.

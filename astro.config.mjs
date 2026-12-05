@@ -115,6 +115,7 @@ export default defineConfig({
 						{ label: 'Stack and Heap', slug: 'ownership-types/stack-and-heap' },
 						{ label: 'Move Semantics', slug: 'ownership-types/move-semantics' },
 						{ label: 'Generic Types', slug: 'ownership-types/generic-types' },
+						{ label: 'Const Generics', slug: 'ownership-types/const-generics' },
 						{ label: 'Iterators', slug: 'ownership-types/iterators' },
 						{ label: 'Compiler Interfaces', slug: 'ownership-types/compiler-interfaces' },
 						{ label: 'Compile Time Engine', slug: 'ownership-types/compile-time-engine' },

@@ -1,0 +1,213 @@
+---
+title: Const Generics
+description: Compile-time value parameters, array lengths and specialized implement blocks.
+---
+
+A generic parameter can be a value instead of a type. The value is fixed at compile time, so it can size an array, count a loop, or select an `implement` block. These are const generics.
+
+## Kinds
+
+A const parameter names its kind after the parameter:
+
+| Kind | Accepts | Runtime type |
+|---|---|---|
+| `comptime_uint` | Non-negative integers | `usize` |
+| `comptime_int` | Any integer | `isize` |
+| `comptime_bool` | `true`, `false` | `bool` |
+| `comptime_char` | Character literals | `char` |
+
+The runtime type applies where the parameter is used as a value. A `comptime_uint` parameter can be returned from a `usize` function, used as `for (i : N)`, or added to another integer.
+
+## Declarations
+
+Const and type parameters share one list:
+
+```zn
+struct Buffer[N: comptime_uint, T] {
+  pub data: [N]T,
+}
+
+fn zeros[N: comptime_uint]() [N]i32 {
+  return {0; N};
+}
+```
+
+An `implement` block carries the parameter in its header and uses it in the owner:
+
+```zn
+struct Buffer[N: comptime_uint, T] {
+  pub data: [N]T,
+}
+
+implement[N: comptime_uint, T] Buffer[N, T] {
+  pub fn fill(*self, value: T) {
+    for (i : N) {
+      self.data[i] = value;
+    }
+  }
+}
+```
+
+Enums take parameters the same way. The payload and the methods see the length:
+
+```zn
+enum Chunk[N: comptime_uint] {
+  empty,
+  bytes: [N]u8,
+
+  pub fn len(*const self) usize {
+    return switch (*self) {
+      .empty => 0,
+      .bytes(_payload) => N,
+    };
+  }
+}
+```
+
+`comptime_bool` and `comptime_char` work as flags and markers:
+
+```zn
+struct Flag[B: comptime_bool] {
+  pub name: []const char,
+}
+
+struct Marker[C: comptime_char] {
+  pub code: u32,
+}
+
+fn main() {
+  const on: Flag[true] = Flag#[true] { .name = "on" };
+  const m: Marker['x'] = Marker#['x'] { .code = 120 };
+
+  @println("{} {}", on.name, m.code);
+}
+```
+
+## Arguments
+
+A const argument goes in `#[...]` after the name, or in `[...]` in a type position:
+
+```zn
+const a: Buffer[4, u8] = Buffer#[4, u8] { .data = {0; 4} };
+```
+
+There are three ways to supply the value:
+
+| Form | Example |
+|---|---|
+| Explicit | `zeros#[8]()`, `Buffer#[4, u8] { ... }` |
+| From the expected type | `const a: [4]i32 = zeros();` |
+| From an argument | `total(values)` infers `N` from `[N]i32` |
+
+When nothing pins the value, the compiler reports `zeen::typechecker::cannot_infer_generic`.
+
+An argument can be an integer literal, `true` or `false`, a character literal, another const parameter of the same kind, a named `const` or `comptime` constant, a `comptime` function call, or arithmetic over those:
+
+```zn
+const WIDTH: usize = 2 + 1;
+
+comptime Scale = 2;
+
+comptime fn width() comptime_int {
+  return Scale + 1;
+}
+
+struct Grid[N: comptime_uint] {
+  pub data: [N]i32,
+}
+
+fn main() {
+  const a: Grid[WIDTH] = .{ .data = {1, 2, 3} };
+  const b: Grid[(WIDTH + 1)] = .{ .data = {4, 5, 6, 7} };
+  const c = Grid#[(WIDTH * 2)] { .data = {8, 9, 10, 11, 12, 13} };
+  const d: Grid[width()] = .{ .data = {1, 2, 3} };
+
+  @println("{} {} {} {}", a.data.len, b.data.len, c.data.len, d.data.len);
+}
+```
+
+An arithmetic expression in a value position needs parentheses: `Grid#[(WIDTH + 1)]`. A literal, a constant name and a function call work without them. In a type position the expression also goes in parentheses: `Grid[(WIDTH + 1)]`.
+
+Named constants must reduce to a literal during name resolution. One computed by a runtime function gives `zeen::resolver::non_literal_const_argument`.
+
+## Expressions in lengths
+
+An array length accepts `+`, `-`, `*`, `/` and `%` over const parameters and literals:
+
+```zn
+fn head[N: comptime_uint](values: [N + 1]i32) i32 {
+  return values[0] + values[N];
+}
+
+fn doubled[N: comptime_uint](values: [N]i32) [N * 2]i32 {
+  let out: [N * 2]i32 = @uninit();
+
+  for (i : N) {
+    out[i] = values[i];
+    out[i + N] = values[i] * 2;
+  }
+
+  return out;
+}
+
+fn main() {
+  const a: [5]i32 = {1, 2, 3, 4, 5};
+  @println("{}", head(a));
+
+  const b: [3]i32 = {1, 2, 3};
+  const c = doubled(b);
+  @println("{} {}", c[0], c[3]);
+}
+```
+
+The expression works in parameters, return types, struct fields and local annotations. `N` is inferred from both `[N]T` and `[N + 1]T`, so `head(a)` reads `N = 4`.
+
+The repeat count takes a parameter directly, `{0; N}`, but an expression in the count must be `i32`: `{0; @as(i32, N) + 1}`. For a length such as `[N + 1]T`, `@uninit()` or an element list is simpler than a repeat.
+
+## Implement blocks
+
+A generic block and a block for one concrete length live side by side. The concrete length wins:
+
+```zn
+struct Buffer[N: comptime_uint] {
+  pub data: [N]u8,
+}
+
+implement[N: comptime_uint] Buffer[N] {
+  pub fn label(*const self) []const char {
+    return "generic";
+  }
+}
+
+implement Buffer[4] {
+  pub fn label(*const self) []const char {
+    return "four";
+  }
+}
+```
+
+`Buffer#[3]` returns `generic` and `Buffer#[4]` returns `four`. The same ranking applies to `implement builtin` shapes:
+
+```zn
+implement[T, N: comptime_uint] builtin [N]T {
+  fn count(*const self) usize {
+    return N;
+  }
+}
+
+implement[T] builtin [4]T {
+  fn count(*const self) usize {
+    return 100;
+  }
+}
+```
+
+`[4]u8` uses the second block, and `[3]i32` uses the first.
+
+## Limits
+
+- `comptime_str` and comptime structs cannot be const parameters.
+- Interfaces and their `implement` blocks do not take const parameters.
+- A zero argument is rejected with `zeen::typechecker::zero_const_arg`, because `[0]T` has no runtime form.
+- An element list must match the length. `{1, 2, 3}` in `[N]u8` with `N = 4` reports `zeen::typechecker::const_array_length_mismatch`.
+- A length that goes negative, overflows or divides by zero after substitution reports `zeen::mir::invalid_array_length`.

@@ -157,9 +157,25 @@ fn main() {
 }
 ```
 
-The accepted shapes are `[]T`, `[]const T`, `[*]T`, `[*]const T` and an array with a positive literal length such as `[4]u8` or `[4]T`. Elements may themselves be shapes, so `[][3]T` and `[2][3]T` are valid targets. `const` is part of the shape: a block on `[]const T` does not match a `[]T` receiver, and the call reports the method as missing.
+The accepted shapes are `[]T`, `[]const T`, `[*]T`, `[*]const T` and an array with a positive length such as `[4]u8` or `[4]T`. Elements may themselves be shapes, so `[][3]T` and `[2][3]T` are valid targets. `const` is part of the shape: a block on `[]const T` does not match a `[]T` receiver, and the call reports the method as missing.
 
-The length has to be an integer literal above zero. `[0]u8`, `[1 + 1]u8` and a length parameter `[N]u8` all report a parser error that asks for a literal length, so a generic array keeps its concrete length. A pointer target such as `implement builtin *i32` is rejected too, since pointer transparency already lets a value method be called through `*i32`.
+The length can be a literal or a const parameter declared in the block header:
+
+```zn
+implement[T, N: comptime_uint] builtin [N]T {
+  fn count(*const self) usize {
+    return N;
+  }
+}
+
+implement[T] builtin [4]T {
+  fn count(*const self) usize {
+    return 100;
+  }
+}
+```
+
+A concrete length ranks above a const parameter, so `[4]u8` uses the second block and `[3]i32` uses the first. `[0]u8` is rejected because zero-length arrays have no runtime form, and an expression such as `[1 + 1]u8` is a parser error, so write the literal or a parameter. A pointer target such as `implement builtin *i32` is rejected too, since pointer transparency already lets a value method be called through `*i32`. [Const Generics](/ownership-types/const-generics/) covers the parameter kinds and argument forms.
 
 ## Overloads
 
