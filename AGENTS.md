@@ -58,9 +58,11 @@ Run `bun run build`, then `impeccable detect dist/<page>/index.html`; there is n
 
 ## Library pages
 
-`library/std` and `library/core` hold reference pages. A page lists what the module makes public: structures, enums, constants, interfaces and free functions that enter scope when the reader imports it. Explanation of a topic stays in the guide chapters, and a card links there when a reader needs it.
+`library/std` and `library/core` hold reference pages. A page lists what the module makes public: constants, structures, enums, interfaces and free functions that enter scope when the reader imports it. Explanation of a topic stays in the guide chapters, and a card links there when a reader needs it.
 
-Every page opens with the same header:
+Every page reads the same way.
+
+### Header
 
 ```mdx
 ---
@@ -74,29 +76,79 @@ import { Badge, Card } from '@astrojs/starlight/components';
 **Source:** [std/time.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/time.zn) <br/>
 ```
 
-The badge text is the import path. `Source` points at the file under `lib/std/src/` or `lib/core/` on GitHub.
+The badge text is the import path. `Source` points at the file under `lib/std/src/` or `lib/core/` on GitHub. For C index pages that span headers, point at the directory tree.
 
-After the header comes one of three openings:
+### Opening blockquote
 
-- Straight to `## Structures`, `## Enums`, `## Constants`, `## Interfaces` or `## Functions` when the module has nothing worth demonstrating (`core/reflection`).
-- A short paragraph and one `zn` example before the headings (`std/string`).
-- A `> **Usage Example**` blockquote holding one `zn` block (`std/testing`, `std/http`). Keep it to the smallest program that shows the module in use, and add a `text` block only when the output is not obvious.
+After the header comes one blockquote. It holds the module description, then an optional usage example:
 
-Headings are `##`, plural and sentence case: `## Structures`, `## Functions`, `## Ops`. One `Card` per public item. The title is the declared name with its generic parameters (`Option[T]`, `List[T]`). The card body opens with a one-sentence description, then `----`, then the declaration.
+```mdx
+> Durations, monotonic timestamps and thread sleep.
+>
+> **Usage Example**
+> ```zn
+> use std.time;
+>
+> fn main() {
+>   @println("{}", Time.now());
+> }
+> ```
+```
 
-Inside a card, each signature sits in its own `zn` block and keeps `pub`, parameter names and the return type. Group signatures under a bold label when a card has more than one category:
+The description comes from the module doc comment and stays one short paragraph. A usage example is the smallest program that shows the module in use, and it gets a `text` block inside the quote only when the output is not obvious. When the module needs no explanation or example, skip the blockquote and go straight to the first heading (`core/reflection`). Description and usage example always sit inside the blockquote, never as loose paragraphs or bare code blocks before the cards.
 
-- `**Fields:**` for struct fields, `**Variants:**` for enums, `**Constants:**` for values.
-- `**Constructors:**`, `**Named Constructors:**`, `**Getters:**`, `**Setters:**`, `**Methods:**`, `**Inspection:**`, `**Extraction:**`, `**Combinators:**` for methods. Domain groups such as `**Mutations:**` or `**Sorting:**` work when they describe the methods better.
+### Headings and order
+
+Use `##` plural sentence case headings: `## Constants`, `## Structures`, `## Enums`, `## Interfaces`, `## Functions`.
+
+1. `## Constants` goes first. There are few.
+2. `## Structures` and `## Enums` follow in order of importance or context. `Result` in `core` is always first because it owns the page. `std/http` puts `## Enums` before `## Structures` because `Method` is small and the reader should see it early.
+3. `## Interfaces` goes last. Interfaces usually live in a dedicated module such as `core/ops`.
+
+List only public items the reader interacts with.
+
+### Cards
+
+One `Card` per public item, under the matching heading. The title is the declared name with generic parameters (`Option[T]`, `FnOnce`). The body opens with a one-sentence description from the doc comment, then exactly one `----`, then the members:
+
+```mdx
+<Card title="Duration">
+  Seconds and nanoseconds span
+
+  ----
+
+  **Fields:**
+  ```zn
+  secs: u64,
+  nanos: u32,
+  ```
+
+  **Constructors:**
+  ```zn
+  pub fn from_secs(s: u64) Self;
+  ```
+  ```zn
+  pub fn from_millis(ms: u64) Self;
+  ```
+
+  **Getters:**
+  ```zn
+  pub fn as_secs(*const self) u64;
+  ```
+</Card>
+```
+
+- Fields come first, or `**Variants:**` for an enum, then the method groups.
+- Method groups are `**Constructors:**`, `**Getters:**`, `**Setters:**` and `**Methods:**`. Add a domain group such as `**Mutations:**`, `**Sorting:**`, `**Inspection:**`, `**Extraction:**` or `**Combinators:**` when it describes the methods better.
+- Every signature keeps `pub`, parameter names and the return type, and carries no body.
 - `----` before `**Interfaces:**`, then one line per interface as `core.ops` : `Copy`.
+- Omit a group the item does not have. Never leave a placeholder, and never repeat the `----` separator.
 
-Declarations carry no bodies. Follow the page you edit for trailing semicolons and other small details. Function-only modules can list signatures without cards under a `## Functions` heading (`std/testing`). Omit a `Fields` or `Methods` group when the item has none; do not leave a placeholder comment.
-
-Three page types vary from the type cards:
+### Exceptions
 
 - Builtin type pages (`std/primitives/*`) use `## Methods` and one card named after the type, such as `i32`.
 - C bindings group a double function and its `f` twin in one card titled by category (`std/math`).
-- Index pages that span several C headers (`std/c`) keep one heading per header and list the symbols in prose. Their `Source` points at the directory tree rather than a file.
+- Index pages that span several C headers (`std/c`) keep one heading per header and list the symbols in prose. Their `Source` points at the directory tree.
 
 Keep guide material out of a reference page. A concept that needs a paragraph belongs in a guide chapter, and the card links to that chapter.
 
