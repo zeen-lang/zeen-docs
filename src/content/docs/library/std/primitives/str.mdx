@@ -1,0 +1,276 @@
+---
+title: String slices
+description: Methods on []const char, []char and [N]char.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.primitives.str" variant="note" size="medium" /> <br/>
+**Source:** [std/primitives/str.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/primitives/str.zn) <br/>
+
+> String methods live on three builtin shapes: `[]const char` for reading, `[]char` for mutation, and `[N]char` for literals and fixed buffers. Methods that return a sub-slice point into the original bytes, and a trailing NUL is dropped when a fixed buffer came from a literal.
+>
+> **Usage Example**
+> ```zn
+> fn main() {
+>   const text: []const char = "  Hello, World  ";
+>
+>   @println("[{}]", text.trim());
+>   @println("{} {} {}", text.len(), text.find("World").unwrap(), text.starts_with("  He"));
+>
+>   let buf: [3]char = {'a', 'B', 'c'};
+>   let chars: []char = buf;
+>   chars.make_ascii_uppercase();
+>
+>   @println("[{}] {}", chars, chars.find("BC").unwrap());
+> }
+> ```
+>
+> ```text
+> [Hello, World]
+> 16 9 true
+> [ABC] 1
+> ```
+
+## Methods
+<Card title="[]const char">
+  Read-only string slice, the main string type
+
+  ----
+
+  **Access:**
+  ```zn
+  pub fn len(self) usize;
+  ```
+  ```zn
+  pub fn is_empty(self) bool;
+  ```
+  ```zn
+  pub fn get(self, index: usize) Option[char];
+  ```
+  ```zn
+  pub fn is_ascii(self) bool;
+  ```
+
+  **Search:**
+  ```zn
+  pub fn starts_with(self, prefix: []const char) bool;
+  ```
+  ```zn
+  pub fn ends_with(self, suffix: []const char) bool;
+  ```
+  ```zn
+  pub fn find(self, needle: []const char) Option[usize];
+  ```
+  ```zn
+  pub fn rfind(self, needle: []const char) Option[usize];
+  ```
+  ```zn
+  pub fn contains(self, needle: []const char) bool;
+  ```
+
+  **Trim:**
+  ```zn
+  pub fn strip_prefix(self, prefix: []const char) Option[[]const char];
+  ```
+  ```zn
+  pub fn strip_suffix(self, suffix: []const char) Option[[]const char];
+  ```
+  ```zn
+  pub fn trim_start_matches(self, value: char) []const char;
+  ```
+  ```zn
+  pub fn trim_end_matches(self, value: char) []const char;
+  ```
+  ```zn
+  pub fn trim_start(self) []const char;
+  ```
+  ```zn
+  pub fn trim_end(self) []const char;
+  ```
+  ```zn
+  pub fn trim(self) []const char;
+  ```
+
+  **Compare:**
+  ```zn
+  pub fn eq_ignore_ascii_case(self, other: []const char) bool;
+  ```
+
+  **Copy:**
+  ```zn
+  pub fn to_string(self) String;
+  ```
+  ```zn
+  pub fn to_ascii_uppercase(self) String;
+  ```
+  ```zn
+  pub fn to_ascii_lowercase(self) String;
+  ```
+  ```zn
+  pub fn repeat(self, times: usize) String;
+  ```
+</Card>
+
+<Card title="[]char">
+  Mutable string slice
+
+  ----
+
+  **Mutation:**
+  ```zn
+  pub fn as_str(self) []const char;
+  ```
+  ```zn
+  pub fn fill(*self, value: char);
+  ```
+  ```zn
+  pub fn make_ascii_uppercase(*self);
+  ```
+  ```zn
+  pub fn make_ascii_lowercase(*self);
+  ```
+
+  **Access:**
+  ```zn
+  pub fn len(*const self) usize;
+  ```
+  ```zn
+  pub fn is_empty(*const self) bool;
+  ```
+  ```zn
+  pub fn get(*const self, index: usize) Option[char];
+  ```
+  ```zn
+  pub fn is_ascii(*const self) bool;
+  ```
+
+  **Search:**
+  ```zn
+  pub fn starts_with(*const self, prefix: []const char) bool;
+  ```
+  ```zn
+  pub fn ends_with(*const self, suffix: []const char) bool;
+  ```
+  ```zn
+  pub fn find(*const self, needle: []const char) Option[usize];
+  ```
+  ```zn
+  pub fn rfind(*const self, needle: []const char) Option[usize];
+  ```
+  ```zn
+  pub fn contains(*const self, needle: []const char) bool;
+  ```
+
+  **Trim:**
+  ```zn
+  pub fn strip_prefix(*const self, prefix: []const char) Option[[]const char];
+  ```
+  ```zn
+  pub fn strip_suffix(*const self, suffix: []const char) Option[[]const char];
+  ```
+  ```zn
+  pub fn trim_start_matches(*const self, value: char) []const char;
+  ```
+  ```zn
+  pub fn trim_end_matches(*const self, value: char) []const char;
+  ```
+  ```zn
+  pub fn trim_start(*const self) []const char;
+  ```
+  ```zn
+  pub fn trim_end(*const self) []const char;
+  ```
+  ```zn
+  pub fn trim(*const self) []const char;
+  ```
+
+  **Compare:**
+  ```zn
+  pub fn eq_ignore_ascii_case(*const self, other: []const char) bool;
+  ```
+
+  **Copy:**
+  ```zn
+  pub fn to_string(*const self) String;
+  ```
+  ```zn
+  pub fn to_ascii_uppercase(*const self) String;
+  ```
+  ```zn
+  pub fn to_ascii_lowercase(*const self) String;
+  ```
+  ```zn
+  pub fn repeat(*const self, times: usize) String;
+  ```
+</Card>
+
+<Card title="[N]char">
+  Fixed char buffer or string literal, drops a trailing NUL while `.len` still counts it
+
+  ----
+
+  **Access:**
+  ```zn
+  pub fn as_str(*const self) []const char;
+  ```
+  ```zn
+  pub fn len(*const self) usize;
+  ```
+  ```zn
+  pub fn is_ascii(*const self) bool;
+  ```
+
+  **Search:**
+  ```zn
+  pub fn starts_with(*const self, prefix: []const char) bool;
+  ```
+  ```zn
+  pub fn ends_with(*const self, suffix: []const char) bool;
+  ```
+  ```zn
+  pub fn find(*const self, needle: []const char) Option[usize];
+  ```
+  ```zn
+  pub fn rfind(*const self, needle: []const char) Option[usize];
+  ```
+
+  **Trim:**
+  ```zn
+  pub fn strip_prefix(*const self, prefix: []const char) Option[[]const char];
+  ```
+  ```zn
+  pub fn strip_suffix(*const self, suffix: []const char) Option[[]const char];
+  ```
+  ```zn
+  pub fn trim_start_matches(*const self, value: char) []const char;
+  ```
+  ```zn
+  pub fn trim_end_matches(*const self, value: char) []const char;
+  ```
+  ```zn
+  pub fn trim_start(*const self) []const char;
+  ```
+  ```zn
+  pub fn trim_end(*const self) []const char;
+  ```
+  ```zn
+  pub fn trim(*const self) []const char;
+  ```
+
+  **Compare:**
+  ```zn
+  pub fn eq_ignore_ascii_case(*const self, other: []const char) bool;
+  ```
+
+  **Copy:**
+  ```zn
+  pub fn to_string(*const self) String;
+  ```
+  ```zn
+  pub fn to_ascii_uppercase(*const self) String;
+  ```
+  ```zn
+  pub fn to_ascii_lowercase(*const self) String;
+  ```
+</Card>

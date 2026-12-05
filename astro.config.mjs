@@ -178,6 +178,8 @@ export default defineConfig({
 									label: 'primitives/',
 									collapsed: true,
 									items: [
+										{ label: 'array', slug: 'library/std/primitives/array' },
+										{ label: 'str', slug: 'library/std/primitives/str' },
 										{ label: 'i8', slug: 'library/std/primitives/i8' },
 										{ label: 'i16', slug: 'library/std/primitives/i16' },
 										{ label: 'i32', slug: 'library/std/primitives/i32' },
