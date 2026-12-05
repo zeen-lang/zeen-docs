@@ -96,6 +96,11 @@ Both version fields follow semver: `1.4.2` is major, minor and patch, and a care
 | `flags` | Extra flags passed to the compiler |
 | `link` | Native libraries to link, repeated as `--link` |
 | `link-dir` | Native library search directories, relative to the package root, repeated as `--link-dir` |
+| `codegen-units` | LLVM codegen modules: a positive integer or `"auto"`, default `1` |
+
+`codegen-units = N` splits code generation into `N` LLVM modules that are compiled in parallel. `"auto"` picks `min(cores, functions / 16)`, with at least one unit, so a small program still builds as one. Zora checks the value before the build and rejects `0` and other strings with ``Field `[build].codegen-units` should be a positive integer or `auto` ``.
+
+The field affects binary builds only: `--emit obj`, `--emit ir`, `--check` and wasm always use one unit. More units speed up Release and grow the binary, because without ThinLTO the linker drops unused code instead of LLVM. Any manifest change, this field included, invalidates the build cache.
 
 ### `[dependencies]`
 
@@ -119,7 +124,7 @@ A `[build.<selector>.<value>]` sub-table overrides `[build]` on one platform. Se
 | `build.os` | `[build.os.linux]` |
 | `build.family` | `[build.family.unix]` |
 
-The override takes the same fields as `[build]`: `output`, `flags`, `link`, `link-dir`. First match wins, in this order: `target`, `arch`, `env`, `os`, `family`.
+The override takes the same fields as `[build]`: `output`, `flags`, `link`, `link-dir`, `codegen-units`. First match wins, in this order: `target`, `arch`, `env`, `os`, `family`.
 
 An override replaces `[build]` whole, with no merge, so repeat every field the platform needs. The manifest example repeats `raylib` on purpose: leaving it out of the `linux` or `windows` table drops the library.
 

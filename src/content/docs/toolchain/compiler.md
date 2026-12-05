@@ -22,6 +22,7 @@ The output path is a base name: the compiler appends the extension the target ne
 | `--link-dir <PATH>` | Add a library search directory, repeatable |
 | `--pkg <NAME=PATH>` | Map a package name to a source directory, repeatable |
 | `--small` | Prefer a smaller binary layout, without separate code segments on ELF |
+| `--codegen-units <N\|auto>` | Split LLVM codegen into `N` parallel units; `auto` sizes them by program size. Binary output only, default `1` |
 | `--check` | Run every check without code generation |
 | `--no-warns` | Silence compiler warnings |
 | `--no-color` | Turn off colored output and the box drawing characters |
