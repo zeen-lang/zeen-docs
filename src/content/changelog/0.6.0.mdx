@@ -1,0 +1,152 @@
+---
+version: 0.6.0
+date: 2026-12-05
+description: Const generics, a larger standard library and faster builds.
+---
+
+This release adds const generic parameters, automatic array to slice coercion, padded format strings and the `@memset` and `@memcpy` macros. The standard library grows a typed JSON decoder, an HTTP server and client, crypto primitives, new collections and a rewritten path API. Builds get faster through parallel codegen units.
+
+## Const generics
+
+A generic parameter can now be a compile-time value. The four kinds are `comptime_uint`, `comptime_int`, `comptime_bool` and `comptime_char`, and they size arrays, count loops and pick `implement` blocks:
+
+```zn
+struct Buffer[N: comptime_uint] {
+  pub data: [N]u8,
+}
+
+fn zeros[N: comptime_uint]() [N]i32 {
+  return {0; N};
+}
+
+fn main() {
+  const a: [4]i32 = zeros();
+  const b = zeros#[8]();
+  const buf: Buffer[4] = Buffer#[4] { .data = {1, 2, 3, 4} };
+
+  @println("{} {} {}", a.len, b.len, buf.data.len);
+}
+```
+
+Arguments come from `#[...]`, from the expected type or from a parameter. Array lengths accept expressions such as `[N + 1]T` and `[N * 2]T`, `implement builtin [N]T` works, and a block for a concrete length wins over the generic one. [Const Generics](/ownership-types/const-generics/) covers the details.
+
+## Arrays and slices
+
+An array converts to a slice wherever a slice is expected, without `[..]`:
+
+```zn
+fn total(values: []const i32) i32 {
+  let sum: i32 = 0;
+
+  for (v : values) {
+    sum = sum + v;
+  }
+
+  return sum;
+}
+
+fn main() {
+  const a: [3]i32 = {1, 2, 3};
+
+  @println("{} {}", total(a), total({7, 8}));
+}
+```
+
+The view points into the array, so writes through `[]T` change it, and returning a slice of a local array stays an `escaping_borrow`. Fixed arrays support element-wise arithmetic (`a + b`), and `[N]T` satisfies `Copy` when its element does. [Arrays, Slices and Ranges](/language-basics/arrays-slices-ranges/) has the new rules.
+
+## Format strings
+
+Format specifiers accept width, alignment, zero padding and hex case:
+
+| Format | Output for `42` |
+|---|---|
+| `{:8}` | `      42` |
+| `{:<8}` | `42      ` |
+| `{:08}` | `00000042` |
+| `{:08x}` | `0000002a` |
+
+Width applies to integers, floats, `bool`, `char` and strings. Centering is not supported, and a type with its own `Display` ignores the width. [Printing and Formatting](/language-basics/printing-formatting/) lists the combinations.
+
+## Memory macros
+
+`@memset` and `@memcpy` write into byte buffers without C calls:
+
+```zn
+fn main() {
+  let buf: [8]u8 = {1, 2, 3, 4, 5, 6, 7, 8};
+  let src: [4]u8 = {9, 8, 7, 6};
+
+  @memset(&buf, 0);
+  @memcpy(buf[0..4], src[..]);
+
+  @println("{:?}", buf);
+}
+```
+
+Both accept `[]u8`, `*[N]u8`, `[]char` and `*[N]char`. A const destination is rejected, known lengths are checked at compile time, and slice lengths are checked in Debug only. [Builtin Macros](/language-basics/macros-builtin/) covers the rules, including the overlap warning for `@memcpy`.
+
+## Faster builds
+
+`--codegen-units N` splits LLVM code generation into parallel modules, and `codegen-units` in `Zora.toml` passes it through the package manager. `"auto"` sizes the split by program size. Release binaries are stripped by default, `--strip` and `--small` control the output, and `--timings` prints per-stage timings. [Compiler](/toolchain/compiler/) and [Package Manager](/toolchain/package-manager/) document the flags and the manifest field.
+
+## Standard library
+
+`std.math` is now a `Math[T]` namespace with 44 float methods per type, integer helpers and generic `min`, `max`, `clamp` and `abs`. A new `Float` interface brings the same operations to generic code. The old free functions are gone, so existing code needs the mechanical rename in the breaking changes below. [Math](/library/std/math/) has the full tables.
+
+`std.json` decodes into a struct through the `JsonDecode` interface:
+
+```zn
+use std.json;
+use std.string;
+
+struct Person {
+  pub name: String,
+  pub age: i32,
+}
+
+implement JsonDecode : Person {
+  fn decode_json(value: *const JsonValue) Result[Person, JsonError] {
+    const name = String.decode_json(value.get("name").unwrap())?;
+    const age = i32.decode_json(value.get("age").unwrap())?;
+
+    return Result.Ok(Person { .name = name, .age = age });
+  }
+}
+
+fn main() {
+  const text = String.from("{\"name\":\"Ada\",\"age\":36}");
+  const person = Json.decode#[Person](text.slice(..)).unwrap();
+
+  @println("{} is {}", person.name, person.age);
+}
+```
+
+`std.http` gains a server and a client. `HttpServer.bind`, `read_request`, `Request`, `Response.ok` and `send` cover a small handler, while `Client` sends requests. The server handles one connection at a time and supports `http://` only.
+
+The library also adds array and string methods on primitives, `Path` and `PathBuf`, read, write and seek interfaces, `Weak`, `Secret[T]`, thread sleep, new testing assertions, environment helpers, more iterator adapters, owning map and set iterators, `deque`, `heap`, `bitset`, `btree`, `cell`, `encoding`, `hash`, `rand`, `fmt`, `ffi`, `url`, `uuid`, `compress`, `dynlib` and a crypto suite with hashes, HMAC, AEAD ciphers and key derivation.
+
+## Diagnostics
+
+The diagnostics reference drops `zeen::typechecker::implicit_array_to_slice`, because the coercion is automatic. It adds six const generic codes and `zeen::typechecker::invalid_memory_operand` for `@memset` and `@memcpy`. [Diagnostics](/diagnostics/) lists every code.
+
+## Breaking changes
+
+- `std.math` free functions are removed. Use `Math.min`, `Math.max`, `Math.clamp`, `Math.lerp`, `Math.gcd`, `Math.lcm`, `Math.is_nan` and `Math.is_inf`, with `Math.lerp` replacing both `lerp` and `lerpf`.
+- `std.path` is built around `Path` and `PathBuf` instead of the old free functions.
+- File, stream and pipe APIs in `std.io` sit on the `Read`, `Write` and `Seek` interfaces.
+- `std.strconv` moved into `std.fmt`, and base64, FNV and the random generator moved out of `std.crypto`.
+- `Pair` in `core.iter` is renamed to `IterPair`.
+- `&` on a `const` binding now gives `*const T`, so writing through it is rejected. Use `let` for a mutable place.
+
+## Fixes
+
+- Arrays and slices index correctly through pointers.
+- Borrows stay tracked through casts and pointer references.
+- Constant arithmetic keeps the result width instead of widening.
+- Sub-slices of slice parameters can be returned.
+- LSP diagnostics refresh from open buffers, const generics are supported, memory macros get hover docs, and semantic highlighting covers use paths and struct init fields.
+- The Windows standard library check passes, with winsock and ucrt linked where needed.
+
+## Full changelog
+
+https://github.com/zeen-lang/zeen/compare/v0.5.0...v0.6.0
