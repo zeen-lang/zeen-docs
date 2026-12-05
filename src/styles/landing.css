@@ -675,7 +675,26 @@
 }
 
 [data-has-hero] .zn-flow .zn-window {
+	position: relative;
 	border-color: var(--zn-hairline-strong);
+}
+
+[data-has-hero] .zn-flow .zn-icon-btn {
+	position: absolute;
+	top: 4px;
+	right: 4px;
+	width: 28px;
+	height: 28px;
+	margin: 0;
+}
+
+[data-has-hero] .zn-flow .zn-icon-btn svg {
+	width: 16px;
+	height: 16px;
+}
+
+[data-has-hero] .zn-flow .zn-code {
+	padding-right: 40px;
 }
 
 [data-has-hero] .zn-flow__panes {

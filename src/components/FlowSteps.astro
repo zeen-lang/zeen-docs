@@ -1,4 +1,5 @@
 ---
+import CopyButton from './CopyButton.astro';
 import { highlightZeen } from '../lib/highlight';
 import runPoster from '../assets/run-poster.jpg';
 import runVideo from '../assets/run.mp4';
@@ -73,7 +74,8 @@ const lines = await highlightZeen(program);
 
 				<div class="zn-flow__panes">
 					<figure class="zn-window">
-						<pre class="zn-code zn-flow__term" tabindex="0"><code><span class="zn-flow__prompt">$</span> <span class="zn-flow__cmd">zora new example</span>
+						<CopyButton target="#flow-start-command" label="Copy command" />
+						<pre class="zn-code zn-flow__term" id="flow-start-command" data-code="zora new example" tabindex="0"><code><span class="zn-flow__prompt">$</span> <span class="zn-flow__cmd">zora new example</span>
 <span class="zn-flow__ok">Creating</span> new lockfile Zora.lock
 <span class="zn-flow__ok">Created</span> new binary package example (in /home/mealet)</code></pre>
 					</figure>
@@ -89,7 +91,8 @@ const lines = await highlightZeen(program);
 
 				<div class="zn-flow__panes">
 					<figure class="zn-window">
-						<pre class="zn-code zn-flow__term" tabindex="0"><code><span class="zn-flow__prompt">$</span> <span class="zn-flow__cmd">zora add https://github.com/mealet/zaylib</span>
+						<CopyButton target="#flow-add-command" label="Copy command" />
+						<pre class="zn-code zn-flow__term" id="flow-add-command" data-code="zora add https://github.com/mealet/zaylib" tabindex="0"><code><span class="zn-flow__prompt">$</span> <span class="zn-flow__cmd">zora add https://github.com/mealet/zaylib</span>
 <span class="zn-flow__ok">Added</span> dependency zaylib v0.1.0 to the project</code></pre>
 					</figure>
 				</div>
@@ -105,7 +108,8 @@ const lines = await highlightZeen(program);
 				<div class="zn-flow__panes">
 					<figure class="zn-window">
 						<div class="zn-window__bar"><span class="zn-flow__file">src/main.zn</span></div>
-						<pre class="zn-code" tabindex="0"><code>{lines.map((line) => (
+						<CopyButton target="#flow-program" label="Copy code" />
+						<pre class="zn-code" id="flow-program" data-code={program} tabindex="0"><code>{lines.map((line) => (
 							<span class="l">{line.map((token) => (
 								token.style ? <span style={token.style}>{token.content}</span> : token.content
 							))}</span>
@@ -123,7 +127,8 @@ const lines = await highlightZeen(program);
 
 				<div class="zn-flow__panes">
 					<figure class="zn-window">
-						<pre class="zn-code zn-flow__term" tabindex="0"><code><span class="zn-flow__prompt">$</span> <span class="zn-flow__cmd">zora run --release</span></code></pre>
+						<CopyButton target="#flow-run-command" label="Copy command" />
+						<pre class="zn-code zn-flow__term" id="flow-run-command" data-code="zora run --release" tabindex="0"><code><span class="zn-flow__prompt">$</span> <span class="zn-flow__cmd">zora run --release</span></code></pre>
 					</figure>
 
 					<figure class="zn-window">
