@@ -1,0 +1,26 @@
+---
+title: Base64
+description: RFC 4648 base64 encoding and decoding.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.encoding.base64" variant="note" size="medium" /> <br/>
+**Source:** [std/encoding/base64.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/encoding/base64.zn) <br/>
+
+> Standard and URL-safe base64.
+
+## Structures
+<Card title="Base64">
+  RFC 4648 base64 codec
+
+  ----
+
+  **Methods:**
+  ```zn
+  pub fn encode(data: []const char) String;
+  pub fn encode_url(data: []const char) String;
+  pub fn decode(data: []const char) Option[String];
+  pub fn decode_url(data: []const char) Option[String];
+  ```
+</Card>

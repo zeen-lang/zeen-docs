@@ -1,0 +1,75 @@
+---
+title: BTree
+description: Sorted map and set.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.collections.btree" variant="note" size="medium" /> <br/>
+**Source:** [std/collections/btree.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/collections/btree.zn) <br/>
+
+> Sorted map and set.
+
+## Structures
+<Card title="BTreeMap[K: Ord, V]">
+  Sorted map keyed by ordered keys
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new() Self;
+  ```
+
+  **Getters:**
+  ```zn
+  pub fn len(*const self) usize;
+  pub fn is_empty(*const self) bool;
+  pub fn contains_key(*const self, key: *const K) bool;
+  pub fn get(*const self, key: *const K) Option[*V];
+  pub fn get_mut(*self, key: *const K) Option[*V];
+  ```
+
+  **Mutations:**
+  ```zn
+  pub fn insert(*self, key: K, value: V) Option[V];
+  pub fn remove(*self, key: *const K) Option[V];
+  pub fn clear(*self);
+  ```
+
+  **Iteration:**
+  ```zn
+  pub fn keys(*const self) ListIter[K];
+  pub fn values(*const self) ListIter[V];
+  ```
+</Card>
+
+<Card title="BTreeSet[T: Ord]">
+  Sorted set of ordered values
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new() Self;
+  ```
+
+  **Getters:**
+  ```zn
+  pub fn len(*const self) usize;
+  pub fn is_empty(*const self) bool;
+  pub fn contains(*const self, value: *const T) bool;
+  ```
+
+  **Mutations:**
+  ```zn
+  pub fn insert(*self, value: T) bool;
+  pub fn remove(*self, value: *const T) bool;
+  pub fn clear(*self);
+  ```
+
+  **Iteration:**
+  ```zn
+  pub fn iter(*const self) ListIter[T];
+  ```
+</Card>

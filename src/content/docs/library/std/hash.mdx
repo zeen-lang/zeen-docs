@@ -1,0 +1,72 @@
+---
+title: Hash
+description: Non-cryptographic hash functions.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.hash" variant="note" size="medium" /> <br/>
+**Source:** [std/hash.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/hash.zn) <br/>
+
+> Non-cryptographic hash functions.
+
+## Structures
+<Card title="Fnv1a64">
+  64-bit FNV-1a
+
+  ----
+
+  ```zn
+  pub fn hash(data: []const char) u64;
+  ```
+</Card>
+
+<Card title="Fnv1a32">
+  32-bit FNV-1a
+
+  ----
+
+  ```zn
+  pub fn hash(data: []const char) u32;
+  ```
+</Card>
+
+<Card title="Crc32">
+  CRC-32 (IEEE 802.3)
+
+  ----
+
+  ```zn
+  pub fn hash(data: []const char) u32;
+  ```
+</Card>
+
+<Card title="Crc64">
+  CRC-64/XZ (ECMA-182)
+
+  ----
+
+  ```zn
+  pub fn hash(data: []const char) u64;
+  ```
+</Card>
+
+<Card title="XxHash64">
+  XXH64
+
+  ----
+
+  ```zn
+  pub fn hash(data: []const char) u64;
+  ```
+</Card>
+
+<Card title="SipHash64">
+  SipHash-2-4 with a 128-bit key
+
+  ----
+
+  ```zn
+  pub fn hash(key: [2]u64, data: []const char) u64;
+  ```
+</Card>

@@ -1,0 +1,107 @@
+---
+title: Slice
+description: Methods on []T and slice iterators.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.primitives.slice" variant="note" size="medium" /> <br/>
+**Source:** [std/primitives/slice.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/primitives/slice.zn) <br/>
+
+> **Usage Example**
+> ```zn
+> fn main() {
+>   let a: [6]i32 = {3, 1, 2, 6, 4, 5};
+>   let s: []i32 = a;
+>
+>   s.sort();
+>
+>   @println("{:?}", s);
+>   @println("{} {}", s.contains(4), s.position(2).unwrap());
+> }
+> ```
+
+## Methods
+<Card title="[]T">
+  Methods on a mutable slice
+
+  ----
+
+  **In-place:**
+  ```zn
+  pub fn swap(*self, a: usize, b: usize);
+  pub fn reverse(*self);
+  pub fn sort[T: Ord](*self);
+  pub fn sort_by(*self, compare: fn(*const T, *const T) Ordering);
+  ```
+
+  **Access (`T: Copy`):**
+  ```zn
+  pub fn is_empty(*const self) bool;
+  pub fn first(*const self) Option[*const T];
+  pub fn last(*const self) Option[*const T];
+  pub fn get(*const self, index: usize) Option[*const T];
+  pub fn get_mut(*self, index: usize) Option[*T];
+  ```
+
+  **Transformation (`T: Copy`):**
+  ```zn
+  pub fn fill(*self, value: T);
+  pub fn copy_from_slice(*self, src: []const T);
+  ```
+
+  **Search:**
+  ```zn
+  pub fn starts_with(*const self, prefix: []const T) bool;
+  pub fn ends_with(*const self, suffix: []const T) bool;
+  ```
+
+  **Compare (`T: Eq`):**
+  ```zn
+  pub fn eql(*const self, other: []const T) bool;
+  ```
+
+  **Search (`T: Copy + Eq`):**
+  ```zn
+  pub fn position(*const self, value: T) Option[usize];
+  pub fn contains(*const self, value: T) bool;
+  pub fn binary_search[T: Ord](*const self, value: *const T) Option[usize];
+  ```
+
+  **View:**
+  ```zn
+  pub fn split_at(*self, index: usize) Split[T];
+  pub fn windows(*self, size: usize) Windows[T];
+  pub fn chunks(*self, size: usize) Chunks[T];
+  ```
+</Card>
+
+<Card title="Split[T]">
+  Left and right parts of a split
+
+  ----
+
+  **Fields:**
+  ```zn
+  pub left: []T,
+  pub right: []T,
+  ```
+</Card>
+
+<Card title="Windows[T]">
+  Overlapping windows over a slice
+
+  ----
+
+  **Interfaces:**
+  - `core.iter` : `Iterator` (`Item = []T`)
+</Card>
+
+<Card title="Chunks[T]">
+  Non-overlapping chunks of a slice
+
+  ----
+
+  **Interfaces:**
+  - `core.iter` : `Iterator` (`Item = []T`)
+</Card>

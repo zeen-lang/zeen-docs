@@ -1,64 +1,60 @@
 ---
 title: Rand
-description: Pseudo random generators, global and owned.
+description: Deterministic and seeded random numbers.
 ---
 
 import { Badge, Card } from '@astrojs/starlight/components';
 
-**Module:** <Badge text="std.crypto.rand" variant="note" size="medium" /> <br/>
-**Source:** [std/crypto/rand.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/crypto/rand.zn) <br/>
+**Module:** <Badge text="std.rand" variant="note" size="medium" /> <br/>
+**Source:** [std/rand.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/rand.zn) <br/>
 
+> Deterministic and seeded random numbers.
+>
 > **Usage Example**
 > ```zn
-> use std.crypto.rand;
+> use std.rand;
 >
 > fn main() {
->   Rand.seed(1234);
->   @println("{}", Rand.below(100));
+>   Rand.seed(42);
 >
->   let rng = Rng.from_seed(7);
->   @println("{}", rng.range(1, 7));
+>   let rng: Rng = Rng.from_seed(7);
+>
+>   @println("{} {}", Rand.next_u32(), Rand.below(10));
+>   @println("{} {}", rng.next_u32(), rng.range(1, 100));
 > }
 > ```
 
 ## Structures
 <Card title="Rand">
-  Global pseudo random generator
+  Global generator over C `rand`
 
   ----
 
   **Methods:**
   ```zn
   pub fn seed(seed: u32);
-  ```
-  ```zn
   pub fn next_u32() u32;
-  ```
-  ```zn
   pub fn below(upper: u32) u32;
   ```
+
 </Card>
 
 <Card title="Rng">
-  Owned pseudo random generator
+  Seeded generator with its own state
 
   ----
 
   **Constructors:**
   ```zn
   pub fn new() Self;
-  ```
-  ```zn
   pub fn from_seed(seed: u64) Self;
   ```
+
   **Methods:**
   ```zn
   pub fn next_u64(*self) u64;
-  ```
-  ```zn
   pub fn next_u32(*self) u32;
-  ```
-  ```zn
   pub fn range(*self, from: u32, to: u32) u32;
   ```
+
 </Card>

@@ -1,0 +1,24 @@
+---
+title: Deflate
+description: Raw DEFLATE compression.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.compress.deflate" variant="note" size="medium" /> <br/>
+**Source:** [std/compress/deflate.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/compress/deflate.zn) <br/>
+
+> Raw DEFLATE streams.
+
+## Structures
+<Card title="Deflate">
+  Raw DEFLATE codec
+
+  ----
+
+  **Methods:**
+  ```zn
+  pub fn compress[T](data: []const T) List[u8];
+  pub fn decompress(data: []const u8) Option[List[u8]];
+  ```
+</Card>

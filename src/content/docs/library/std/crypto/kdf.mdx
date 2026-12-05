@@ -1,0 +1,42 @@
+---
+title: Kdf
+description: HKDF, PBKDF2 and scrypt key derivation.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.crypto.kdf" variant="note" size="medium" /> <br/>
+**Source:** [std/crypto/kdf.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/crypto/kdf.zn) <br/>
+
+> Key derivation functions.
+
+## Functions
+<Card title="hkdf_sha256">
+  HKDF with SHA-256
+
+  ----
+
+  ```zn
+  pub fn hkdf_sha256(salt: []const char, ikm: []const char, info: []const char, out: []char) void;
+  ```
+</Card>
+
+<Card title="pbkdf2_sha256">
+  PBKDF2 with SHA-256
+
+  ----
+
+  ```zn
+  pub fn pbkdf2_sha256(password: []const char, salt: []const char, iterations: u32, out: []char) void;
+  ```
+</Card>
+
+<Card title="scrypt">
+  scrypt key derivation
+
+  ----
+
+  ```zn
+  pub fn scrypt(password: []const char, salt: []const char, n: u32, r: u32, p: u32, out: []char) void;
+  ```
+</Card>

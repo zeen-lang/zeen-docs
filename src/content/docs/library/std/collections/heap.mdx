@@ -1,0 +1,53 @@
+---
+title: Heap
+description: Binary max-heap.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.collections.heap" variant="note" size="medium" /> <br/>
+**Source:** [std/collections/heap.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/collections/heap.zn) <br/>
+
+> Max-heap over ordered items.
+
+## Structures
+<Card title="BinaryHeap[T: Ord]">
+  Max-heap over ordered items
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new() Self;
+  ```
+
+  **Getters:**
+  ```zn
+  pub fn len(*const self) usize;
+  pub fn is_empty(*const self) bool;
+  pub fn peek(*const self) Option[*T];
+  ```
+
+  **Mutations:**
+  ```zn
+  pub fn push(*self, value: T);
+  pub fn pop(*self) Option[T];
+  pub fn clear(*self);
+  ```
+</Card>
+
+<Card title="Reverse[T: Ord]">
+  Reverses the ordering of `T`
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new(value: T) Self;
+  ```
+
+  **Getters:**
+  ```zn
+  pub fn into_inner(self) T;
+  ```
+</Card>

@@ -1,6 +1,6 @@
 ---
 title: Sha256
-description: SHA-256 digest as a hex string.
+description: SHA-224 and SHA-256 digests.
 ---
 
 import { Badge, Card } from '@astrojs/starlight/components';
@@ -19,12 +19,47 @@ import { Badge, Card } from '@astrojs/starlight/components';
 
 ## Structures
 <Card title="Sha256">
-  SHA-256 digest
+  SHA-256 hasher
 
   ----
 
+  **Constructors:**
+  ```zn
+  pub fn new() Self;
+  ```
+
   **Methods:**
   ```zn
+  pub fn digest(data: []const char) [32]char;
   pub fn hexdigest(data: []const char) String;
+  pub fn update(*self, data: []const char);
+  pub fn finalize(*self) [32]char;
+  pub fn reset(*self);
   ```
+
+  **Interfaces:**
+  - `std.crypto.hash` : `Digest`
+</Card>
+
+<Card title="Sha224">
+  SHA-224 hasher
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new() Self;
+  ```
+
+  **Methods:**
+  ```zn
+  pub fn digest(data: []const char) [28]char;
+  pub fn hexdigest(data: []const char) String;
+  pub fn update(*self, data: []const char);
+  pub fn finalize(*self) [28]char;
+  pub fn reset(*self);
+  ```
+
+  **Interfaces:**
+  - `std.crypto.hash` : `Digest`
 </Card>

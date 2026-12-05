@@ -1,0 +1,37 @@
+---
+title: BitSet
+description: Growable set of bits.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.collections.bitset" variant="note" size="medium" /> <br/>
+**Source:** [std/collections/bitset.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/collections/bitset.zn) <br/>
+
+> Growable set of bits.
+
+## Structures
+<Card title="BitSet">
+  Growable set of bits
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new() Self;
+  ```
+
+  **Getters:**
+  ```zn
+  pub fn len(*const self) usize;
+  pub fn is_empty(*const self) bool;
+  pub fn contains(*const self, index: usize) bool;
+  ```
+
+  **Mutations:**
+  ```zn
+  pub fn insert(*self, index: usize) bool;
+  pub fn remove(*self, index: usize) bool;
+  pub fn clear(*self);
+  ```
+</Card>

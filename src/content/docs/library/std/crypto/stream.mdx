@@ -1,0 +1,56 @@
+---
+title: Stream
+description: ChaCha20 and Salsa20 stream ciphers.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.crypto.stream" variant="note" size="medium" /> <br/>
+**Source:** [std/crypto/stream.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/crypto/stream.zn) <br/>
+
+> ChaCha20 and Salsa20 stream cipher helpers.
+
+## Structures
+<Card title="ChaCha20">
+  ChaCha20 keystream
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new(key: []const char, nonce: []const char, counter: u32) Self;
+  ```
+
+  **Methods:**
+  ```zn
+  pub fn apply_keystream(*self, data: []char);
+  ```
+</Card>
+
+<Card title="Salsa20">
+  Salsa20 keystream
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new(key: []const char, nonce: []const char) Self;
+  ```
+
+  **Methods:**
+  ```zn
+  pub fn apply_keystream(*self, data: []char);
+  ```
+</Card>
+
+## Functions
+<Card title="salsa20_8">
+  Salsa20 core block
+
+  ----
+
+  ```zn
+  pub fn salsa20_8(block: []char);
+  pub fn hchacha20(key: []const char, nonce: []const char) [32]char;
+  ```
+</Card>

@@ -1,0 +1,142 @@
+---
+title: Sha3
+description: SHA-3 and SHAKE digests.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.crypto.sha3" variant="note" size="medium" /> <br/>
+**Source:** [std/crypto/sha3.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/crypto/sha3.zn) <br/>
+
+> SHA-3 and SHAKE hashers.
+
+## Structures
+<Card title="Sha3_224">
+  SHA3-224 hasher
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new() Self;
+  ```
+
+  **Methods:**
+  ```zn
+  pub fn digest(data: []const char) [28]char;
+  pub fn hexdigest(data: []const char) String;
+  pub fn update(*self, data: []const char);
+  pub fn finalize(*self) [28]char;
+  pub fn reset(*self);
+  ```
+
+  **Interfaces:**
+  - `std.crypto.hash` : `Digest`
+</Card>
+
+<Card title="Sha3_256">
+  SHA3-256 hasher
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new() Self;
+  ```
+
+  **Methods:**
+  ```zn
+  pub fn digest(data: []const char) [32]char;
+  pub fn hexdigest(data: []const char) String;
+  pub fn update(*self, data: []const char);
+  pub fn finalize(*self) [32]char;
+  pub fn reset(*self);
+  ```
+
+  **Interfaces:**
+  - `std.crypto.hash` : `Digest`
+</Card>
+
+<Card title="Sha3_384">
+  SHA3-384 hasher
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new() Self;
+  ```
+
+  **Methods:**
+  ```zn
+  pub fn digest(data: []const char) [48]char;
+  pub fn hexdigest(data: []const char) String;
+  pub fn update(*self, data: []const char);
+  pub fn finalize(*self) [48]char;
+  pub fn reset(*self);
+  ```
+
+  **Interfaces:**
+  - `std.crypto.hash` : `Digest`
+</Card>
+
+<Card title="Sha3_512">
+  SHA3-512 hasher
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new() Self;
+  ```
+
+  **Methods:**
+  ```zn
+  pub fn digest(data: []const char) [64]char;
+  pub fn hexdigest(data: []const char) String;
+  pub fn update(*self, data: []const char);
+  pub fn finalize(*self) [64]char;
+  pub fn reset(*self);
+  ```
+
+  **Interfaces:**
+  - `std.crypto.hash` : `Digest`
+</Card>
+
+<Card title="Shake128">
+  SHAKE128 extendable output
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new() Self;
+  ```
+
+  **Methods:**
+  ```zn
+  pub fn absorb(*self, data: []const char);
+  pub fn squeeze(*self, out: []char);
+  pub fn reset(*self);
+  pub fn hash(data: []const char, out: []char);
+  ```
+</Card>
+
+<Card title="Shake256">
+  SHAKE256 extendable output
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new() Self;
+  ```
+
+  **Methods:**
+  ```zn
+  pub fn absorb(*self, data: []const char);
+  pub fn squeeze(*self, out: []char);
+  pub fn reset(*self);
+  pub fn hash(data: []const char, out: []char);
+  ```
+</Card>

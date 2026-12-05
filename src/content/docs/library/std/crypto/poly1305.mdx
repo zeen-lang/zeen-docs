@@ -1,0 +1,41 @@
+---
+title: Poly1305
+description: Poly1305 message authentication.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.crypto.poly1305" variant="note" size="medium" /> <br/>
+**Source:** [std/crypto/poly1305.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/crypto/poly1305.zn) <br/>
+
+> Poly1305 message authentication.
+
+## Structures
+<Card title="Poly1305">
+  Streaming Poly1305 authenticator
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new(key: []const char) Self;
+  ```
+
+  **Methods:**
+  ```zn
+  pub fn update(*self, data: []const char);
+  pub fn finalize(*self) [16]char;
+  ```
+</Card>
+
+## Functions
+<Card title="poly1305">
+  One-shot tag over `data`
+
+  ----
+
+  ```zn
+  pub fn poly1305(key: []const char, data: []const char) [16]char;
+  pub fn poly1305_verify(key: []const char, data: []const char, tag: []const char) bool;
+  ```
+</Card>

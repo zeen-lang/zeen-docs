@@ -1,0 +1,67 @@
+---
+title: FFI
+description: C string pointers and owned C strings.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.ffi" variant="note" size="medium" /> <br/>
+**Source:** [std/ffi.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/ffi.zn) <br/>
+
+> C string pointers and owned C strings.
+>
+> **Usage Example**
+> ```zn
+> use std.ffi;
+>
+> fn main() {
+>   const owned: CString = CString.new("hello");
+>   const borrowed: CStr = owned.as_cstr();
+>
+>   @println("{} {}", borrowed.len(), borrowed.to_str());
+> }
+> ```
+
+## Structures
+<Card title="CStr">
+  Borrowed NUL-terminated C string
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn from_ptr(ptr: [*]const char) Self;
+  ```
+
+  **Methods:**
+  ```zn
+  pub fn as_ptr(*const self) [*]const char;
+  pub fn len(*const self) usize;
+  pub fn is_empty(*const self) bool;
+  pub fn to_str(*const self) []const char;
+  pub fn to_string(*const self) String;
+  ```
+</Card>
+
+<Card title="CString">
+  Owned NUL-terminated C string
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn from_str(s: []const char) Option[Self];
+  pub fn new(s: []const char) Self;
+  ```
+
+  **Methods:**
+  ```zn
+  pub fn as_ptr(*const self) [*]const char;
+  pub fn as_cstr(*const self) CStr;
+  pub fn to_str(*const self) []const char;
+  pub fn len(*const self) usize;
+  ```
+
+  **Interfaces:**
+  - `core.ops` : `Drop`
+</Card>

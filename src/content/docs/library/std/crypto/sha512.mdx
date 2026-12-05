@@ -1,0 +1,65 @@
+---
+title: Sha512
+description: SHA-384 and SHA-512 digests.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.crypto.sha512" variant="note" size="medium" /> <br/>
+**Source:** [std/crypto/sha512.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/crypto/sha512.zn) <br/>
+
+> **Usage Example**
+> ```zn
+> use std.crypto.sha512;
+>
+> fn main() {
+>   @println("{}", Sha512.hexdigest("hello"));
+> }
+> ```
+
+## Structures
+<Card title="Sha512">
+  SHA-512 hasher
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new() Self;
+  ```
+
+  **Methods:**
+  ```zn
+  pub fn digest(data: []const char) [64]char;
+  pub fn hexdigest(data: []const char) String;
+  pub fn update(*self, data: []const char);
+  pub fn finalize(*self) [64]char;
+  pub fn reset(*self);
+  ```
+
+  **Interfaces:**
+  - `std.crypto.hash` : `Digest`
+</Card>
+
+<Card title="Sha384">
+  SHA-384 hasher
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new() Self;
+  ```
+
+  **Methods:**
+  ```zn
+  pub fn digest(data: []const char) [48]char;
+  pub fn hexdigest(data: []const char) String;
+  pub fn update(*self, data: []const char);
+  pub fn finalize(*self) [48]char;
+  pub fn reset(*self);
+  ```
+
+  **Interfaces:**
+  - `std.crypto.hash` : `Digest`
+</Card>

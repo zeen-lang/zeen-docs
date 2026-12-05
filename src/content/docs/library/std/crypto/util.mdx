@@ -1,0 +1,40 @@
+---
+title: Crypto Util
+description: Constant time compare, zeroing and secret wrappers.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.crypto.util" variant="note" size="medium" /> <br/>
+**Source:** [std/crypto/util.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/crypto/util.zn) <br/>
+
+> Helpers for constant time checks and secret values.
+
+## Structures
+<Card title="Secret[T]">
+  Value that hides its contents on display
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new(value: T) Self;
+  ```
+
+  **Getters:**
+  ```zn
+  pub fn expose(*const self) *const T;
+  ```
+</Card>
+
+## Functions
+<Card title="constant_time_eq">
+  Constant time comparison and zeroing
+
+  ----
+
+  ```zn
+  pub fn constant_time_eq(a: []const char, b: []const char) bool;
+  pub fn secure_zero(buf: []char) void;
+  ```
+</Card>

@@ -1,0 +1,24 @@
+---
+title: Blake3
+description: BLAKE3 digest.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.crypto.blake3" variant="note" size="medium" /> <br/>
+**Source:** [std/crypto/blake3.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/crypto/blake3.zn) <br/>
+
+> BLAKE3 hasher.
+
+## Structures
+<Card title="Blake3">
+  BLAKE3 hasher
+
+  ----
+
+  **Methods:**
+  ```zn
+  pub fn digest(data: []const char) [32]char;
+  pub fn hexdigest(data: []const char) String;
+  ```
+</Card>

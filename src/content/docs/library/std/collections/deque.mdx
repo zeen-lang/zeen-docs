@@ -1,0 +1,42 @@
+---
+title: Deque
+description: Double ended queue.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.collections.deque" variant="note" size="medium" /> <br/>
+**Source:** [std/collections/deque.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/collections/deque.zn) <br/>
+
+> Double ended queue with constant time ends.
+
+## Structures
+<Card title="Deque[T]">
+  Double ended queue
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new() Self;
+  ```
+
+  **Getters:**
+  ```zn
+  pub fn len(*const self) usize;
+  pub fn is_empty(*const self) bool;
+  pub fn front(*const self) Option[*T];
+  pub fn back(*const self) Option[*T];
+  pub fn get(*const self, index: usize) Option[*T];
+  pub fn get_mut(*self, index: usize) Option[*T];
+  ```
+
+  **Mutations:**
+  ```zn
+  pub fn push_front(*self, value: T);
+  pub fn push_back(*self, value: T);
+  pub fn pop_front(*self) Option[T];
+  pub fn pop_back(*self) Option[T];
+  pub fn clear(*self);
+  ```
+</Card>

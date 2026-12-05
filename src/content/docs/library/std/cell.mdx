@@ -1,0 +1,123 @@
+---
+title: Cell
+description: Interior mutability without a borrow checker.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.cell" variant="note" size="medium" /> <br/>
+**Source:** [std/cell.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/cell.zn) <br/>
+
+> Interior mutability without a borrow checker.
+>
+> **Usage Example**
+> ```zn
+> use std.cell;
+>
+> fn main() {
+>   let cell: Cell[i32] = Cell.new(1);
+>
+>   @println("{}", cell.replace(2));
+>   @println("{}", cell.get());
+>
+>   let shared: RefCell[i32] = RefCell.new(10);
+>   *shared.borrow_mut().get() = 20;
+>
+>   @println("{}", *shared.borrow().get());
+> }
+> ```
+>
+> ```text
+> 1
+> 2
+> 20
+> ```
+
+## Structures
+<Card title="Cell[T: Copy]">
+  Mutable value behind a shared reference
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new(value: T) Self;
+  ```
+
+  **Methods:**
+  ```zn
+  pub fn get(*const self) T;
+  pub fn set(*self, value: T);
+  pub fn replace(*self, value: T) T;
+  pub fn into_inner(self) T;
+  ```
+</Card>
+
+<Card title="RefCell[T]">
+  Runtime borrow tracking around one value
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new(value: T) Self;
+  ```
+
+  **Borrows:**
+  ```zn
+  pub fn borrow(*self) Ref[T];
+  pub fn borrow_mut(*self) RefMut[T];
+  pub fn get_mut(*self) *T;
+  pub fn into_inner(self) T;
+  ```
+
+</Card>
+
+<Card title="Ref[T]">
+  Shared borrow returned by `RefCell.borrow`
+
+  ----
+
+  **Methods:**
+  ```zn
+  pub fn get(*const self) *const T;
+  ```
+
+  **Interfaces:**
+  - `core.ops` : `Drop`
+</Card>
+
+<Card title="RefMut[T]">
+  Mutable borrow returned by `RefCell.borrow_mut`
+
+  ----
+
+  **Methods:**
+  ```zn
+  pub fn get(*const self) *T;
+  ```
+
+  **Interfaces:**
+  - `core.ops` : `Drop`
+</Card>
+
+<Card title="OnceCell[T]">
+  Value written once and read many times
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new() Self;
+  ```
+
+  **Methods:**
+  ```zn
+  pub fn is_set(*const self) bool;
+  pub fn get(*const self) Option[*const T];
+  pub fn get_mut(*self) Option[*T];
+  pub fn set(*self, value: T) bool;
+  pub fn get_or_init[F: CallableOnce() T](*self, f: F) *const T;
+  pub fn into_inner(self) Option[T];
+  ```
+</Card>

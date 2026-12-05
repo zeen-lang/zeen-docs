@@ -1,0 +1,58 @@
+---
+title: Blake2
+description: BLAKE2b and BLAKE2s digests.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.crypto.blake2" variant="note" size="medium" /> <br/>
+**Source:** [std/crypto/blake2.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/crypto/blake2.zn) <br/>
+
+> BLAKE2b and BLAKE2s hashers.
+
+## Structures
+<Card title="Blake2b">
+  BLAKE2b hasher
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new() Self;
+  ```
+
+  **Methods:**
+  ```zn
+  pub fn digest(data: []const char) [64]char;
+  pub fn hexdigest(data: []const char) String;
+  pub fn update(*self, data: []const char);
+  pub fn finalize(*self) [64]char;
+  pub fn reset(*self);
+  ```
+
+  **Interfaces:**
+  - `std.crypto.hash` : `Digest`
+</Card>
+
+<Card title="Blake2s">
+  BLAKE2s hasher
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new() Self;
+  ```
+
+  **Methods:**
+  ```zn
+  pub fn digest(data: []const char) [32]char;
+  pub fn hexdigest(data: []const char) String;
+  pub fn update(*self, data: []const char);
+  pub fn finalize(*self) [32]char;
+  pub fn reset(*self);
+  ```
+
+  **Interfaces:**
+  - `std.crypto.hash` : `Digest`
+</Card>

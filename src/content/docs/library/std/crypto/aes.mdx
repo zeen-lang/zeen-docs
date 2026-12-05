@@ -1,0 +1,28 @@
+---
+title: Aes
+description: AES-256 block encryption.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.crypto.aes" variant="note" size="medium" /> <br/>
+**Source:** [std/crypto/aes.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/crypto/aes.zn) <br/>
+
+> AES-256 block cipher.
+
+## Structures
+<Card title="Aes256">
+  AES-256 block cipher
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new(key: []const char) Self;
+  ```
+
+  **Methods:**
+  ```zn
+  pub fn encrypt(*const self, block: []char);
+  ```
+</Card>

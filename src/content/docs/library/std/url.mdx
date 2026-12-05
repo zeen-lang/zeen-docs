@@ -1,0 +1,46 @@
+---
+title: Url
+description: Parsed URLs with scheme, host, path and query.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.url" variant="note" size="medium" /> <br/>
+**Source:** [std/url.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/url.zn) <br/>
+
+> **Usage Example**
+> ```zn
+> use std.url;
+>
+> fn main() {
+>   const u = Url.parse("https://zeen-lang.tech/docs?q=1").unwrap();
+>
+>   @println("{} {}", u.scheme(), u.host());
+>   @println("{}", u.query().unwrap());
+> }
+> ```
+
+## Structures
+<Card title="Url">
+  Parsed URL
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn parse(text: []const char) Option[Self];
+  ```
+
+  **Getters:**
+  ```zn
+  pub fn scheme(*const self) []const char;
+  pub fn host(*const self) []const char;
+  pub fn port(*const self) Option[u16];
+  pub fn path(*const self) []const char;
+  pub fn query(*const self) Option[[]const char];
+  pub fn fragment(*const self) Option[[]const char];
+  ```
+
+  **Interfaces:**
+  - `core.io` : `Display`
+</Card>

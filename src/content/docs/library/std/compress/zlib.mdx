@@ -1,0 +1,25 @@
+---
+title: Zlib
+description: Zlib stream compression.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.compress.zlib" variant="note" size="medium" /> <br/>
+**Source:** [std/compress/zlib.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/compress/zlib.zn) <br/>
+
+> Zlib streams.
+
+## Structures
+<Card title="Zlib">
+  Zlib codec
+
+  ----
+
+  **Methods:**
+  ```zn
+  pub fn compress[T](data: []const T) List[u8];
+  pub fn decompress(data: []const u8) Option[List[u8]];
+  pub fn hash(data: []const u8) u32;
+  ```
+</Card>

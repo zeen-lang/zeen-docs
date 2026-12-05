@@ -1,0 +1,36 @@
+---
+title: Aead
+description: ChaCha20-Poly1305 and AES-256-GCM sealing and opening.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.crypto.aead" variant="note" size="medium" /> <br/>
+**Source:** [std/crypto/aead.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/crypto/aead.zn) <br/>
+
+> Authenticated encryption with ChaCha20-Poly1305 and AES-256-GCM.
+
+## Functions
+<Card title="ChaCha20-Poly1305">
+  ChaCha20 and XChaCha20 with Poly1305
+
+  ----
+
+  ```zn
+  pub fn seal_chacha20poly1305(key: []const char, nonce: []const char, aad: []const char, plaintext: []const char, ciphertext: []char, tag: []char) void;
+  pub fn open_chacha20poly1305(key: []const char, nonce: []const char, aad: []const char, ciphertext: []char, tag: []const char) bool;
+  pub fn seal_xchacha20poly1305(key: []const char, nonce: []const char, aad: []const char, plaintext: []const char, ciphertext: []char, tag: []char) void;
+  pub fn open_xchacha20poly1305(key: []const char, nonce: []const char, aad: []const char, ciphertext: []char, tag: []const char) bool;
+  ```
+</Card>
+
+<Card title="AES-256-GCM">
+  AES-256 in GCM mode
+
+  ----
+
+  ```zn
+  pub fn seal_aes256gcm(key: []const char, nonce: []const char, aad: []const char, plaintext: []const char, ciphertext: []char, tag: []char) void;
+  pub fn open_aes256gcm(key: []const char, nonce: []const char, aad: []const char, ciphertext: []char, tag: []const char) bool;
+  ```
+</Card>

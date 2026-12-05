@@ -1,0 +1,24 @@
+---
+title: Percent
+description: RFC 3986 percent encoding.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.encoding.percent" variant="note" size="medium" /> <br/>
+**Source:** [std/encoding/percent.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/encoding/percent.zn) <br/>
+
+> Percent encoding and decoding.
+
+## Structures
+<Card title="Percent">
+  RFC 3986 percent codec
+
+  ----
+
+  **Methods:**
+  ```zn
+  pub fn encode(data: []const char) String;
+  pub fn decode(data: []const char) Option[String];
+  ```
+</Card>

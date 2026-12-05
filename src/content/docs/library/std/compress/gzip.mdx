@@ -1,0 +1,24 @@
+---
+title: Gzip
+description: Gzip stream compression.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.compress.gzip" variant="note" size="medium" /> <br/>
+**Source:** [std/compress/gzip.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/compress/gzip.zn) <br/>
+
+> Gzip streams.
+
+## Structures
+<Card title="Gzip">
+  Gzip codec
+
+  ----
+
+  **Methods:**
+  ```zn
+  pub fn compress[T](data: []const T) List[u8];
+  pub fn decompress(data: []const u8) Option[List[u8]];
+  ```
+</Card>

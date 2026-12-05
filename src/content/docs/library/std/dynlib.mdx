@@ -1,0 +1,44 @@
+---
+title: DynLib
+description: Runtime loading of shared libraries and symbols.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.dynlib" variant="note" size="medium" /> <br/>
+**Source:** [std/dynlib.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/dynlib.zn) <br/>
+
+> Runtime loading of shared libraries and symbols.
+>
+> **Usage Example**
+> ```zn
+> use std.dynlib;
+>
+> fn main() {
+>   const lib = DynLib.open("libm.so.6").unwrap();
+>   const symbol = lib.symbol("sqrt").unwrap();
+>
+>   @println("{}", symbol);
+> }
+> ```
+
+## Structures
+<Card title="DynLib">
+  Loaded shared library handle
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn open(path: []const char) Option[Self];
+  ```
+
+  **Methods:**
+  ```zn
+  pub fn symbol(*const self, name: []const char) Option[*void];
+  pub fn handle(*const self) *void;
+  ```
+
+  **Interfaces:**
+  - `core.ops` : `Drop`
+</Card>

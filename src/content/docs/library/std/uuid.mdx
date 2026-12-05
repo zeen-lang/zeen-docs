@@ -1,0 +1,54 @@
+---
+title: Uuid
+description: 128-bit identifiers with v4 generation and text parsing.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.uuid" variant="note" size="medium" /> <br/>
+**Source:** [std/uuid.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/uuid.zn) <br/>
+
+> 128-bit identifiers with v4 generation and text parsing.
+>
+> **Usage Example**
+> ```zn
+> use std.uuid;
+>
+> fn main() {
+>   const id: Uuid = Uuid.v4();
+>   const text: String = @format("{}", id);
+>   const parsed = Uuid.from_str(text.slice(..)).unwrap();
+>
+>   @println("{}", parsed);
+>   @println("{}", parsed.is_nil());
+> }
+> ```
+
+## Structures
+<Card title="Uuid">
+  128-bit identifier
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn nil() Self;
+  pub fn from_bytes(bytes: [16]u8) Self;
+  pub fn v4() Self;
+  ```
+
+  **Getters:**
+  ```zn
+  pub fn bytes(*const self) [16]u8;
+  pub fn is_nil(*const self) bool;
+  ```
+
+  **Parsing:**
+  ```zn
+  pub fn from_str(s: []const char) Option[Self];
+  ```
+
+  **Interfaces:**
+  - `core.ops` : `Copy`, `Eq`
+  - `core.io` : `Display`
+</Card>

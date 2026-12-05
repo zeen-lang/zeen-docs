@@ -1,0 +1,34 @@
+---
+title: Varint
+description: LEB128 variable length integers.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.encoding.varint" variant="note" size="medium" /> <br/>
+**Source:** [std/encoding/varint.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/encoding/varint.zn) <br/>
+
+> LEB128 variable length integers.
+
+## Structures
+<Card title="Varint">
+  LEB128 integer codec
+
+  ----
+
+  **Writers:**
+  ```zn
+  pub fn write_u64(out: []char, offset: *usize, value: u64) void;
+  pub fn write_u32(out: []char, offset: *usize, value: u32) void;
+  pub fn write_i64(out: []char, offset: *usize, value: i64) void;
+  pub fn write_i32(out: []char, offset: *usize, value: i32) void;
+  ```
+
+  **Readers:**
+  ```zn
+  pub fn read_u64(data: []const char, offset: *usize) Option[u64];
+  pub fn read_u32(data: []const char, offset: *usize) Option[u32];
+  pub fn read_i64(data: []const char, offset: *usize) Option[i64];
+  pub fn read_i32(data: []const char, offset: *usize) Option[i32];
+  ```
+</Card>

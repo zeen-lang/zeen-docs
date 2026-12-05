@@ -1,0 +1,24 @@
+---
+title: Hex
+description: Hexadecimal encoding and decoding.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.encoding.hex" variant="note" size="medium" /> <br/>
+**Source:** [std/encoding/hex.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/encoding/hex.zn) <br/>
+
+> Hexadecimal encoding.
+
+## Structures
+<Card title="Hex">
+  Hexadecimal codec
+
+  ----
+
+  **Methods:**
+  ```zn
+  pub fn encode(data: []const char) String;
+  pub fn decode(data: []const char) Option[String];
+  ```
+</Card>

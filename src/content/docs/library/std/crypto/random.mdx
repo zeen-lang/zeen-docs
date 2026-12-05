@@ -1,0 +1,28 @@
+---
+title: Random
+description: Cryptographically secure random numbers from the operating system.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.crypto.random" variant="note" size="medium" /> <br/>
+**Source:** [std/crypto/random.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/crypto/random.zn) <br/>
+
+> Cryptographically secure random numbers from the operating system.
+
+## Structures
+<Card title="Random">
+  Cryptographically secure random numbers
+
+  ----
+
+  **Methods:**
+  ```zn
+  pub fn fill_bytes(buf: []char);
+  pub fn next_u64() u64;
+  pub fn next_u32() u32;
+  pub fn below(upper: u64) u64;
+  pub fn int_range(from: u64, to: u64) u64;
+  pub fn shuffle[T](items: []T);
+  ```
+</Card>

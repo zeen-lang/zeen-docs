@@ -1,0 +1,37 @@
+---
+title: Pem
+description: PEM block encoding and decoding.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.encoding.pem" variant="note" size="medium" /> <br/>
+**Source:** [std/encoding/pem.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/encoding/pem.zn) <br/>
+
+> PEM block encoding and decoding.
+
+## Structures
+<Card title="PemBlock">
+  Decoded PEM block
+
+  ----
+
+  **Getters:**
+  ```zn
+  pub fn label(*const self) []const char;
+  pub fn data(*const self) []const char;
+  ```
+</Card>
+
+<Card title="Pem">
+  PEM codec
+
+  ----
+
+  **Methods:**
+  ```zn
+  pub fn encode(label: []const char, data: []const char) String;
+  pub fn decode(text: []const char) Option[PemBlock];
+  pub fn decode_all(text: []const char) List[PemBlock];
+  ```
+</Card>

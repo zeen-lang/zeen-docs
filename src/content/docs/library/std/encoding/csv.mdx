@@ -1,0 +1,24 @@
+---
+title: Csv
+description: CSV parsing and encoding.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.encoding.csv" variant="note" size="medium" /> <br/>
+**Source:** [std/encoding/csv.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/encoding/csv.zn) <br/>
+
+> CSV parsing and encoding.
+
+## Structures
+<Card title="Csv">
+  CSV codec
+
+  ----
+
+  **Methods:**
+  ```zn
+  pub fn parse(text: []const char) List[List[String]];
+  pub fn encode(rows: *const List[List[String]]) String;
+  ```
+</Card>

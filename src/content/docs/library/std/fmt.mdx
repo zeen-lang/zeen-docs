@@ -1,0 +1,39 @@
+---
+title: Fmt
+description: Number formatting and parsing.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.fmt" variant="note" size="medium" /> <br/>
+**Source:** [std/fmt.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/fmt.zn) <br/>
+
+> Number formatting and parsing.
+
+## Structures
+<Card title="Fmt">
+  Numeric formatting and parsing helpers
+
+  ----
+
+  **Writers:**
+  ```zn
+  pub fn write_uint[W: StrWriter](out: *W, value: u64) void;
+  pub fn write_int[W: StrWriter](out: *W, value: i64) void;
+  pub fn write_hex[W: StrWriter](out: *W, value: u64) void;
+  ```
+
+  **Parsers:**
+  ```zn
+  pub fn parse_i8(s: []const char) Option[i8];
+  pub fn parse_i16(s: []const char) Option[i16];
+  pub fn parse_i32(s: []const char) Option[i32];
+  pub fn parse_i64(s: []const char) Option[i64];
+  pub fn parse_u8(s: []const char) Option[u8];
+  pub fn parse_u16(s: []const char) Option[u16];
+  pub fn parse_u32(s: []const char) Option[u32];
+  pub fn parse_u64(s: []const char) Option[u64];
+  pub fn parse_f32(s: []const char) Option[f32];
+  pub fn parse_f64(s: []const char) Option[f64];
+  ```
+</Card>

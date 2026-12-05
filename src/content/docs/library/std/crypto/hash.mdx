@@ -1,6 +1,6 @@
 ---
 title: Hash
-description: FNV-1a hashing helpers.
+description: Streaming digest interface and hash helpers.
 ---
 
 import { Badge, Card } from '@astrojs/starlight/components';
@@ -8,27 +8,49 @@ import { Badge, Card } from '@astrojs/starlight/components';
 **Module:** <Badge text="std.crypto.hash" variant="note" size="medium" /> <br/>
 **Source:** [std/crypto/hash.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/crypto/hash.zn) <br/>
 
-> **Usage Example**
-> ```zn
-> use std.crypto.hash;
->
-> fn main() {
->   @println("{}", Hasher.fnv1a64("hello"));
->   @println("{}", Hasher.fnv1a32("hello"));
-> }
-> ```
+> Digest interfaces and helpers shared by the hash algorithms.
+
+## Enums
+<Card title="CryptoError">
+  Error raised by a failed cryptographic check
+
+  ----
+
+  ```zn
+  pub enum CryptoError {
+    Mismatch,
+  }
+  ```
+</Card>
 
 ## Structures
-<Card title="Hasher">
-  FNV-1a hashing
+<Card title="Hashing">
+  Helpers shared by hash algorithms
 
   ----
 
   **Methods:**
   ```zn
-  pub fn fnv1a64(data: []const char) u64;
+  pub fn hexdigest(bytes: []const char) String;
+  pub fn digest_eq(a: []const char, b: []const char) bool;
   ```
+</Card>
+
+## Interfaces
+<Card title="Digest">
+  Streaming hash algorithm
+
+  ----
+
+  **Associated types:**
   ```zn
-  pub fn fnv1a32(data: []const char) u32;
+  alias Output;
+  ```
+
+  **Methods:**
+  ```zn
+  pub fn update(*self, data: []const char);
+  pub fn finalize(*self) Output;
+  pub fn reset(*self);
   ```
 </Card>

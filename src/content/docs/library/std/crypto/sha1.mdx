@@ -1,0 +1,35 @@
+---
+title: Sha1
+description: SHA-1 digest.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.crypto.sha1" variant="note" size="medium" /> <br/>
+**Source:** [std/crypto/sha1.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/crypto/sha1.zn) <br/>
+
+> SHA-1 hasher.
+
+## Structures
+<Card title="Sha1">
+  SHA-1 hasher
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new() Self;
+  ```
+
+  **Methods:**
+  ```zn
+  pub fn digest(data: []const char) [20]char;
+  pub fn hexdigest(data: []const char) String;
+  pub fn update(*self, data: []const char);
+  pub fn finalize(*self) [20]char;
+  pub fn reset(*self);
+  ```
+
+  **Interfaces:**
+  - `std.crypto.hash` : `Digest`
+</Card>

@@ -1,0 +1,61 @@
+---
+title: Hmac
+description: HMAC-SHA-256 and HMAC-SHA-512.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.crypto.hmac" variant="note" size="medium" /> <br/>
+**Source:** [std/crypto/hmac.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/crypto/hmac.zn) <br/>
+
+> **Usage Example**
+> ```zn
+> use std.crypto.hmac;
+>
+> fn main() {
+>   const tag = HmacSha256.digest("key", "message");
+>
+>   @println("{}", HmacSha256.verify("key", "message", tag[..]));
+> }
+> ```
+
+## Structures
+<Card title="HmacSha256">
+  HMAC-SHA-256
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new(key: []const char) Self;
+  ```
+
+  **Methods:**
+  ```zn
+  pub fn update(*self, data: []const char);
+  pub fn finalize(*self) [32]char;
+  pub fn reset(*self);
+  pub fn digest(key: []const char, data: []const char) [32]char;
+  pub fn verify(key: []const char, data: []const char, tag: []const char) bool;
+  ```
+</Card>
+
+<Card title="HmacSha512">
+  HMAC-SHA-512
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new(key: []const char) Self;
+  ```
+
+  **Methods:**
+  ```zn
+  pub fn update(*self, data: []const char);
+  pub fn finalize(*self) [64]char;
+  pub fn reset(*self);
+  pub fn digest(key: []const char, data: []const char) [64]char;
+  pub fn verify(key: []const char, data: []const char, tag: []const char) bool;
+  ```
+</Card>
