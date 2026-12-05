@@ -1,6 +1,6 @@
 ---
 title: Builtin Macros
-description: Compiler macros for casts, sizes, printing, panics and enums.
+description: Compiler macros for casts, sizes, memory, printing, panics and enums.
 ---
 
 A macro is written `@name(...)` and handled by the compiler itself. It is not a function: no import provides it, it cannot be redefined, and its arguments are checked with rules that a function signature cannot express. `@as` reads a type as its first argument, `@sizeof` accepts a type or a value and `@panic` takes a format string, which is why these live outside the ordinary call syntax.
@@ -68,6 +68,57 @@ fn main() {
 ```
 
 The expected type comes from the annotation, so `@uninit()` needs one. It exists for cases a literal cannot express, such as a large array filled field by field.
+
+## Memory
+
+`@memset(dest, byte)` fills a byte buffer, and `@memcpy(dest, src)` copies bytes into it. Both return `void` and are written as statements:
+
+```zn
+fn fill(dest: []u8, byte: u8) {
+  @memset(dest, byte);
+}
+
+fn copy(dest: []u8, src: []const u8) {
+  @memcpy(dest, src);
+}
+
+fn main() {
+  let buf: [8]u8 = {1, 2, 3, 4, 5, 6, 7, 8};
+  @memset(&buf, 0);
+  @println("{:?}", buf);
+
+  let src: [4]u8 = {9, 8, 7, 6};
+  let dst: [4]u8 = {0; 4};
+  @memcpy(&dst, &src);
+  @println("{:?}", dst);
+
+  @memset(buf[2..5], 1);
+  @println("{:?}", buf);
+
+  copy(buf[0..4], dst[..]);
+  @println("{:?}", buf);
+}
+```
+
+```text
+{0, 0, 0, 0, 0, 0, 0, 0}
+{9, 8, 7, 6}
+{0, 0, 1, 1, 1, 0, 0, 0}
+{9, 8, 7, 6, 1, 0, 0, 0}
+```
+
+| Macro | Destination | Source |
+|---|---|---|
+| `@memset(dest, byte)` | `[]u8`, `*[N]u8`, `[]char`, `*[N]char` | `u8` |
+| `@memcpy(dest, src)` | Same as `@memset` | `[]u8`, `[]const u8`, `*[N]u8`, `[]char`, `[]const char`, `*[N]char` |
+
+`u8` and `char` are one byte each, so strings copy without casts. Other element types and a `[]const` destination are reported with `zeen::typechecker::invalid_memory_operand`.
+
+A destination bound with `const` cannot be written: `&` on a `const` binding gives `*const T`, so `@memset(&a, 0)` needs `let a`.
+
+A fixed destination such as `*[N]u8` knows its length, and two different lengths are a compile error. With a slice the length is checked in Debug, and a mismatch panics with `attempt to copy between buffers of different lengths`. Release skips the check and copies the destination length.
+
+`@memcpy` is `memcpy`, not `memmove`. Overlapping buffers such as `@memcpy(buf[1..5], buf[0..4])` are undefined behavior, and a manual loop or a temporary buffer is needed for a shift inside one buffer.
 
 ## Printing
 

@@ -46,10 +46,14 @@ The format string has to be a literal, because every specifier is checked before
 |---|---|
 | `{}` | value through `Display` |
 | `{:?}` | value through `Debug` |
-| `{hex}` | integer in hexadecimal |
-| `{oct}` | integer in octal |
-| `{bin}` | integer in binary |
+| `{hex}` / `{:x}` | integer in lowercase hexadecimal |
+| `{:X}` | integer in uppercase hexadecimal |
+| `{oct}` / `{:o}` | integer in octal |
+| `{bin}` / `{:b}` | integer in binary |
 | `{:.N}` | float with `N` digits after the point |
+| `{:W}` | pad to width `W`, right aligned |
+| `{:<W}` / `{:>W}` | pad to width `W`, left or right aligned |
+| `{:0W}` | pad to width `W` with zeros |
 | `{{` and `}}` | literal braces |
 
 ```zn
@@ -70,6 +74,40 @@ fn main() {
 ```
 
 `{hex}`, `{oct}` and `{bin}` accept integers only, and `{:.N}` accepts floats only. Both mismatches report `zeen::typechecker::format_parse_error`, with the found type in the message. The same code covers an unknown specifier and an unclosed brace.
+
+## Width and alignment
+
+Width, alignment and zero padding go after the colon. The kind can stand before the colon or after the flags:
+
+| Format | Call | Output |
+|---|---|---|
+| `{:8}` | `@println("[{:8}]", 42)` | `[      42]` |
+| `{:<8}` | `@println("[{:<8}]", 42)` | `[42      ]` |
+| `{:>8}` | `@println("[{:>8}]", 42)` | `[      42]` |
+| `{:08}` | `@println("[{:08}]", 42)` | `[00000042]` |
+| `{:08x}` | `@println("[{:08x}]", 0xabc)` | `[00000abc]` |
+| `{:X}` | `@println("[{:X}]", 0xabc)` | `[ABC]` |
+| `{:08.3}` | `@println("[{:08.3}]", 3.14159)` | `[0003.142]` |
+| `{:10.2}` | `@println("[{:10.2}]", 3.14159)` | `[      3.14]` |
+| `{hex:04}` | `@println("[{hex:04}]", 10)` | `[000a]` |
+
+```zn
+fn main() {
+  @println("[{:<8}] [{:>8}]", "hi", "hi");
+  @println("[{:6}]", true);
+  @println("[{:08x}]", 0xabc);
+}
+```
+
+```text
+[hi      ] [      hi]
+[  true]
+[00000abc]
+```
+
+The width counts printed characters, sign included. Zeros pad numbers only, while strings and `bool` pad with spaces. A zero flag together with `<` is ignored, so `{:<08}` matches `{:<8}`. Centering is not supported: `{:^8}` reports `format_parse_error` with `unknown format specifier: '^8'`.
+
+Width reaches the printf specifier, so it works for integers, `f32`, `f64`, `bool`, `char`, strings and char slices. A type with its own `Display` or `Debug` writes through a writer instead and silently ignores the width: `@println("[{:8}]", point)` prints `[point]`.
 
 ## Builtin values
 

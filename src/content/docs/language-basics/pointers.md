@@ -23,6 +23,8 @@ fn main() {
 
 `&` needs a place, so `&123` is rejected while `&num` and `&value.field` work. `*T` converts to `*const T` on its own, which is why a function that only reads takes `*const T` and accepts both.
 
+The binding decides the pointer type: `&` on a `let` value gives `*T`, and `&` on a `const` value gives `*const T`. A `*const T` cannot stand in for `*T`, so a write through it is rejected. This is why `@memset(&buffer, 0)` needs `let buffer`: a const array gives `*const [N]u8`, which is not a writable destination.
+
 ## Dereference
 
 `*ptr` reads or writes the pointed place. Writing needs a mutable pointee type:
