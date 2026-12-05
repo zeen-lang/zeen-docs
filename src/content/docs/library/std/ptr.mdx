@@ -73,7 +73,27 @@ import { Badge, Card } from '@astrojs/starlight/components';
   pub fn get_mut(*self) *T;
   ```
 
+  **Ownership:**
+  ```zn
+  pub fn downgrade(*const self) Weak[T];
+  ```
+
   **Interfaces:**
   - `core.ops` : `Clone`, `Drop`, `Deref` (when `T: Copy`), `DerefPtr`
   - `core.io` : `Display` (when `T: Display`), `Debug` (when `T: Debug`)
+</Card>
+
+<Card title="Weak[T]">
+  Non-owning handle to a `Shared` value
+
+  ----
+
+  **Getters:**
+  ```zn
+  pub fn upgrade(*const self) Option[Shared[T]];
+  pub fn use_count(*const self) usize;
+  ```
+
+  **Interfaces:**
+  - `core.ops` : `Clone`, `Drop`
 </Card>

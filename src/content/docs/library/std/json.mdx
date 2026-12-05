@@ -100,6 +100,9 @@ import { Badge, Card } from '@astrojs/starlight/components';
   pub fn as_i64(*const self) Option[i64];
   ```
   ```zn
+  pub fn as_u64(*const self) Option[u64];
+  ```
+  ```zn
   pub fn as_f64(*const self) Option[f64];
   ```
   ```zn
@@ -107,6 +110,8 @@ import { Badge, Card } from '@astrojs/starlight/components';
   ```
   ```zn
   pub fn write_into(*const self, out: *String);
+  pub fn write_text(out: *String, text: []const char);
+  pub fn write_string(out: *String, text: *String);
   ```
 </Card>
 
@@ -120,6 +125,12 @@ import { Badge, Card } from '@astrojs/starlight/components';
   ```zn
   pub kind: JsonErrorKind,
   pub pos: usize,
+  ```
+
+  **Constructors:**
+  ```zn
+  pub fn type_mismatch() Self;
+  pub fn missing_field() Self;
   ```
 </Card>
 
@@ -155,5 +166,56 @@ import { Badge, Card } from '@astrojs/starlight/components';
   ```
   ```zn
   pub fn write_into(*const self, out: *String);
+  ```
+</Card>
+
+<Card title="Json">
+  Typed encode and decode entry points
+
+  ----
+
+  **Methods:**
+  ```zn
+  pub fn encode[T: JsonEncode](value: *const T) String;
+  pub fn decode[T: JsonDecode](text: []const char) Result[T, JsonError];
+  ```
+</Card>
+
+<Card title="JsonObjectWriter">
+  Writer for one JSON object
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn begin(out: *String) Self;
+  ```
+
+  **Methods:**
+  ```zn
+  pub fn field(*self, name: []const char);
+  pub fn field_value[T: JsonEncode](*self, name: []const char, value: *const T);
+  pub fn end(*self);
+  ```
+</Card>
+
+## Interfaces
+<Card title="JsonEncode">
+  Typed JSON encoder
+
+  ----
+
+  ```zn
+  pub fn encode_json(*const self, out: *String);
+  ```
+</Card>
+
+<Card title="JsonDecode">
+  Typed JSON decoder
+
+  ----
+
+  ```zn
+  pub fn decode_json(value: *const JsonValue) Result[Self, JsonError];
   ```
 </Card>

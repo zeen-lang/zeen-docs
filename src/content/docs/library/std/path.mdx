@@ -1,6 +1,6 @@
 ---
 title: Path
-description: Portable path joining, normalization and component helpers.
+description: Borrowed and owned paths with joining, normalization and component iteration.
 ---
 
 import { Badge, Card } from '@astrojs/starlight/components';
@@ -13,38 +13,147 @@ import { Badge, Card } from '@astrojs/starlight/components';
 > use std.path;
 >
 > fn main() {
->   let p: []const char = "/home/user/main.zn";
+>   const p = Path.new("/home/user/notes.txt");
 >
->   @println("base: {}", Path.basename(&p));
->   @println("dir: {}", Path.dirname(&p));
->   @println("{}", Path.join("/usr/local", "bin"));
->   @println("{}", Path.normalize("/usr/./local/../bin"));
+>   @println("{}", p.file_name().unwrap());
+>   @println("{}", p.parent().unwrap().as_str());
+>   @println("{}", p.with_extension("md").as_str());
+>   @println("{}", p.parent().unwrap().join("src").as_str());
 > }
 > ```
 
 ## Structures
 <Card title="Path">
-  Namespace for path operations
+  Borrowed path over a string slice
 
   ----
 
-  **Methods:**
+  **Constructors:**
   ```zn
-  pub fn is_absolute(path: []const char) bool;
+  pub fn new(raw: []const char) Self;
   ```
+
+  **Getters:**
   ```zn
-  pub fn basename(path: *[]const char) []const char;
+  pub fn as_str(*const self) []const char;
   ```
+
+  **Inspection:**
   ```zn
-  pub fn dirname(path: *[]const char) []const char;
+  pub fn is_absolute(*const self) bool;
+  pub fn is_relative(*const self) bool;
+  pub fn parent(*const self) Option[Path];
+  pub fn file_name(*const self) Option[[]const char];
+  pub fn file_stem(*const self) Option[[]const char];
+  pub fn extension(*const self) Option[[]const char];
+  pub fn starts_with(*const self, base: []const char) bool;
+  pub fn ends_with(*const self, child: []const char) bool;
+  pub fn strip_prefix(*const self, base: []const char) Option[Path];
   ```
+
+  **Builders:**
   ```zn
-  pub fn extension(path: *[]const char) Option[[]const char];
+  pub fn join(*const self, other: []const char) PathBuf;
+  pub fn with_file_name(*const self, name: []const char) PathBuf;
+  pub fn with_extension(*const self, ext: []const char) PathBuf;
+  pub fn to_path_buf(*const self) PathBuf;
+  pub fn normalize(*const self) PathBuf;
   ```
+
+  **Iteration:**
   ```zn
-  pub fn join(a: []const char, b: []const char) String;
+  pub fn components(*const self) Components;
+  pub fn iter(*const self) RawComponents;
+  pub fn ancestors(*const self) Ancestors;
   ```
+</Card>
+
+<Card title="PathBuf">
+  Owned path that can grow in place
+
+  ----
+
+  **Constructors:**
   ```zn
-  pub fn normalize(path: []const char) String;
+  pub fn new() Self;
+  pub fn from(raw: []const char) Self;
+  pub fn from_string(raw: String) Self;
+  ```
+
+  **Getters:**
+  ```zn
+  pub fn as_path(*const self) Path;
+  pub fn as_str(*const self) []const char;
+  pub fn into_string(*self) String;
+  ```
+
+  **Mutations:**
+  ```zn
+  pub fn push(*self, part: []const char);
+  pub fn join(*const self, part: []const char) PathBuf;
+  ```
+</Card>
+
+<Card title="RawComponents">
+  Raw component strings in order
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new(raw: []const char) Self;
+  ```
+
+  **Getters:**
+  ```zn
+  pub fn offset(*const self) usize;
+  ```
+
+  **Interfaces:**
+  - `core.iter` : `Iterator` (`Item = []const char`)
+</Card>
+
+<Card title="Components">
+  Parsed components with a prefix, root and normal parts
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new(raw: []const char) Self;
+  ```
+
+  **Interfaces:**
+  - `core.iter` : `Iterator` (`Item = Component`)
+</Card>
+
+<Card title="Ancestors">
+  Walks the path from itself up to the root
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new(path: Path) Self;
+  ```
+
+  **Interfaces:**
+  - `core.iter` : `Iterator` (`Item = Path`)
+</Card>
+
+## Enums
+<Card title="Component">
+  One parsed path component
+
+  ----
+
+  ```zn
+  pub enum Component {
+    Prefix: []const char,
+    RootDir,
+    CurDir,
+    ParentDir,
+    Normal: []const char,
+  }
   ```
 </Card>

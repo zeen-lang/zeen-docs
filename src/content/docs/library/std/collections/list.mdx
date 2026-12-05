@@ -8,20 +8,22 @@ import { Badge, Card } from '@astrojs/starlight/components';
 **Module:** <Badge text="std.collections.list" variant="note" size="medium" /> <br/>
 **Source:** [std/collections/list.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/collections/list.zn) <br/>
 
-`List[T]` is a growable heap buffer. Elements live inline, and the buffer doubles when it runs out of room.
-
-```zn
-use std.collections.list;
-
-fn main() {
-  let items: List[i32] = List.new();
-
-  items.push(1);
-  items.push(2);
-
-  @println("len: {}, first: {}", items.len(), items.first().unwrap());
-}
-```
+> Growable heap list.
+>
+> **Usage Example**
+>
+> ```zn
+> use std.collections.list;
+>
+> fn main() {
+>   let items: List[i32] = List.new();
+>
+>   items.push(1);
+>   items.push(2);
+>
+>   @println("len: {}, first: {}", items.len(), items.first().unwrap());
+> }
+> ```
 
 ## Structures
 
@@ -82,6 +84,12 @@ fn main() {
   ```zn
   pub fn binary_search[T: Ord](*const self, value: *const T) Option[usize];
   ```
+  ```zn
+  pub fn binary_search_by(*const self, compare: fn(*const T) Ordering) Option[usize];
+  ```
+  ```zn
+  pub fn contains[T: Eq](*const self, value: *const T) bool;
+  ```
 
   **Mutations:**
   ```zn
@@ -119,6 +127,30 @@ fn main() {
   ```
   ```zn
   pub fn reserve(*self, additional: usize);
+  ```
+  ```zn
+  pub fn resize(*self, new_len: usize, value: T);
+  ```
+  ```zn
+  pub fn shrink_to_fit(*self);
+  ```
+  ```zn
+  pub fn extend[I: Iterator](*self, source: I);
+  ```
+  ```zn
+  pub fn split_off(*self, at: usize) List[T];
+  ```
+  ```zn
+  pub fn retain[P: Callable(*const T) bool](*self, pred: P);
+  ```
+  ```zn
+  pub fn dedup(*self);
+  ```
+  ```zn
+  pub fn rotate_left(*self, n: usize);
+  ```
+  ```zn
+  pub fn rotate_right(*self, n: usize);
   ```
 
   **Sorting:**

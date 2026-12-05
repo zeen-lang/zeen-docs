@@ -8,7 +8,7 @@ import { Badge, Card } from '@astrojs/starlight/components';
 **Module:** <Badge text="std.primitives.str" variant="note" size="medium" /> <br/>
 **Source:** [std/primitives/str.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/primitives/str.zn) <br/>
 
-> String methods live on three builtin shapes: `[]const char` for reading, `[]char` for mutation, and `[N]char` for literals and fixed buffers. Methods that return a sub-slice point into the original bytes, and a trailing NUL is dropped when a fixed buffer came from a literal.
+> Methods on `[]const char`, `[]char` and `[N]char`.
 >
 > **Usage Example**
 > ```zn

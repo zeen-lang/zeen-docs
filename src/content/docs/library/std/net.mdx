@@ -11,18 +11,15 @@ import { Badge, Card } from '@astrojs/starlight/components';
 > **Usage Example**
 > ```zn
 > use std.net;
-> 
+>
 > fn main() {
->   // bind listener
 >   let addr = SocketAddr.loopback(0);
 >   let listener = TcpListener.bind(&addr).unwrap();
 >   let local = listener.local_addr().unwrap();
-> 
->   // connect client and accept server side
+>
 >   let client = TcpStream.connect(&local).unwrap();
 >   let server = listener.accept().unwrap();
-> 
->   // send and read
+>
 >   client.write_all("ping").unwrap();
 >
 >   let buf = String.new();
@@ -33,36 +30,100 @@ import { Badge, Card } from '@astrojs/starlight/components';
 > ```
 
 ## Structures
-<Card title="SocketAddr">
-  IPv4 socket address. The ip holds octets in host order
+<Card title="Ipv4Addr">
+  IPv4 address
 
   ----
 
-  **Fields:**
+  **Constructors:**
   ```zn
-  _ip: u32,
-  _port: u16,
+  pub fn new(a: u8, b: u8, c: u8, d: u8) Self;
+  pub fn from_u32(value: u32) Self;
+  pub fn from_str(s: []const char) Option[Self];
   ```
+
+  **Getters:**
+  ```zn
+  pub fn octets(*const self) [4]u8;
+  pub fn to_u32(*const self) u32;
+  pub fn is_loopback(*const self) bool;
+  pub fn is_unspecified(*const self) bool;
+  ```
+
+  **Interfaces:**
+  - `core.ops` : `Copy`, `Eq`
+  - `core.io` : `Display`
+</Card>
+
+<Card title="Ipv6Addr">
+  IPv6 address
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new(octets: [16]u8) Self;
+  pub fn from_str(s: []const char) Option[Self];
+  ```
+
+  **Getters:**
+  ```zn
+  pub fn octets(*const self) [16]u8;
+  pub fn is_loopback(*const self) bool;
+  pub fn is_unspecified(*const self) bool;
+  ```
+
+  **Interfaces:**
+  - `core.ops` : `Copy`, `Eq`
+  - `core.io` : `Display`
+</Card>
+
+<Card title="IpAddr">
+  IPv4 or IPv6 address
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn from_v4(addr: Ipv4Addr) Self;
+  pub fn from_v6(addr: Ipv6Addr) Self;
+  pub fn from_str(s: []const char) Option[Self];
+  ```
+
+  **Getters:**
+  ```zn
+  pub fn is_v6(*const self) bool;
+  pub fn as_v4(*const self) Option[Ipv4Addr];
+  pub fn as_v6(*const self) Option[Ipv6Addr];
+  pub fn is_loopback(*const self) bool;
+  pub fn is_unspecified(*const self) bool;
+  ```
+
+  **Interfaces:**
+  - `core.ops` : `Copy`, `Eq`
+  - `core.io` : `Display`
+</Card>
+
+<Card title="SocketAddr">
+  IPv4 socket address
+
+  ----
+
   **Constructors:**
   ```zn
   pub fn new(ip: u32, port: u16) Self;
-  ```
-  ```zn
   pub fn loopback(port: u16) Self;
-  ```
-  ```zn
   pub fn any(port: u16) Self;
-  ```
-  ```zn
+  pub fn from_ipv4(addr: *const Ipv4Addr, port: u16) Self;
   pub fn from_str(s: []const char) Result[Self, IoError];
+  pub fn resolve(host: []const char, port: u16) Result[Self, IoError];
   ```
 
   **Getters:**
   ```zn
   pub fn ip(*const self) u32;
-  ```
-  ```zn
   pub fn port(*const self) u16;
+  pub fn ip_addr(*const self) IpAddr;
   ```
 
   **Interfaces:**
@@ -75,11 +136,6 @@ import { Badge, Card } from '@astrojs/starlight/components';
 
   ----
 
-  **Fields:**
-  ```zn
-  fd: c_int,
-  handle: *void,
-  ```
   **Constructors:**
   ```zn
   pub fn bind(addr: *const SocketAddr) Result[Self, IoError];
@@ -88,8 +144,6 @@ import { Badge, Card } from '@astrojs/starlight/components';
   **Getters:**
   ```zn
   pub fn accept(*const self) Result[TcpStream, IoError];
-  ```
-  ```zn
   pub fn local_addr(*const self) Result[SocketAddr, IoError];
   ```
 
@@ -102,11 +156,6 @@ import { Badge, Card } from '@astrojs/starlight/components';
 
   ----
 
-  **Fields:**
-  ```zn
-  fd: c_int,
-  handle: *void,
-  ```
   **Constructors:**
   ```zn
   pub fn connect(addr: *const SocketAddr) Result[Self, IoError];
@@ -115,29 +164,19 @@ import { Badge, Card } from '@astrojs/starlight/components';
   **Getters:**
   ```zn
   pub fn local_addr(*const self) Result[SocketAddr, IoError];
-  ```
-  ```zn
   pub fn peer_addr(*const self) Result[SocketAddr, IoError];
   ```
 
   **Mutations:**
   ```zn
   pub fn read(*self, buf: *String) Result[usize, IoError];
-  ```
-  ```zn
   pub fn read_exact(*self, buf: *String, n: usize) Result[usize, IoError];
-  ```
-  ```zn
   pub fn read_to_string(*self, buf: *String) Result[usize, IoError];
-  ```
-  ```zn
   pub fn write(*self, buf: []const char) Result[usize, IoError];
-  ```
-  ```zn
   pub fn write_all(*self, buf: []const char) Result[usize, IoError];
-  ```
-  ```zn
   pub fn shutdown(*const self) Result[void, IoError];
+  pub fn set_read_timeout(*const self, timeout: Duration) Result[void, IoError];
+  pub fn set_write_timeout(*const self, timeout: Duration) Result[void, IoError];
   ```
 
   **Interfaces:**
@@ -149,11 +188,6 @@ import { Badge, Card } from '@astrojs/starlight/components';
 
   ----
 
-  **Fields:**
-  ```zn
-  fd: c_int,
-  handle: *void,
-  ```
   **Constructors:**
   ```zn
   pub fn bind(addr: *const SocketAddr) Result[Self, IoError];
@@ -162,11 +196,7 @@ import { Badge, Card } from '@astrojs/starlight/components';
   **Getters:**
   ```zn
   pub fn send_to(*const self, buf: []const char, addr: *const SocketAddr) Result[usize, IoError];
-  ```
-  ```zn
   pub fn recv_from(*self, buf: *String) Result[SocketAddr, IoError];
-  ```
-  ```zn
   pub fn local_addr(*const self) Result[SocketAddr, IoError];
   ```
 

@@ -8,8 +8,166 @@ import { Badge, Card } from '@astrojs/starlight/components';
 **Module:** <Badge text="core.iter" variant="note" size="medium" /> <br/>
 **Source:** [core/iter.zn](https://github.com/zeen-lang/zeen/blob/main/lib/core/iter.zn) <br/>
 
-## Interfaces
+## Structures
+<Card title="MapIter[I: Iterator, U, F]">
+  Lazily applies a closure to every item.
 
+  ----
+
+  **Fields:**
+  ```zn
+  inner: I,
+  f: F,
+  ```
+
+  ----
+
+  **Interfaces:**
+  - `core.iter` : `Iterator` (`Item = U`)
+</Card>
+
+<Card title="FilterIter[I: Iterator, P]">
+  Lazily drops items the predicate rejects.
+
+  ----
+
+  **Fields:**
+  ```zn
+  inner: I,
+  pred: P,
+  ```
+
+  ----
+
+  **Interfaces:**
+  - `core.iter` : `Iterator` (`Item = I.Item`)
+</Card>
+
+<Card title="TakeIter[I: Iterator]">
+  Stops after a fixed number of items.
+
+  ----
+
+  **Fields:**
+  ```zn
+  inner: I,
+  remaining: usize,
+  ```
+
+  ----
+
+  **Interfaces:**
+  - `core.iter` : `Iterator` (`Item = I.Item`)
+</Card>
+
+<Card title="SkipIter[I: Iterator]">
+  Drops the first items and yields the rest.
+
+  ----
+
+  **Fields:**
+  ```zn
+  inner: I,
+  remaining: usize,
+  ```
+
+  ----
+
+  **Interfaces:**
+  - `core.iter` : `Iterator` (`Item = I.Item`)
+</Card>
+
+<Card title="EnumerateIter[I: Iterator]">
+  Yields items paired with an index.
+
+  ----
+
+  **Fields:**
+  ```zn
+  inner: I,
+  index: usize,
+  ```
+
+  **Interfaces:**
+  - `core.iter` : `Iterator` (`Item = IterPair[usize, I.Item]`)
+</Card>
+
+<Card title="ZipIter[I: Iterator, J]">
+  Yields pairs from two iterators.
+
+  ----
+
+  **Fields:**
+  ```zn
+  first: I,
+  second: J,
+  done: bool,
+  ```
+
+  **Interfaces:**
+  - `core.iter` : `Iterator` (`Item = IterPair[I.Item, J.Item]`)
+</Card>
+
+<Card title="ChainIter[I: Iterator]">
+  Yields the first iterator, then the second.
+
+  ----
+
+  **Fields:**
+  ```zn
+  first: I,
+  second: I,
+  on_second: bool,
+  ```
+
+  **Interfaces:**
+  - `core.iter` : `Iterator` (`Item = I.Item`)
+</Card>
+
+<Card title="TakeWhileIter[I: Iterator, P]">
+  Stops at the first item the predicate rejects.
+
+  ----
+
+  **Fields:**
+  ```zn
+  inner: I,
+  pred: P,
+  active: bool,
+  ```
+
+  **Interfaces:**
+  - `core.iter` : `Iterator` (`Item = I.Item`)
+</Card>
+
+<Card title="FilterMapIter[I: Iterator, U, F]">
+  Filters and transforms in one step.
+
+  ----
+
+  **Fields:**
+  ```zn
+  inner: I,
+  f: F,
+  ```
+
+  **Interfaces:**
+  - `core.iter` : `Iterator` (`Item = U`)
+</Card>
+
+<Card title="IterPair[A, B]">
+  Two values held together.
+
+  ----
+
+  **Fields:**
+  ```zn
+  pub first: A,
+  pub second: B,
+  ```
+</Card>
+
+## Interfaces
 <Card title="Iterator">
   Advances a sequence one item at a time. `Item` names the element type.
 
@@ -38,8 +196,19 @@ import { Badge, Card } from '@astrojs/starlight/components';
   ```zn
   pub fn skip(self, count: usize) SkipIter[Self];
   ```
+  ```zn
+  pub fn enumerate(self) EnumerateIter[Self];
+  pub fn zip[J: Iterator](self, other: J) ZipIter[Self, J];
+  pub fn chain(self, other: Self) ChainIter[Self];
+  pub fn take_while[P: Callable(Item) bool](self, pred: P) TakeWhileIter[Self, P];
+  pub fn filter_map[U, F: Callable(Item) Option[U]](self, f: F) FilterMapIter[Self, U, F];
+  ```
 
   **Terminal methods:**
+  ```zn
+  pub fn min_by(self, compare: fn(*const Item, *const Item) Ordering) Option[Item];
+  pub fn max_by(self, compare: fn(*const Item, *const Item) Ordering) Option[Item];
+  ```
   ```zn
   pub fn any[P: Callable(Item) bool](self, pred: P) bool;
   ```
@@ -132,74 +301,4 @@ import { Badge, Card } from '@astrojs/starlight/components';
   ```zn
   pub fn into_iter(self) Iter;
   ```
-</Card>
-
-## Structures
-
-<Card title="MapIter[I: Iterator, U, F]">
-  Lazily applies a closure to every item.
-
-  ----
-
-  **Fields:**
-  ```zn
-  inner: I,
-  f: F,
-  ```
-
-  ----
-
-  **Interfaces:**
-  - `core.iter` : `Iterator` (`Item = U`)
-</Card>
-
-<Card title="FilterIter[I: Iterator, P]">
-  Lazily drops items the predicate rejects.
-
-  ----
-
-  **Fields:**
-  ```zn
-  inner: I,
-  pred: P,
-  ```
-
-  ----
-
-  **Interfaces:**
-  - `core.iter` : `Iterator` (`Item = I.Item`)
-</Card>
-
-<Card title="TakeIter[I: Iterator]">
-  Stops after a fixed number of items.
-
-  ----
-
-  **Fields:**
-  ```zn
-  inner: I,
-  remaining: usize,
-  ```
-
-  ----
-
-  **Interfaces:**
-  - `core.iter` : `Iterator` (`Item = I.Item`)
-</Card>
-
-<Card title="SkipIter[I: Iterator]">
-  Drops the first items and yields the rest.
-
-  ----
-
-  **Fields:**
-  ```zn
-  inner: I,
-  remaining: usize,
-  ```
-
-  ----
-
-  **Interfaces:**
-  - `core.iter` : `Iterator` (`Item = I.Item`)
 </Card>

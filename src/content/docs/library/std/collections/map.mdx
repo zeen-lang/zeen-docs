@@ -1,6 +1,6 @@
 ---
 title: Map
-description: Hash map with separate chaining, lookup, insertion and removal.
+description: Hash map with separate chaining.
 ---
 
 import { Badge, Card } from '@astrojs/starlight/components';
@@ -8,91 +8,75 @@ import { Badge, Card } from '@astrojs/starlight/components';
 **Module:** <Badge text="std.collections.map" variant="note" size="medium" /> <br/>
 **Source:** [std/collections/map.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/collections/map.zn) <br/>
 
-`HashMap[K, V]` stores entries in chained buckets over a `List`. The load factor is 0.75 and the bucket count doubles when it is crossed. Keys need `Hash + Eq`.
-
-```zn
-use std.collections.map;
-use std.string;
-
-fn main() {
-  let map: HashMap[String, i32] = HashMap.new();
-  const key: String = String.from("a");
-
-  const previous = map.insert(key, 1);
-
-  @println("{}", previous.is_none());
-
-  switch (map.get(&String.from("a"))) {
-    .Some(value) => @println("{}", *value),
-    .None => @println("nothing"),
-  }
-}
-```
+> **Usage Example**
+> ```zn
+> use std.collections.map;
+> use std.string;
+>
+> fn main() {
+>   let map: HashMap[String, i32] = HashMap.new();
+>   const key: String = String.from("a");
+>
+>   const previous = map.insert(key, 1);
+>
+>   @println("{}", previous.is_none());
+>
+>   switch (map.get(&String.from("a"))) {
+>     .Some(value) => @println("{}", *value),
+>     .None => @println("nothing"),
+>   }
+> }
+> ```
 
 ## Structures
-
 <Card title="HashMap[K: Hash + Eq, V]">
-  Separate chaining hash map over `List[List[Entry[K, V]]]`, load factor 0.75.
+  Hash map with separate chaining
 
   ----
-
-  **Fields:**
-  ```zn
-  buckets: List[List[Entry[K, V]]],
-  _len: usize,
-  _capacity: usize,
-  ```
 
   **Constructors:**
   ```zn
   pub fn new() Self;
-  ```
-  ```zn
   pub fn with_capacity(cap: usize) Self;
   ```
 
   **Getters:**
   ```zn
   pub fn len(*const self) usize;
-  ```
-  ```zn
   pub fn capacity(*const self) usize;
-  ```
-  ```zn
   pub fn is_empty(*const self) bool;
-  ```
-  ```zn
   pub fn contains_key(*const self, key: *const K) bool;
-  ```
-  ```zn
   pub fn get(*const self, key: *const K) Option[*const V];
-  ```
-  ```zn
   pub fn get_mut(*self, key: *const K) Option[*V];
+  pub fn bucket_count(*const self) usize;
+  pub fn bucket_len(*const self, index: usize) usize;
+  pub fn slot(*const self, index: usize, pos: usize) Option[*const BucketEntry[K, V]];
+  pub fn value_at(*self, index: usize, pos: usize) Option[*V];
   ```
 
   **Mutations:**
   ```zn
   pub fn insert(*self, key: K, value: V) Option[V];
-  ```
-  ```zn
+  pub fn entry(*self, key: K) Entry[K, V];
   pub fn remove(*self, key: *const K) Option[V];
-  ```
-  ```zn
-  pub fn remove_entry(*self, key: *const K) Option[Entry[K, V]];
-  ```
-  ```zn
+  pub fn remove_entry(*self, key: *const K) Option[BucketEntry[K, V]];
+  pub fn push_entry(*self, hash: u64, key: K, value: V) *V;
   pub fn clear(*self);
   ```
 
-  ----
+  **Iteration:**
+  ```zn
+  pub fn keys(*const self) HashMapKeys[K, V];
+  pub fn values(*const self) HashMapValues[K, V];
+  ```
 
   **Interfaces:**
-  - `core.ops` : `Drop`, `Clone` (when `K: Clone`, `V: Clone`)
+  - `core.iter` : `PtrIterator`, `MutPtrIterator`, `OwnedIterator`
+  - `core.ops` : `Drop`, `Clone`
 </Card>
 
-<Card title="Entry[K, V]">
-  One map entry. Field order puts `value` before `key` so the value drops first.
+<Card title="BucketEntry[K, V]">
+  Stored key, hash and value
 
   ----
 
@@ -103,11 +87,68 @@ fn main() {
   pub key: K,
   ```
 
-  **Methods:**
+  **Getters:**
   ```zn
   pub fn value_ptr(*self) *V;
-  ```
-  ```zn
   pub fn value_const_ptr(*const self) *const V;
+  pub fn key_ptr(*const self) *const K;
   ```
+</Card>
+
+<Card title="Entry[K: Hash + Eq, V]">
+  In-place entry for one key
+
+  ----
+
+  **Methods:**
+  ```zn
+  pub fn and_modify[F: Callable(*V) void](self, f: F) Self;
+  pub fn or_insert(self, default: V) *V;
+  pub fn or_insert_with[F: CallableOnce() V](self, f: F) *V;
+  ```
+</Card>
+
+<Card title="HashMapIter[K: Hash + Eq, V]">
+  Iterator over map entries
+
+  ----
+
+  **Interfaces:**
+  - `core.iter` : `Iterator` (`Item = *const BucketEntry[K, V]`)
+</Card>
+
+<Card title="HashMapIterMut[K: Hash + Eq, V]">
+  Mutable iterator over map values
+
+  ----
+
+  **Interfaces:**
+  - `core.iter` : `Iterator` (`Item = *V`)
+</Card>
+
+<Card title="HashMapKeys[K: Hash + Eq, V]">
+  Iterator over map keys
+
+  ----
+
+  **Interfaces:**
+  - `core.iter` : `Iterator` (`Item = *const K`)
+</Card>
+
+<Card title="HashMapValues[K: Hash + Eq, V]">
+  Iterator over map values
+
+  ----
+
+  **Interfaces:**
+  - `core.iter` : `Iterator` (`Item = *const V`)
+</Card>
+
+<Card title="OwnedHashMapIter[K: Hash + Eq, V]">
+  Owning iterator over map entries
+
+  ----
+
+  **Interfaces:**
+  - `core.iter` : `Iterator` (`Item = BucketEntry[K, V]`)
 </Card>

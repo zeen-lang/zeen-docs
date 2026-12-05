@@ -8,19 +8,21 @@ import { Badge, Card } from '@astrojs/starlight/components';
 **Module:** <Badge text="std.math" variant="note" size="medium" /> <br/>
 **Source:** [std/math.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/math.zn) <br/>
 
-`std.math` holds the numeric constants, a `Math` namespace of static helpers, the `Float` interface that `f32` and `f64` implement, and the raw declarations from `std.c.math`. The C declarations are not re-exported, so import them with `use std.c.math;`. Every double declaration has a single precision twin with an `f` suffix.
-
-```zn
-use std.math;
-
-fn main() {
-  const radius = 2.0;
-  const area = PI * Math.pow(radius, 2.0);
-
-  @println("{:.2} {:.2}", area, Math.sqrt(area));
-  @println("{} {} {}", Math.min(3, 5), Math.gcd(12, 18), (-2.0).abs());
-}
-```
+> Numeric constants, `Math[T]` helpers and the `Float` interface.
+>
+> **Usage Example**
+>
+> ```zn
+> use std.math;
+>
+> fn main() {
+>   const radius = 2.0;
+>   const area = PI * Math.pow(radius, 2.0);
+>
+>   @println("{:.2} {:.2}", area, Math.sqrt(area));
+>   @println("{} {} {}", Math.min(3, 5), Math.gcd(12, 18), (-2.0).abs());
+> }
+> ```
 
 ## Constants
 

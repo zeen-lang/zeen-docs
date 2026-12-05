@@ -63,7 +63,37 @@ import { Badge, Card } from '@astrojs/starlight/components';
   pub fn read_to_string(path: []const char) Result[String, IoError];
   ```
   ```zn
+  pub fn read_bytes(path: []const char) Result[List[u8], IoError];
+  ```
+  ```zn
   pub fn write(path: []const char, contents: []const char) Result[usize, IoError];
+  ```
+  ```zn
+  pub fn create_dir_all(path: []const char) Result[void, IoError];
+  ```
+  ```zn
+  pub fn remove_dir_all(path: []const char) Result[void, IoError];
+  ```
+  ```zn
+  pub fn copy(from: []const char, to: []const char) Result[u64, IoError];
+  ```
+  ```zn
+  pub fn hard_link(from: []const char, to: []const char) Result[void, IoError];
+  ```
+  ```zn
+  pub fn symlink(target: []const char, link_path: []const char) Result[void, IoError];
+  ```
+  ```zn
+  pub fn read_link(path: []const char) Result[String, IoError];
+  ```
+  ```zn
+  pub fn canonicalize(path: []const char) Result[String, IoError];
+  ```
+  ```zn
+  pub fn set_permissions(path: []const char, perms: Permissions) Result[void, IoError];
+  ```
+  ```zn
+  pub fn walk(path: []const char) Result[List[DirEntry], IoError];
   ```
 </Card>
 
@@ -108,6 +138,12 @@ import { Badge, Card } from '@astrojs/starlight/components';
   ```
   ```zn
   pub fn sync_all(*const self) Result[void, IoError];
+  ```
+  ```zn
+  pub fn set_len(*self, size: u64) Result[void, IoError];
+  ```
+  ```zn
+  pub fn try_clone(*const self) Result[File, IoError];
   ```
 
   **Interfaces:**
@@ -195,6 +231,18 @@ import { Badge, Card } from '@astrojs/starlight/components';
   ```zn
   pub fn mode(*const self) u32;
   ```
+  ```zn
+  pub fn file_type(*const self) FileType;
+  ```
+  ```zn
+  pub fn accessed(*const self) i64;
+  ```
+  ```zn
+  pub fn modified(*const self) i64;
+  ```
+  ```zn
+  pub fn created(*const self) i64;
+  ```
 </Card>
 
 <Card title="DirEntry">
@@ -218,6 +266,9 @@ import { Badge, Card } from '@astrojs/starlight/components';
   pub fn into_path(self) String;
   ```
   ```zn
+  pub fn path(*const self) []const char;
+  ```
+  ```zn
   pub fn is_dir(*const self) bool;
   ```
   ```zn
@@ -225,5 +276,43 @@ import { Badge, Card } from '@astrojs/starlight/components';
   ```
   ```zn
   pub fn is_symlink(*const self) bool;
+  ```
+</Card>
+
+<Card title="Permissions">
+  Read-only flag for a filesystem entry
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new() Self;
+  pub fn from_readonly(value: bool) Self;
+  ```
+
+  **Getters:**
+  ```zn
+  pub fn readonly(*const self) bool;
+  ```
+
+  **Setters:**
+  ```zn
+  pub fn set_readonly(*self, value: bool);
+  ```
+</Card>
+
+## Enums
+<Card title="FileType">
+  Kind of a filesystem entry
+
+  ----
+
+  ```zn
+  pub enum FileType {
+    File,
+    Dir,
+    Symlink,
+    Other,
+  }
   ```
 </Card>

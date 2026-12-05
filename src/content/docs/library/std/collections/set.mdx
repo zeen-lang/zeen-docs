@@ -1,6 +1,6 @@
 ---
 title: Set
-description: Hash set with insertion, lookup and removal.
+description: Hash set of unique values.
 ---
 
 import { Badge, Card } from '@astrojs/starlight/components';
@@ -8,81 +8,59 @@ import { Badge, Card } from '@astrojs/starlight/components';
 **Module:** <Badge text="std.collections.set" variant="note" size="medium" /> <br/>
 **Source:** [std/collections/set.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/collections/set.zn) <br/>
 
-`HashSet[T]` is a chained hash table of unique values. The load factor is 0.75 and the bucket count doubles when it is crossed. Elements need `Hash + Eq`.
-
-```zn
-use std.collections.set;
-
-fn main() {
-  let tags: HashSet[i32] = HashSet.new();
-
-  @println("{}", tags.insert(1));
-  @println("{}", tags.insert(1));
-  @println("{}", tags.insert(2));
-
-  @println("len: {}, has 2: {}", tags.len(), tags.contains(&2));
-}
-```
+> **Usage Example**
+> ```zn
+> use std.collections.set;
+>
+> fn main() {
+>   let tags: HashSet[i32] = HashSet.new();
+>
+>   @println("{}", tags.insert(1));
+>   @println("{}", tags.insert(1));
+>   @println("{}", tags.insert(2));
+>
+>   @println("len: {}, has 2: {}", tags.len(), tags.contains(&2));
+> }
+> ```
 
 ## Structures
-
 <Card title="HashSet[T: Hash + Eq]">
-  Separate chaining hash set, load factor 0.75.
+  Hash set with separate chaining
 
   ----
-
-  **Fields:**
-  ```zn
-  buckets: List[List[SetEntry[T]]],
-  _len: usize,
-  _capacity: usize,
-  ```
 
   **Constructors:**
   ```zn
   pub fn new() Self;
-  ```
-  ```zn
   pub fn with_capacity(cap: usize) Self;
   ```
 
   **Getters:**
   ```zn
   pub fn len(*const self) usize;
-  ```
-  ```zn
   pub fn capacity(*const self) usize;
-  ```
-  ```zn
   pub fn is_empty(*const self) bool;
-  ```
-  ```zn
   pub fn contains(*const self, value: *const T) bool;
-  ```
-  ```zn
   pub fn get(*const self, value: *const T) Option[*const T];
+  pub fn bucket_count(*const self) usize;
+  pub fn bucket_len(*const self, index: usize) usize;
+  pub fn slot(*const self, index: usize, pos: usize) Option[*const SetEntry[T]];
   ```
 
   **Mutations:**
   ```zn
   pub fn insert(*self, value: T) bool;
-  ```
-  ```zn
   pub fn remove(*self, value: *const T) bool;
-  ```
-  ```zn
   pub fn clear(*self);
   ```
 
-  ----
-
   **Interfaces:**
-  - `core.ops` : `Drop`, `Clone` (when `T: Clone`)
-  - `core.iter` : `FromIterator`
+  - `core.iter` : `PtrIterator`, `OwnedIterator`, `FromIterator`
+  - `core.ops` : `Drop`, `Clone`
 </Card>
 
 <Card title="SetEntry[T]">
-  Single set entry.
+  Stored value and its hash
 
   ----
 
@@ -91,4 +69,27 @@ fn main() {
   pub hash: u64,
   pub key: T,
   ```
+
+  **Getters:**
+  ```zn
+  pub fn key_ptr(*const self) *const T;
+  ```
+</Card>
+
+<Card title="HashSetIter[T: Hash + Eq]">
+  Iterator over set values
+
+  ----
+
+  **Interfaces:**
+  - `core.iter` : `Iterator` (`Item = *const T`)
+</Card>
+
+<Card title="OwnedHashSetIter[T: Hash + Eq]">
+  Owning iterator over set values
+
+  ----
+
+  **Interfaces:**
+  - `core.iter` : `Iterator` (`Item = T`)
 </Card>

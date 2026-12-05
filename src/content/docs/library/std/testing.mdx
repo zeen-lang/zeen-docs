@@ -32,3 +32,18 @@ pub fn assert_eq[T: Eq + Display](actual: T, expected: T);
 ```zn
 pub fn assert_eq_msg[T: Eq + Display](actual: T, expected: T, errorMessage: []const char);
 ```
+```zn
+pub fn assert_ne[T: Eq + Display](actual: T, expected: T);
+```
+```zn
+pub fn assert_some[T](value: Option[T]);
+```
+```zn
+pub fn assert_none[T](value: Option[T]);
+```
+```zn
+pub fn assert_ok[T, E](value: Result[T, E]);
+```
+```zn
+pub fn assert_err[T, E](value: Result[T, E]);
+```

@@ -43,6 +43,9 @@ import { Badge, Card } from '@astrojs/starlight/components';
   ```zn
   pub fn from_micros(us: u64) Self;
   ```
+  ```zn
+  pub fn from_parts(secs: u64, nanos: u32) Self;
+  ```
 
   **Getters:**
   ```zn
@@ -83,6 +86,31 @@ import { Badge, Card } from '@astrojs/starlight/components';
   **Getters:**
   ```zn
   pub fn elapsed(*const self) Duration;
+  ```
+</Card>
+
+<Card title="SystemTime">
+  Wall clock timestamp
+
+  ----
+
+  **Fields:**
+  ```zn
+  secs: i64,
+  nanos: u32,
+  ```
+
+  **Constructors:**
+  ```zn
+  pub fn now() Self;
+  pub fn from_unix(secs: i64, nanos: u32) Self;
+  ```
+
+  **Getters:**
+  ```zn
+  pub fn unix_secs(*const self) i64;
+  pub fn since_epoch(*const self) Duration;
+  pub fn duration_since(*const self, earlier: *const Self) Duration;
   ```
 </Card>
 

@@ -93,11 +93,18 @@ import { Badge, Card } from '@astrojs/starlight/components';
   ```zn
   inner: List[Header],
   ```
+  **Constructors:**
+  ```zn
+  pub fn new() Self;
+  ```
+  **Getters:**
+  ```zn
+  pub fn len(*const self) usize;
+  pub fn at(*const self, index: usize) Option[*Header];
+  ```
   **Methods:**
   ```zn
   pub fn push(*self, name: String, value: String);
-  ```
-  ```zn
   pub fn get(*const self, name: []const char) Option[String];
   ```
 </Card>
@@ -339,5 +346,42 @@ import { Badge, Card } from '@astrojs/starlight/components';
   **Send:**
   ```zn
   pub fn send(*self, stream: *TcpStream) Result[void, IoError];
+  ```
+</Card>
+
+<Card title="Client">
+  Plain HTTP/1.1 client
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new() Self;
+  ```
+
+  **Methods:**
+  ```zn
+  pub fn get(*const self, url: []const char) Result[ClientResponse, IoError];
+  pub fn post(*const self, url: []const char, body: []const char) Result[ClientResponse, IoError];
+  pub fn request(
+    *const self,
+    method: Method,
+    url: []const char,
+    headers: *const Headers,
+    body: []const char,
+  ) Result[ClientResponse, IoError];
+  ```
+</Card>
+
+<Card title="ClientResponse">
+  Parsed client response
+
+  ----
+
+  **Getters:**
+  ```zn
+  pub fn status_code(*const self) u16;
+  pub fn header(*const self, name: []const char) Option[String];
+  pub fn body(*const self) []const char;
   ```
 </Card>

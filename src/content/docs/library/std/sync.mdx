@@ -50,6 +50,9 @@ import { Badge, Card } from '@astrojs/starlight/components';
   ```zn
   pub fn into_inner(self) T;
   ```
+  ```zn
+  pub fn data(*const self) *T;
+  ```
 
   **Interfaces:**
   - `core.ops` : `Drop`
@@ -164,4 +167,78 @@ import { Badge, Card } from '@astrojs/starlight/components';
   **Interfaces:**
   - `core.ops` : `Clone`, `Drop`, `Deref[T: Copy]`, `DerefPtr`
   - `core.io` : `Display[T: Display]`, `Debug[T: Debug]`
+</Card>
+
+<Card title="Once">
+  Runs a closure once
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new() Self;
+  ```
+
+  **Getters:**
+  ```zn
+  pub fn is_done(*self) bool;
+  ```
+
+  **Methods:**
+  ```zn
+  pub fn call_once[F: CallableOnce() void](*self, f: F);
+  ```
+</Card>
+
+<Card title="Condvar">
+  Condition variable
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new() Self;
+  ```
+
+  **Methods:**
+  ```zn
+  pub fn wait[T](*self, guard: *MutexGuard[T]);
+  pub fn notify_one(*self);
+  pub fn notify_all(*self);
+  ```
+</Card>
+
+<Card title="ChannelState[T]">
+  Shared channel buffer
+
+  ----
+
+  **Fields:**
+  ```zn
+  pub items: Deque[T],
+  pub capacity: usize,
+  pub closed: bool,
+  ```
+</Card>
+
+<Card title="Channel[T]">
+  Bounded channel
+
+  ----
+
+  **Constructors:**
+  ```zn
+  pub fn new(capacity: usize) Self;
+  ```
+
+  **Methods:**
+  ```zn
+  pub fn send(*self, value: T) bool;
+  pub fn recv(*self) Option[T];
+  pub fn try_send(*self, value: T) bool;
+  pub fn try_recv(*self) Option[T];
+  pub fn close(*self);
+  pub fn is_closed(*self) bool;
+  pub fn len(*self) usize;
+  ```
 </Card>

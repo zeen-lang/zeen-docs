@@ -8,19 +8,21 @@ import { Badge, Card } from '@astrojs/starlight/components';
 **Module:** <Badge text="std.string" variant="note" size="medium" /> <br/>
 **Source:** [std/string.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/string.zn) <br/>
 
-`String` owns a heap buffer of UTF-8 bytes. It grows geometrically, implements `StrWriter` so `@format` and `Display` can write into it, and exposes both byte and rune access.
-
-```zn
-use std.string;
-
-fn main() {
-  let text: String = String.from("hello");
-
-  text.push_str(" world");
-
-  @println("{}", text);
-}
-```
+> Heap string with byte and rune access.
+>
+> **Usage Example**
+>
+> ```zn
+> use std.string;
+>
+> fn main() {
+>   let text: String = String.from("hello");
+>
+>   text.push_str(" world");
+>
+>   @println("{}", text);
+> }
+> ```
 
 ## Structures
 
@@ -61,6 +63,9 @@ fn main() {
   ```zn
   pub fn from_list(value: *const List[char]) Self;
   ```
+  ```zn
+  pub fn join(parts: *const List[String], delim: []const char) Self;
+  ```
 
   **Byte access:**
   ```zn
@@ -83,6 +88,12 @@ fn main() {
   ```
   ```zn
   pub fn to_list(*const self) List[char];
+  ```
+  ```zn
+  pub fn to_bytes(*const self) []const u8;
+  ```
+  ```zn
+  pub fn to_byte_list(*const self) List[u8];
   ```
 
   **Byte search:**
@@ -171,6 +182,12 @@ fn main() {
   ```zn
   pub fn truncate(*self, new_len: usize);
   ```
+  ```zn
+  pub fn insert(*self, index: usize, value: char) bool;
+  ```
+  ```zn
+  pub fn retain[P: Callable(char) bool](*self, pred: P);
+  ```
 
   **Trimming:**
   ```zn
@@ -189,6 +206,15 @@ fn main() {
   ```
   ```zn
   pub fn split_rune(*const self, delim: Rune) List[Self];
+  ```
+  ```zn
+  pub fn splitn(*const self, n: usize, delim: char) List[Self];
+  ```
+  ```zn
+  pub fn split_whitespace(*const self) List[Self];
+  ```
+  ```zn
+  pub fn lines(*const self) List[Self];
   ```
 
   **Parsing:**

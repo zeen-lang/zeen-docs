@@ -8,26 +8,7 @@ import { Badge, Card } from '@astrojs/starlight/components';
 **Module:** <Badge text="core.slice" variant="note" size="medium" /> <br/>
 **Source:** [core/slice.zn](https://github.com/zeen-lang/zeen/blob/main/lib/core/slice.zn) <br/>
 
-## Interfaces
-
-<Card title="Sliceable">
-  Produces a slice view over a range of the container.
-
-  ----
-
-  **Generic parameters:**
-  ```zn
-  [T]
-  ```
-
-  **Methods:**
-  ```zn
-  pub fn slice(*const self, range: Range) []T;
-  ```
-</Card>
-
 ## Structures
-
 <Card title="Range">
   Bounds of a slice or an index range:
 
@@ -61,4 +42,21 @@ import { Badge, Card } from '@astrojs/starlight/components';
   **Interfaces:**
   - `core.ops` : `Copy`
   - `core.iter` : `Iterator` (`Item = usize`, yields every index in the range)
+</Card>
+
+## Interfaces
+<Card title="Sliceable">
+  Produces a slice view over a range of the container.
+
+  ----
+
+  **Generic parameters:**
+  ```zn
+  [T]
+  ```
+
+  **Methods:**
+  ```zn
+  pub fn slice(*const self, range: Range) []T;
+  ```
 </Card>
