@@ -202,6 +202,14 @@ fn main() {
     example: `fn compute() i32 {\n  return 2;\n}\n\nconst LIMIT: i32 = compute();\n\nfn main() {\n  const x = 2;\n\n  switch (x) {\n    LIMIT => @println("hit"),\n    _ => @println("miss"),\n  }\n}`,
   },
   {
+    code: 'zeen::resolver::non_literal_const_argument',
+    severity: 'error',
+    stage: 'zeen-resolve',
+    message: 'The named constant has no literal value usable as a const generic argument.',
+    help: 'Declare the constant with a literal or an integer arithmetic expression.',
+    example: `fn width() usize {\n  return 4;\n}\n\nconst LEN: usize = width();\n\nstruct Buffer[N: comptime_uint] {\n  data: [N]u8,\n}\n\nfn main() {\n  const buffer: Buffer[LEN] = @uninit();\n\n  @println("{}", buffer.data.len);\n}`,
+  },
+  {
     code: 'zeen::resolver::private_item',
     severity: 'error',
     stage: 'zeen-resolve',
@@ -384,6 +392,29 @@ fn main() {}`
     example: `fn main() {\n  const f = || {\n    return 1;\n  };\n\n  @println("{}", f());\n}`,
   },
   {
+    code: 'zeen::typechecker::const_arg_not_const',
+    severity: 'error',
+    stage: 'zeen-typecheck',
+    message: 'A const generic argument must be a literal or a comptime constant.',
+    help: 'Pass a literal, a `comptime` constant, or a const generic parameter, not a runtime value.',
+  },
+  {
+    code: 'zeen::typechecker::const_array_length_mismatch',
+    severity: 'error',
+    stage: 'zeen-typecheck',
+    message: 'The array literal length does not match the const generic length.',
+    help: 'Write exactly `N` elements, or use `{value; N}` to repeat one value.',
+    example: `fn literal[N: comptime_uint](values: [N]i32) [N]i32 {\n  return {1, 2, 3};\n}\n\nfn main() {\n  const a = literal({1, 2, 3});\n\n  @println("{}", a.len);\n}`,
+  },
+  {
+    code: 'zeen::typechecker::const_generic_arg_mismatch',
+    severity: 'error',
+    stage: 'zeen-typecheck',
+    message: 'The const generic argument has the wrong kind of value.',
+    help: 'Pass a value of the declared kind: `comptime_uint`, `comptime_int`, `comptime_bool` or `comptime_char`.',
+    example: `struct Buffer[N: comptime_uint] {\n  data: [N]u8,\n}\n\nfn main() {\n  const buffer: Buffer[true] = @uninit();\n\n  @println("{}", buffer.data.len);\n}`,
+  },
+  {
     code: 'zeen::typechecker::continue_outside_loop',
     severity: 'error',
     stage: 'zeen-typecheck',
@@ -476,7 +507,7 @@ fn main() {}`
     severity: 'error',
     stage: 'zeen-typecheck',
     message: 'The format string or its arguments do not match.',
-    help: 'Check braces, format specifiers and the number of arguments.',
+    help: 'Check braces and specifiers. Width and `<`/`>` alignment are supported; centering (`^`) is not.',
     example: `fn main() {\n  @println("{", 1);\n}`,
   },
   {
@@ -511,14 +542,6 @@ fn main() {}`
     help: 'Add an interface bound that provides the operator.',
   },
   {
-    code: 'zeen::typechecker::implicit_array_to_slice',
-    severity: 'error',
-    stage: 'zeen-typecheck',
-    message: 'Cannot implicitly convert an array to a slice.',
-    help: 'Take a full-range slice to build a slice: `arr[..]`.',
-    example: `fn total(values: []const i32) i32 {\n  return values.len();\n}\n\nfn main() {\n  const values = {1, 2, 3};\n\n  @println("{}", total(values));\n}`,
-  },
-  {
     code: 'zeen::typechecker::int_literal_out_of_range',
     severity: 'error',
     stage: 'zeen-typecheck',
@@ -537,6 +560,14 @@ fn main() {}`
 
   @println("{}", value);
 }`,
+  },
+  {
+    code: 'zeen::typechecker::invalid_memory_operand',
+    severity: 'error',
+    stage: 'zeen-typecheck',
+    message: '`@memset` or `@memcpy` received a value that is not a byte buffer.',
+    help: 'Pass `[]u8`, `*[N]u8`, `[]char` or `*[N]char`, and keep the destination mutable.',
+    example: `fn main() {\n  const text: []const char = "hello";\n\n  @memset(text, 0);\n\n  @println("{}", text.len);\n}`,
   },
   {
     code: 'zeen::typechecker::interface_method_missing',
@@ -1230,6 +1261,14 @@ fn main() {
 }`,
   },
   {
+    code: 'zeen::mir::invalid_array_length',
+    severity: 'error',
+    stage: 'zeen-mir',
+    message: 'The array length is invalid after const substitution.',
+    help: 'The length must not go negative, overflow the integer, or divide by zero.',
+    example: `fn grow[N: comptime_uint]() [N - 5]u8 {\n  return @uninit();\n}\n\nfn main() {\n  const big = grow#[2]();\n\n  @println("{}", big.len);\n}`,
+  },
+  {
     code: 'zeen::mir::runtime_fat_coercion',
     severity: 'error',
     stage: 'zeen-mir',
@@ -1273,6 +1312,14 @@ fn main() {
     stage: 'zeen-codegen',
     message: 'LLVM failed to verify the generated module.',
     help: 'This is a compiler bug. Please report it with the full output.',
+  },
+  {
+    code: 'zeen::typechecker::zero_const_arg',
+    severity: 'error',
+    stage: 'zeen-typecheck',
+    message: 'A const generic argument of `0` is not allowed.',
+    help: 'Zero-length arrays are not allowed. Use a slice or a non-zero length.',
+    example: `struct Buffer[N: comptime_uint] {\n  data: [N]u8,\n}\n\nfn main() {\n  const buffer: Buffer[0] = @uninit();\n\n  @println("{}", buffer.data.len);\n}`,
   },
   {
     code: 'zeen::typechecker::array_length_overflow',
