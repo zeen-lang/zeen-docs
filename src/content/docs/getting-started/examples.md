@@ -288,11 +288,8 @@ fn main() {
 [comptime][main.zn:7]   age
 ```
 
-More examples live in the topic pages.
-
-## Walking a directory
-
-A recursive walk that prints a tree, colours directories and indents each name with dynamic format width.
+## Small `tree` utility
+A small analogue of `tree` utility
 
 ```zn
 use std.fs;
