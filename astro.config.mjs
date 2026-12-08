@@ -57,7 +57,7 @@ export default defineConfig({
 					items: [
 						{ label: 'Introduction', slug: 'getting-started/introduction' },
 						{ label: 'Installation', slug: 'getting-started/installation' },
-						{ label: 'Code Examples', slug: 'getting-started/examples' },
+						{ label: 'Examples', slug: 'getting-started/examples' },
 						{ label: 'Compiler Errors', slug: 'getting-started/compiler-errors' },
 					],
 				},
