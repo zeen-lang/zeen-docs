@@ -289,3 +289,47 @@ fn main() {
 ```
 
 More examples live in the topic pages.
+
+## Walking a directory
+
+A recursive walk that prints a tree, colours directories and indents each name with dynamic format width.
+
+```zn
+use std.fs;
+use std.io;
+use std.process;
+use std.terminal;
+
+comptime DefaultEntryPath = ".";
+
+fn print_entry(name: []const char, is_dir: bool, indent: u32) {
+  const label = if (is_dir)
+    TerminalStyle.new().fg(TerminalColor.Blue).paint(@format("{}/", name)[..])
+  else
+    String.from(name);
+
+  @println("{:*}{}", indent, "", label)
+}
+
+fn walk_dir(path: []const char, indent: u32) Result[void, IoError] {
+  const entries = Fs.read_dir(path)?;
+
+  for (entry : entries.into_iter()) {
+    print_entry(entry.get_name(), entry.is_dir(), indent);
+
+    if (entry.is_dir())
+      walk_dir(entry.get_path(), indent + 1)?;
+  }
+
+  Result.Ok(.{})
+}
+
+fn main() Result[void, IoError] {
+  const path = if (Process.args_count() > 1)
+    Process.args_iter().skip(1).next().unwrap()
+  else
+    DefaultEntryPath;
+
+  walk_dir(path, 0)
+}
+```

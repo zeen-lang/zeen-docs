@@ -73,6 +73,38 @@ fn main() {
 }
 ```
 
+## Escapes
+
+Strings, chars and byte chars accept escape sequences. Besides `\n`, `\t`, `\r`, `\0`, `\\`, `\'` and `\"`, literals take control sequences and two hexadecimal forms:
+
+| Escape | Value | String | `char` | `b''` |
+|---|---|---|---|---|
+| `\e` | ESC, 0x1B | yes | yes | yes |
+| `\a` | bell, 0x07 | yes | yes | yes |
+| `\b` | backspace, 0x08 | yes | yes | yes |
+| `\f` | form feed, 0x0C | yes | yes | yes |
+| `\v` | vertical tab, 0x0B | yes | yes | yes |
+| `\xNN` | byte from two hex digits | 0x00..0x7F | 0x00..0x7F | 0x00..0xFF |
+| `\u{...}` | Unicode scalar, UTF-8 in a string | 0..0x10FFFF | ASCII | ASCII |
+
+`\x` needs exactly two hex digits, in either case. `\u{...}` takes one to six hex digits up to 0x10FFFF, and surrogates from D800 to DFFF are rejected.
+
+A string stores UTF-8, so `\xNN` stops at 0x7F there. Use `\u{...}` for a higher code point. A char is ASCII, while a byte char accepts `\xNN` across the whole `u8` range. The form without braces, `\u0041`, is rejected, and the compiler suggests `\u{41}`.
+
+```zn
+fn main() {
+  @println("\e[1mbold\e[0m");
+
+  const face = "\u{1F600}";
+  const esc: char = '\e';
+  const high: u8 = b'\xFF';
+
+  @println("{} {:?} {:?}", face, esc, high);
+}
+```
+
+Octal `\NNN`, `\uNNNN`, `\UNNNNNNNN`, `\?`, `\N{name}` and `\s` are not supported.
+
 ## Chars
 
 A char is one byte written between single quotes. Escape sequences such as `\n` and `\t` work. Only ASCII fits, since `char` stores a single byte:
@@ -98,8 +130,9 @@ A byte char has the `u8` type and uses the same escapes with a `b` prefix:
 fn main() {
   const letter: u8 = b'a';
   const terminator: u8 = b'\0';
+  const high: u8 = b'\xFF';
 
-  @println("{} {}", letter, terminator);
+  @println("{} {} {}", letter, terminator, high);
 }
 ```
 

@@ -263,7 +263,13 @@ import { Badge, Card } from '@astrojs/starlight/components';
   pub fn into_name(self) String;
   ```
   ```zn
+  pub fn get_name(*const self) []const char;
+  ```
+  ```zn
   pub fn into_path(self) String;
+  ```
+  ```zn
+  pub fn get_path(*const self) []const char;
   ```
   ```zn
   pub fn path(*const self) []const char;

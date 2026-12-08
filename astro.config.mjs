@@ -255,6 +255,7 @@ export default defineConfig({
 								{ label: 'rand', slug: 'library/std/rand' },
 								{ label: 'string', slug: 'library/std/string' },
 								{ label: 'sync', slug: 'library/std/sync' },
+								{ label: 'terminal', slug: 'library/std/terminal' },
 								{ label: 'testing', slug: 'library/std/testing' },
 								{ label: 'thread', slug: 'library/std/thread' },
 								{ label: 'time', slug: 'library/std/time' },

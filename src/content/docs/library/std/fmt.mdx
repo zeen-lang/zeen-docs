@@ -1,6 +1,6 @@
 ---
 title: Fmt
-description: Number formatting and parsing.
+description: Number formatting, parsing and padding.
 ---
 
 import { Badge, Card } from '@astrojs/starlight/components';
@@ -8,11 +8,11 @@ import { Badge, Card } from '@astrojs/starlight/components';
 **Module:** <Badge text="std.fmt" variant="note" size="medium" /> <br/>
 **Source:** [std/fmt.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/fmt.zn) <br/>
 
-> Number formatting and parsing.
+> Number formatting, parsing and padding.
 
 ## Structures
 <Card title="Fmt">
-  Numeric formatting and parsing helpers
+  Numeric formatting, parsing and padding helpers
 
   ----
 
@@ -21,6 +21,14 @@ import { Badge, Card } from '@astrojs/starlight/components';
   pub fn write_uint[W: StrWriter](out: *W, value: u64) void;
   pub fn write_int[W: StrWriter](out: *W, value: i64) void;
   pub fn write_hex[W: StrWriter](out: *W, value: u64) void;
+  ```
+
+  **Padding:**
+  ```zn
+  pub fn pad(value: []const char, width: usize) String;
+  ```
+  ```zn
+  pub fn align(value: []const char, width: usize, align: Align) String;
   ```
 
   **Parsers:**
@@ -35,5 +43,20 @@ import { Badge, Card } from '@astrojs/starlight/components';
   pub fn parse_u64(s: []const char) Option[u64];
   pub fn parse_f32(s: []const char) Option[f32];
   pub fn parse_f64(s: []const char) Option[f64];
+  ```
+</Card>
+
+## Enums
+<Card title="Align">
+  Side used by `Fmt.align`
+
+  ----
+
+  **Variants:**
+  ```zn
+  pub enum Align {
+    Left,
+    Right,
+  }
   ```
 </Card>

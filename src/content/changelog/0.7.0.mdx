@@ -1,0 +1,95 @@
+---
+version: 0.7.0
+date: 2026-12-08
+description: Literal escapes, dynamic format width and terminal styling.
+---
+
+This release adds hexadecimal and Unicode escapes to literals, dynamic width in format strings, the `std.terminal` module and padding helpers in `std.fmt`. Windows builds now find MSVC and the Windows SDK from the environment. The LSP adds extern functions to completion and indents new lines after braces. There are no breaking changes.
+
+## Escapes in literals
+
+Strings, chars and byte chars accept `\e`, `\a`, `\b`, `\f`, `\v`, `\xNN` and `\u{...}`:
+
+```zn
+fn main() {
+  @println("\e[1mbold\e[0m");
+
+  const face = "\u{1F600}";
+  const high: u8 = b'\xFF';
+
+  @println("{} {}", face, high);
+}
+```
+
+`\x` needs exactly two hex digits. `\u{...}` takes one to six digits up to 0x10FFFF and rejects surrogates. A string stores UTF-8, so `\xNN` there stops at 0x7F and higher code points use `\u{...}`. A char stays ASCII, while a byte char accepts `\xNN` across the whole `u8` range. An invalid escape now reports the reason, such as missing digits or a value outside the allowed range. [Constant Literals](/language-basics/constant-literals/) has the table.
+
+## Dynamic format width
+
+A `*` in the width slot reads the width from an argument that comes before the value, as in `printf`. It works after `:`, after an alignment flag and after a kind name:
+
+```zn
+fn main() {
+  @println("[{:>*}]", 8, "hi");
+  @println("[{hex:0*}]", 6, 10);
+}
+```
+
+```text
+[      hi]
+[00000a]
+```
+
+The width accepts any integer type and is converted to `i32` internally. Only the width is dynamic: there is no `.*` precision. [Printing and Formatting](/language-basics/printing-formatting/) covers the combinations.
+
+## Terminal styles
+
+`std.terminal` adds `TerminalColor`, `TerminalStyle` and `Terminal.enabled`. The setters return a new style, so calls build a chain:
+
+```zn
+use std.terminal;
+
+fn main() {
+  const text = TerminalStyle.new()
+    .fg(TerminalColor.Red)
+    .bold()
+    .paint("Error");
+
+  @println("{}", text);
+}
+```
+
+`paint` wraps the text in ANSI codes when color is enabled and returns a plain string otherwise. `CLICOLOR_FORCE` and `FORCE_COLOR` force color on, a non-empty `NO_COLOR` and `TERM=dumb` force it off, and the default checks whether stdout is a tty. On Windows the module enables `ENABLE_VIRTUAL_TERMINAL_PROCESSING`. [Terminal](/library/std/terminal/) lists the colors and attributes.
+
+## Standard library
+
+`std.fmt` gains `Fmt.pad` and `Fmt.align`. Both pad a string to a width with spaces, and `Align.Left` or `Align.Right` picks the side. A string that is already wider than the width comes back unchanged:
+
+```zn
+use std.fmt;
+
+fn main() {
+  const left = Fmt.align("hi", 6, Align.Left);
+  const right = Fmt.pad("hi", 6);
+
+  @println("[{}] [{}]", left, right);
+}
+```
+
+`DirEntry` gains `get_name` and `get_path`, which return borrowed `[]const char` slices without allocating. `into_name`, `into_path` and `path` remain. [Fs](/library/std/fs/) has the full API.
+
+## Windows
+
+The compiler finds MSVC and the Windows SDK from the environment and names the missing component when discovery fails. Verbatim `\\?\` prefixes are stripped from tool paths in `extern link`. The standard streams are linked, and `std.env` reads environment variables through Win32.
+
+## LSP
+
+Extern functions appear in completion with their signatures and badges, and hover shows the declaration. A new line after `{` is indented, following the client's tab settings.
+
+## Fixes
+
+- The implicit `[N]T` to `[*]T` coercion no longer crashes the program.
+- Format width is now evaluated after earlier segments are flushed.
+
+## Full changelog
+
+https://github.com/zeen-lang/zeen/compare/v0.6.0...v0.7.0

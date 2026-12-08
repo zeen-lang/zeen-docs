@@ -53,7 +53,7 @@ Two flags work on every subcommand: `--no-color` and `--manifest-path <PATH>`, w
 [package]
 name = "hello"
 version = "0.0.0"
-zeen = "^0.6.0"
+zeen = "^0.7.0"
 type = "bin"
 description = "A small Zeen program"
 
@@ -86,7 +86,7 @@ math = { git = "https://github.com/mealet/math", rev = "dev" }
 | `repository` | Optional repository URL |
 | `license` | Optional license identifier |
 
-Both version fields follow semver: `1.4.2` is major, minor and patch, and a caret range such as `^0.6.0` accepts any `0.6.x` release but not `0.7.0`. Zora compares `zeen` against `zeen --version` before the build and stops when the installed compiler falls outside the range.
+Both version fields follow semver: `1.4.2` is major, minor and patch, and a caret range such as `^0.7.0` accepts any `0.7.x` release but not `0.8.0`. Zora compares `zeen` against `zeen --version` before the build and stops when the installed compiler falls outside the range.
 
 ### `[build]`
 

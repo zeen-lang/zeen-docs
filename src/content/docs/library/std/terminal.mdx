@@ -1,0 +1,148 @@
+---
+title: Terminal
+description: ANSI colors and text styles for terminal output.
+---
+
+import { Badge, Card } from '@astrojs/starlight/components';
+
+**Module:** <Badge text="std.terminal" variant="note" size="medium" /> <br/>
+**Source:** [std/terminal.zn](https://github.com/zeen-lang/zeen/blob/main/lib/std/src/terminal.zn) <br/>
+
+> ANSI colors and text styles for terminal output.
+>
+> **Usage Example**
+> ```zn
+> use std.terminal;
+>
+> fn main() {
+>   const text = TerminalStyle.new()
+>     .fg(TerminalColor.Red)
+>     .bold()
+>     .paint("Error");
+>
+>   @println("{}", text);
+> }
+> ```
+
+## Enums
+<Card title="TerminalColor">
+  ANSI terminal color
+
+  ----
+
+  **Variants:**
+  ```zn
+  pub enum TerminalColor {
+    Default,
+    Black,
+    Red,
+    Green,
+    Yellow,
+    Blue,
+    Magenta,
+    Cyan,
+    White,
+    BrightBlack,
+    BrightRed,
+    BrightGreen,
+    BrightYellow,
+    BrightBlue,
+    BrightMagenta,
+    BrightCyan,
+    BrightWhite,
+  }
+  ```
+
+  **Getters:**
+  ```zn
+  pub fn fg_code(*const self) u8;
+  ```
+  ```zn
+  pub fn bg_code(*const self) u8;
+  ```
+
+  **Interfaces:**
+  - `core.ops` : `Copy`
+</Card>
+
+## Structures
+<Card title="TerminalStyle">
+  Text style with colors and attributes
+
+  ----
+
+  **Fields:**
+  ```zn
+  _fg: TerminalColor,
+  _bg: TerminalColor,
+  _bold: bool,
+  _dim: bool,
+  _italic: bool,
+  _underline: bool,
+  _blink: bool,
+  _reverse: bool,
+  _hidden: bool,
+  _strikethrough: bool,
+  ```
+
+  **Constructors:**
+  ```zn
+  pub fn new() Self;
+  ```
+
+  **Setters:**
+  ```zn
+  pub fn fg(self, color: TerminalColor) Self;
+  ```
+  ```zn
+  pub fn bg(self, color: TerminalColor) Self;
+  ```
+  ```zn
+  pub fn bold(self) Self;
+  ```
+  ```zn
+  pub fn dim(self) Self;
+  ```
+  ```zn
+  pub fn italic(self) Self;
+  ```
+  ```zn
+  pub fn underline(self) Self;
+  ```
+  ```zn
+  pub fn blink(self) Self;
+  ```
+  ```zn
+  pub fn reverse(self) Self;
+  ```
+  ```zn
+  pub fn hidden(self) Self;
+  ```
+  ```zn
+  pub fn strikethrough(self) Self;
+  ```
+
+  **Methods:**
+  ```zn
+  pub fn paint(*const self, text: []const char) String;
+  ```
+  ```zn
+  pub fn write[W: Write](*const self, out: *W, text: []const char) Result[usize, IoError];
+  ```
+
+  **Interfaces:**
+  - `core.ops` : `Copy`
+</Card>
+
+<Card title="Terminal">
+  Terminal capability checks
+
+  ----
+
+  **Methods:**
+  ```zn
+  pub fn enabled() bool;
+  ```
+</Card>
+
+`Terminal.enabled` forces color on with `CLICOLOR_FORCE` or `FORCE_COLOR`, and off with a non-empty `NO_COLOR` or `TERM=dumb`. Otherwise it returns true only when stdout is a tty. On Windows it enables `ENABLE_VIRTUAL_TERMINAL_PROCESSING`. `TerminalStyle.paint` and `write` return the text without escape codes when color is disabled or the style is empty.

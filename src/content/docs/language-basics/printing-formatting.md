@@ -54,6 +54,7 @@ The format string has to be a literal, because every specifier is checked before
 | `{:W}` | pad to width `W`, right aligned |
 | `{:<W}` / `{:>W}` | pad to width `W`, left or right aligned |
 | `{:0W}` | pad to width `W` with zeros |
+| `{:*}` | pad to a width taken from the next argument |
 | `{{` and `}}` | literal braces |
 
 ```zn
@@ -90,6 +91,31 @@ Width, alignment and zero padding go after the colon. The kind can stand before 
 | `{:08.3}` | `@println("[{:08.3}]", 3.14159)` | `[0003.142]` |
 | `{:10.2}` | `@println("[{:10.2}]", 3.14159)` | `[      3.14]` |
 | `{hex:04}` | `@println("[{hex:04}]", 10)` | `[000a]` |
+| `{:*}` | `@println("[{:*}]", 8, "hi")` | `[      hi]` |
+| `{:>*}` | `@println("[{:>*}]", 8, "hi")` | `[      hi]` |
+| `{:<*}` | `@println("[{:<*}]", 8, "hi")` | `[hi      ]` |
+| `{:0*x}` | `@println("[{:0*x}]", 6, 10)` | `[00000a]` |
+| `{hex:0*}` | `@println("[{hex:0*}]", 6, 10)` | `[00000a]` |
+
+A `*` in the width slot reads the width from an argument instead of the format string. The width argument comes before the value, as in `printf`, so one placeholder consumes two arguments:
+
+```zn
+fn main() {
+  const width: usize = 7;
+
+  @println("[{:*}]", width, "usize");
+  @println("[{hex:0*}]", 6, 10);
+  @println("[{:*.3}]", 10, 3.14159);
+}
+```
+
+```text
+[  usize]
+[00000a]
+[     3.142]
+```
+
+`*` works wherever a number can: after `:`, after an alignment flag and after a kind name. The width accepts any integer type and is converted to `i32` internally. A negative width is not checked, and printf treats it as left alignment by its magnitude. Only the width is dynamic: there is no `.*` precision.
 
 ```zn
 fn main() {
