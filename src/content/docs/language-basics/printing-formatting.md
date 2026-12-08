@@ -115,7 +115,7 @@ fn main() {
 [     3.142]
 ```
 
-`*` works wherever a number can: after `:`, after an alignment flag and after a kind name. The width accepts any integer type and is converted to `i32` internally. A negative width is not checked, and printf treats it as left alignment by its magnitude. Only the width is dynamic: there is no `.*` precision.
+`*` sits wherever a number does: after `:`, after an alignment flag and after a kind name. Any integer type works, and only the width is dynamic, so there is no `.*` precision.
 
 ```zn
 fn main() {
