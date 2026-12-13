@@ -1,0 +1,25 @@
+---
+import { highlightCode, highlightZeen } from '../lib/highlight';
+import { nameExamples } from '../data/landing';
+
+const cards = [
+	{ name: 'Zeen', lines: await highlightZeen(nameExamples.zeen) },
+	{ name: 'Rust', lines: await highlightCode(nameExamples.rust, 'rust') },
+	{ name: 'Zig', lines: await highlightCode(nameExamples.zig, 'zig') },
+];
+---
+
+<div class="zn-langs">
+	{cards.map((card) => (
+		<div class="zn-lang">
+			<p class="zn-lang__name">{card.name}</p>
+			<figure class="zn-window zn-window--panel">
+				<pre class="zn-code"><code>{card.lines.map((line) => (
+					<span class="l">{line.map((token) => (
+						token.style ? <span style={token.style}>{token.content}</span> : token.content
+					))}</span>
+				))}</code></pre>
+			</figure>
+		</div>
+	))}
+</div>

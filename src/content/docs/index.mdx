@@ -19,8 +19,9 @@ import Benchmark from '../../components/Benchmark.astro';
 import CodeSample from '../../components/CodeSample.astro';
 import CompilerError from '../../components/CompilerError.astro';
 import Icon from '../../components/Icon.astro';
+import LangCompare from '../../components/LangCompare.astro';
 import ScrollReveal from '../../components/ScrollReveal.astro';
-import { comptimeExample, moveExample } from '../../data/landing';
+import { cInteropExample, comptimeExample, moveExample, pointerExample } from '../../data/landing';
 
 <section class="zn-features" data-reveal>
 	<h2 class="zn-features__title">Language features</h2>
@@ -62,6 +63,8 @@ import { comptimeExample, moveExample } from '../../data/landing';
 				</div>
 				<p class="zn-feature-row__body">Clean, modern syntax inspired by Rust and Zig.</p>
 			</div>
+
+			<LangCompare />
 		</article>
 
 		<article class="zn-feature-row">
@@ -72,6 +75,11 @@ import { comptimeExample, moveExample } from '../../data/landing';
 				</div>
 				<p class="zn-feature-row__body">Zeen leaves data, memory and program flow under your control. Raw pointers, a replaceable allocator and C interop are part of the language, not an add-on.</p>
 				<p class="zn-feature-row__body">You decide when memory is allocated and released. The compiler still tracks moves and drops, so the same buffer is not freed twice.</p>
+			</div>
+
+			<div class="zn-control">
+				<CodeSample program={pointerExample} />
+				<CodeSample program={cInteropExample} />
 			</div>
 		</article>
 
@@ -116,9 +124,9 @@ import { comptimeExample, moveExample } from '../../data/landing';
 </section>
 
 <section class="zn-oss" data-reveal>
-	<h2 class="zn-oss__title">Zeen is Open Source</h2>
 	<div class="zn-oss__layout">
 		<div class="zn-oss__text">
+			<h2 class="zn-oss__title">Zeen is Open Source</h2>
 			<p class="zn-oss__body">Zeen is an open source programming language and contributions from the community are welcome. If you want to help out, check the <a href="https://github.com/zeen-lang/zeen/blob/main/CONTRIBUTING.md">Contribution Guide</a> to learn how to make your contribution to it.</p>
 			<p class="zn-oss__body">You can report a bug or suggest improvements on the <a href="https://github.com/zeen-lang/zeen/issues">Issues</a> page. Use one of the templates and describe the problem in detail. Before reporting a security vulnerability, check <a href="https://github.com/zeen-lang/zeen/blob/main/SECURITY.md">SECURITY.md</a>.</p>
 			<p class="zn-oss__body">Zeen's compiler, standard library, LSP server and package manager (Zora) are licensed under the Apache 2.0 license. Feel free to read, fork and ship it.</p>
@@ -142,7 +150,7 @@ import { comptimeExample, moveExample } from '../../data/landing';
 
 			<a class="zn-tool" href="https://github.com/zeen-lang/zeen">
 				<h3 class="zn-tool__name">Repository</h3>
-				<p class="zn-tool__body">Compiler, standard library, language server and Zora sources.</p>
+				<p class="zn-tool__body">Compiler, standard library and language server sources.</p>
 				<span class="zn-tool__more">Open on GitHub <Icon name="chevron_right" size={16} /></span>
 			</a>
 		</div>

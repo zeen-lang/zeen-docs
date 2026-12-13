@@ -452,6 +452,49 @@
 	color: #7dcfff;
 }
 
+/* familiar by design and direct control */
+
+[data-has-hero] .zn-langs {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+}
+
+[data-has-hero] .zn-lang {
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr);
+	gap: 8px;
+	min-width: 0;
+}
+
+[data-has-hero] .zn-lang .zn-window {
+	height: 100%;
+}
+
+[data-has-hero] .zn-lang__name {
+	margin: 0;
+	font-family: var(--zn-mono);
+	font-size: 13px;
+	line-height: 20px;
+	color: var(--sl-color-gray-3);
+}
+
+[data-has-hero] .zn-lang .zn-code {
+	padding: 14px 16px;
+	font-size: 12px;
+	line-height: 20px;
+}
+
+[data-has-hero] .zn-control {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+}
+
+[data-has-hero] .zn-control .zn-window {
+	height: 100%;
+}
+
 /* toolchain */
 
 [data-has-hero] .zn-tools__lead {
@@ -556,7 +599,19 @@
 
 [data-has-hero] .zn-oss__links {
 	display: grid;
-	gap: 12px;
+	gap: 10px;
+}
+
+[data-has-hero] .zn-oss__links .zn-tool {
+	padding: 16px 18px;
+}
+
+[data-has-hero] .zn-oss__links .zn-tool__body {
+	margin-top: 8px;
+}
+
+[data-has-hero] .zn-oss__links .zn-tool__more {
+	margin-top: 12px;
 }
 
 [data-has-hero] .zn-oss__org-head {
@@ -597,7 +652,6 @@
 
 @media (prefers-reduced-motion: reduce) {
 	[data-has-hero] .zn-btn,
-	[data-has-hero] .zn-oss__org,
 	[data-has-hero] .zn-tool {
 		transition: none;
 	}
@@ -685,7 +739,12 @@
 		padding: 20px;
 	}
 
-	[data-has-hero] .zn-tools__grid {
+	[data-has-hero] .zn-tools__grid,
+	[data-has-hero] .zn-control {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	[data-has-hero] .zn-langs {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
