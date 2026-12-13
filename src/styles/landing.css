@@ -478,7 +478,7 @@
 }
 
 [data-has-hero] .zn-langs__name {
-	padding: 6px 12px;
+	padding: 6px 12px 6px calc(12px + 3ch);
 	font-family: var(--zn-mono);
 	font-size: 12px;
 	line-height: 18px;
@@ -491,7 +491,7 @@
 }
 
 [data-has-hero] .zn-langs__code {
-	padding: 10px 12px;
+	padding: 4px 12px 10px;
 	font-size: 12px;
 	line-height: 20px;
 }
