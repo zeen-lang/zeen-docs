@@ -456,7 +456,6 @@
 
 [data-has-hero] .zn-tools__lead {
 	margin: 10px 0 0;
-	max-width: 56ch;
 	font-size: 15px;
 	line-height: 24px;
 	color: var(--sl-color-gray-2);
@@ -522,71 +521,17 @@
 
 /* open source */
 
-[data-has-hero] .zn-oss {
-	text-align: center;
-}
-
-[data-has-hero] .zn-oss__title {
-	margin-bottom: 16px;
-}
-
-[data-has-hero] .zn-oss__card {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 20px;
-}
-
-[data-has-hero] .zn-oss__org {
-	display: inline-flex;
-	align-items: center;
-	gap: 12px;
-	height: 64px;
-	padding: 0 20px;
-	background-color: var(--zn-surface-raised);
-	border: 1px solid var(--zn-hairline);
-	border-radius: 14px;
-	text-decoration: none;
-	transition: border-color var(--zn-fast) var(--zn-ease);
-}
-
-[data-has-hero] .zn-oss__org:hover {
-	border-color: var(--zn-hairline-strong);
-}
-
-[data-has-hero] .zn-oss__org-icon {
-	color: var(--sl-color-gray-2);
-	transition: color var(--zn-fast) var(--zn-ease);
-}
-
-[data-has-hero] .zn-oss__org:hover .zn-oss__org-icon {
-	color: var(--zn-primary);
-}
-
-[data-has-hero] .zn-oss__org-text {
-	display: flex;
-	flex-direction: column;
-	gap: 2px;
-}
-
-[data-has-hero] .zn-oss__org-name {
-	font-size: 15px;
-	line-height: 22px;
-	font-weight: 500;
-	color: var(--sl-color-gray-1);
-	white-space: nowrap;
-}
-
-[data-has-hero] .zn-oss__org-handle {
-	font-size: 12px;
-	line-height: 16px;
-	color: var(--sl-color-gray-3);
+[data-has-hero] .zn-oss__layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+	gap: 40px;
+	align-items: start;
 }
 
 [data-has-hero] .zn-oss__text {
 	display: flex;
 	flex-direction: column;
-	align-items: center;
+	align-items: flex-start;
 	gap: 12px;
 }
 
@@ -606,6 +551,26 @@
 }
 
 [data-has-hero] .zn-oss__body a:hover {
+	color: var(--zn-primary);
+}
+
+[data-has-hero] .zn-oss__links {
+	display: grid;
+	gap: 12px;
+}
+
+[data-has-hero] .zn-oss__org-head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+[data-has-hero] .zn-oss__org-icon {
+	color: var(--sl-color-gray-2);
+	transition: color var(--zn-fast) var(--zn-ease);
+}
+
+[data-has-hero] .zn-tool:hover .zn-oss__org-icon {
 	color: var(--zn-primary);
 }
 
@@ -722,6 +687,11 @@
 
 	[data-has-hero] .zn-tools__grid {
 		grid-template-columns: minmax(0, 1fr);
+	}
+
+	[data-has-hero] .zn-oss__layout {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 24px;
 	}
 }
 

@@ -57,6 +57,16 @@ import { comptimeExample, moveExample } from '../../data/landing';
 		<article class="zn-feature-row">
 			<div class="zn-feature-row__copy">
 				<div class="zn-feature-row__head">
+					<Icon name="data_object" size={22} class="zn-feature-row__icon" />
+					<h3 class="zn-feature-row__title">Familiar by design</h3>
+				</div>
+				<p class="zn-feature-row__body">Clean, modern syntax inspired by Rust and Zig.</p>
+			</div>
+		</article>
+
+		<article class="zn-feature-row">
+			<div class="zn-feature-row__copy">
+				<div class="zn-feature-row__head">
 					<Icon name="tune" size={22} class="zn-feature-row__icon" />
 					<h3 class="zn-feature-row__title">Direct control</h3>
 				</div>
@@ -68,7 +78,7 @@ import { comptimeExample, moveExample } from '../../data/landing';
 		<article class="zn-feature-row">
 			<div class="zn-feature-row__copy">
 				<div class="zn-feature-row__head">
-					<Icon name="data_object" size={22} class="zn-feature-row__icon" />
+					<Icon name="terminal" size={22} class="zn-feature-row__icon" />
 					<h3 class="zn-feature-row__title">Compile time</h3>
 				</div>
 				<p class="zn-feature-row__body">Constants, functions, blocks and structs can run during the build. The comptime engine runs them and splices the result into the program.</p>
@@ -107,19 +117,35 @@ import { comptimeExample, moveExample } from '../../data/landing';
 
 <section class="zn-oss" data-reveal>
 	<h2 class="zn-oss__title">Zeen is Open Source</h2>
-	<div class="zn-oss__card">
+	<div class="zn-oss__layout">
 		<div class="zn-oss__text">
 			<p class="zn-oss__body">Zeen is an open source programming language and contributions from the community are welcome. If you want to help out, check the <a href="https://github.com/zeen-lang/zeen/blob/main/CONTRIBUTING.md">Contribution Guide</a> to learn how to make your contribution to it.</p>
 			<p class="zn-oss__body">You can report a bug or suggest improvements on the <a href="https://github.com/zeen-lang/zeen/issues">Issues</a> page. Use one of the templates and describe the problem in detail. Before reporting a security vulnerability, check <a href="https://github.com/zeen-lang/zeen/blob/main/SECURITY.md">SECURITY.md</a>.</p>
 			<p class="zn-oss__body">Zeen's compiler, standard library, LSP server and package manager (Zora) are licensed under the Apache 2.0 license. Feel free to read, fork and ship it.</p>
 		</div>
-		<a class="zn-oss__org" href="https://github.com/zeen-lang">
-			<Icon name="github" size={24} class="zn-oss__org-icon" />
-			<span class="zn-oss__org-text">
-				<span class="zn-oss__org-name">The Zeen Programming Language</span>
-				<span class="zn-oss__org-handle">@zeen-lang</span>
-			</span>
-		</a>
+
+		<div class="zn-oss__links">
+			<a class="zn-tool" href="https://github.com/zeen-lang">
+				<div class="zn-oss__org-head">
+					<Icon name="github" size={20} class="zn-oss__org-icon" />
+					<h3 class="zn-tool__name">The Zeen Programming Language</h3>
+				</div>
+				<p class="zn-tool__body">@zeen-lang</p>
+				<span class="zn-tool__more">Open the organization <Icon name="chevron_right" size={16} /></span>
+			</a>
+
+			<a class="zn-tool" href="/changelog/">
+				<h3 class="zn-tool__name">Changelog</h3>
+				<p class="zn-tool__body">Release notes, bug fixes and breaking changes for every Zeen version.</p>
+				<span class="zn-tool__more">Read the changelog <Icon name="chevron_right" size={16} /></span>
+			</a>
+
+			<a class="zn-tool" href="https://github.com/zeen-lang/zeen">
+				<h3 class="zn-tool__name">Repository</h3>
+				<p class="zn-tool__body">Compiler, standard library, language server and Zora sources.</p>
+				<span class="zn-tool__more">Open on GitHub <Icon name="chevron_right" size={16} /></span>
+			</a>
+		</div>
 	</div>
 </section>
 
