@@ -252,8 +252,8 @@
 
 [data-has-hero] .zn-feature-row__title {
 	margin: 0;
-	font-size: 22px;
-	line-height: 30px;
+	font-size: 24px;
+	line-height: 32px;
 	font-weight: 500;
 	letter-spacing: -0.01em;
 	color: var(--sl-color-white);
@@ -262,8 +262,8 @@
 [data-has-hero] .zn-feature-row__body {
 	margin: 12px 0 0;
 	max-width: 72ch;
-	font-size: 15px;
-	line-height: 25px;
+	font-size: 16px;
+	line-height: 27px;
 	color: var(--sl-color-gray-2);
 }
 
@@ -289,8 +289,8 @@
 }
 
 [data-has-hero] .zn-bench__title {
-	font-size: 15px;
-	line-height: 22px;
+	font-size: 16px;
+	line-height: 24px;
 	font-weight: 500;
 	color: var(--sl-color-white);
 }
@@ -318,7 +318,7 @@
 }
 
 [data-has-hero] .zn-bar__name {
-	font-size: 13px;
+	font-size: 14px;
 	line-height: 20px;
 	color: var(--sl-color-gray-2);
 }
@@ -339,7 +339,7 @@
 }
 
 [data-has-hero] .zn-bar__value {
-	font-size: 13px;
+	font-size: 14px;
 	line-height: 20px;
 	color: var(--sl-color-gray-2);
 	text-align: right;
