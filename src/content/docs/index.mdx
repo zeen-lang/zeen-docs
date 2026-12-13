@@ -11,10 +11,6 @@ hero:
   actions:
     - text: Read the docs
       link: /getting-started/introduction/
-    - text: Install
-      link: /getting-started/installation/
-    - text: Changelog
-      link: /changelog/
     - text: GitHub
       link: https://github.com/zeen-lang/zeen
 ---
@@ -29,7 +25,7 @@ import { comptimeExample, moveExample } from '../../data/landing';
 <section class="zn-features">
 	<h2 class="zn-features__title" data-reveal>Language features</h2>
 
-	<div class="zn-feature-list">
+	<div>
 		<article class="zn-feature-row" data-reveal>
 			<div class="zn-feature-row__copy">
 				<div class="zn-feature-row__head">
@@ -37,7 +33,6 @@ import { comptimeExample, moveExample } from '../../data/landing';
 					<h3 class="zn-feature-row__title">Native performance</h3>
 				</div>
 				<p class="zn-feature-row__body">Zeen compiles through LLVM to a native binary. There is no interpreter, no garbage collector and no hidden runtime overhead.</p>
-				<p class="zn-feature-row__body">The benchmark builds a binary tree of 524,287 nodes, then walks it and frees every node. The same program is written for each language and measured on the same machine.</p>
 			</div>
 
 			<Benchmark />

@@ -1,5 +1,4 @@
 ---
-import CopyButton from './CopyButton.astro';
 import { highlightZeen } from '../lib/highlight';
 
 const program = `use std.string;
@@ -24,12 +23,7 @@ const lines = await highlightZeen(program);
 
 <div class="zn-hero__code">
 	<figure class="zn-window">
-		<div class="zn-window__bar">
-			<span class="zn-window__file">main.zn</span>
-			<CopyButton target="#hero-program" label="Copy code" />
-		</div>
-
-		<pre class="zn-code" id="hero-program" data-code={program} tabindex="0"><code>{lines.map((line) => (
+		<pre class="zn-code" tabindex="0"><code>{lines.map((line) => (
 			<span class="l">{line.map((token) => (
 				token.style ? <span style={token.style}>{token.content}</span> : token.content
 			))}</span>

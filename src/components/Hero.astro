@@ -33,37 +33,3 @@ const { title = data.title, tagline, actions = [] } = data.hero || {};
 	<CodeWindow />
 </section>
 
-<script>
-	const flashCopied = (button) => {
-		button.classList.add('is-copied');
-		window.setTimeout(() => button.classList.remove('is-copied'), 1400);
-	};
-
-	const writeClipboard = async (value) => {
-		try {
-			await navigator.clipboard.writeText(value);
-			return true;
-		} catch {
-			const area = document.createElement('textarea');
-			area.value = value;
-			area.setAttribute('readonly', '');
-			area.style.position = 'fixed';
-			area.style.opacity = '0';
-			document.body.append(area);
-			area.select();
-			const copied = document.execCommand('copy');
-			area.remove();
-			return copied;
-		}
-	};
-
-	document.querySelectorAll('[data-copy-target]').forEach((button) => {
-		button.addEventListener('click', async () => {
-			const selector = button.dataset.copyTarget;
-			const target = selector ? document.querySelector(selector) : null;
-			if (!target) return;
-			const value = target.dataset.code || target.innerText.trim();
-			if (value && (await writeClipboard(value))) flashCopied(button);
-		});
-	});
-</script>

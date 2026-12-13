@@ -1,6 +1,5 @@
 ---
 const rows = [
-	{ name: 'Go', run: 10.3 },
 	{ name: 'Zeen', run: 16.2 },
 	{ name: 'Zig', run: 18.0 },
 	{ name: 'Rust', run: 22.3 },
@@ -13,8 +12,8 @@ const width = (value: number) => Math.max(2, Math.round((value / max) * 100));
 
 <figure class="zn-bench">
 	<figcaption class="zn-bench__head">
-		<span class="zn-bench__title">Runtime</span>
-		<span class="zn-bench__meta">Binary tree, 524,287 nodes, ms</span>
+		<span class="zn-bench__title">Binary tree benchmark</span>
+		<span class="zn-bench__meta">524,287 nodes</span>
 	</figcaption>
 
 	<ul class="zn-bars">
@@ -32,9 +31,8 @@ const width = (value: number) => Math.max(2, Math.round((value / max) * 100));
 	<p class="zn-bench__note">Median of 7 runs on i5-11400F Arch Linux.</p>
 	<ul class="zn-bench__versions">
 		<li>Zeen: 0.8.0</li>
-		<li>Python (with <code>py_compile</code>): 3.14.7</li>
+		<li>Python (py_compile): 3.14.7</li>
 		<li>Rust: 1.98.1</li>
 		<li>Zig: 0.14.1</li>
-		<li>Go: 1.27.2</li>
 	</ul>
 </figure>
