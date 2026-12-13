@@ -366,7 +366,7 @@
 }
 
 [data-has-hero] .zn-bench__versions {
-	margin: 0;
+	margin: -14px 0 0;
 	font-size: 12px;
 	line-height: 18px;
 	color: var(--sl-color-gray-3);
