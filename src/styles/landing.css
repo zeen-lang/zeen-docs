@@ -457,6 +457,10 @@
 
 /* familiar by design and direct control */
 
+[data-has-hero] :is(.zn-langs__body, .zn-control, .zn-move, .zn-error, .zn-oss__links) {
+	margin: 0;
+}
+
 [data-has-hero] .zn-langs {
 	margin: 0;
 	overflow: hidden;
