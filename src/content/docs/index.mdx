@@ -3,23 +3,28 @@ title: Zeen
 head:
   - tag: title
     content: Zeen
-description: A modern systems programming language built on LLVM with ownership and automatic drops
+description: A modern systems programming language built on LLVM with move semantics
 template: splash
 hero:
   title: Freedom without segmentation faults.
-  tagline: Zeen is a modern systems programming language built on LLVM. It uses ownership with automatic drops, and catches many memory errors at compile time.
+  tagline: Zeen is a modern systems programming language that catches memory errors at compile time thanks to move semantics.
   actions:
     - text: Read the docs
       link: /getting-started/introduction/
+    - text: Install
+      link: /getting-started/installation/
+    - text: Changelog
+      link: /changelog/
     - text: GitHub
       link: https://github.com/zeen-lang/zeen
 ---
 
 import Benchmark from '../../components/Benchmark.astro';
 import CodeSample from '../../components/CodeSample.astro';
+import CompilerError from '../../components/CompilerError.astro';
 import Icon from '../../components/Icon.astro';
 import ScrollReveal from '../../components/ScrollReveal.astro';
-import { comptimeExample } from '../../data/landing';
+import { comptimeExample, moveExample } from '../../data/landing';
 
 <section class="zn-features">
 	<h2 class="zn-features__title" data-reveal>Language features</h2>
@@ -38,7 +43,7 @@ import { comptimeExample } from '../../data/landing';
 			<Benchmark />
 		</article>
 
-		<article class="zn-feature-row zn-feature-row--flip" data-reveal>
+		<article class="zn-feature-row" data-reveal>
 			<div class="zn-feature-row__copy">
 				<div class="zn-feature-row__head">
 					<Icon name="swap_horiz" size={22} class="zn-feature-row__icon" />
@@ -48,16 +53,10 @@ import { comptimeExample } from '../../data/landing';
 				<p class="zn-feature-row__body">When the last owner goes out of scope, the value is dropped. No <code>free</code> calls and no garbage collector.</p>
 			</div>
 
-			<figure class="zn-proof zn-feature-row__panel">
-				<figcaption class="zn-proof__head">
-					<code>use_after_move</code>
-					<span class="zn-proof__tag">error</span>
-				</figcaption>
-				<pre class="zn-proof__code"><code>const lang = String.from("Zeen");
-const alias = lang;
-@println("{}", lang);</code></pre>
-				<p class="zn-proof__message">use of moved value <code>lang</code>, the value was moved into <code>alias</code></p>
-			</figure>
+			<div class="zn-move">
+				<CodeSample title="main.zn" program={moveExample} />
+				<CompilerError />
+			</div>
 		</article>
 
 		<article class="zn-feature-row" data-reveal>
@@ -69,17 +68,9 @@ const alias = lang;
 				<p class="zn-feature-row__body">Zeen leaves data, memory and program flow under your control. Raw pointers, a replaceable allocator and C interop are part of the language, not an add-on.</p>
 				<p class="zn-feature-row__body">You decide when memory is allocated and released. The compiler still tracks moves and drops, so the same buffer is not freed twice.</p>
 			</div>
-
-			<dl class="zn-spec zn-feature-row__panel">
-				<div><dt>Pointers</dt><dd>&#42;T, &#42;const T, [&#42;]T</dd></div>
-				<div><dt>Allocator</dt><dd>replaceable at runtime</dd></div>
-				<div><dt>C interop</dt><dd>direct FFI</dd></div>
-				<div><dt>Borrow checker</dt><dd>none</dd></div>
-				<div><dt>Restrictions</dt><dd>none on data or flow</dd></div>
-			</dl>
 		</article>
 
-		<article class="zn-feature-row zn-feature-row--flip" data-reveal>
+		<article class="zn-feature-row" data-reveal>
 			<div class="zn-feature-row__copy">
 				<div class="zn-feature-row__head">
 					<Icon name="data_object" size={22} class="zn-feature-row__icon" />
@@ -89,7 +80,7 @@ const alias = lang;
 				<p class="zn-feature-row__body">The example below generates a whole struct at compile time and prints its fields at runtime.</p>
 			</div>
 
-			<CodeSample class="zn-feature-row__panel" title="pair.zn" program={comptimeExample} />
+			<CodeSample title="pair.zn" program={comptimeExample} />
 		</article>
 	</div>
 </section>
@@ -113,7 +104,7 @@ const alias = lang;
 
 		<a class="zn-tool" href="#">
 			<h3 class="zn-tool__name">Formatter</h3>
-			<p class="zn-tool__body">Zeen code is formatted by the language server, so the style stays the same across editors.</p>
+			<p class="zn-tool__body">Use the Zeen formatter to follow the official source style guide.</p>
 			<span class="zn-tool__more">Read the guide <Icon name="chevron_right" size={16} /></span>
 		</a>
 	</div>

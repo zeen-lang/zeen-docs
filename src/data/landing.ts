@@ -19,3 +19,12 @@ fn main() {
   const pair = NumsPair { .a = 1, .b = 1.0 };
   @println("{} {}", pair.a, pair.b);
 }`;
+
+export const moveExample = `use std.string;
+
+fn main() {
+  const lang = String.from("Zeen");
+  const new_owner = lang;
+
+  @println("{}", lang);
+}`;

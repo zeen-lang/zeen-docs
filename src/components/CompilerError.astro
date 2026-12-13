@@ -1,0 +1,23 @@
+---
+---
+
+<figure class="zn-error">
+	<div class="zn-error__bar">
+		<span class="zn-error__file">compiler output</span>
+	</div>
+
+	<pre class="zn-error__body"><span class="zn-error__meta">Building from `main.zn` entry (root: `/home/mealet`)</span>
+<span class="zn-error__meta">Target triple `x86_64-unknown-linux-gnu`</span>
+<span class="zn-error__id">zeen::dataflow::use_after_move <span class="zn-error__link">(link)</span></span>
+
+  <span class="zn-error__mark">×</span> use of moved value `lang`
+   ╭─[main.zn:2:3]
+ <span class="zn-error__ln">1</span> │ fn main() &#123;
+ <span class="zn-error__ln">2</span> │   const lang = String.from("Zeen");
+   ·   <span class="zn-error__underline">────────────────────────────────</span>
+ <span class="zn-error__ln">3</span> │   const new_owner = lang;
+   ╰────
+<span class="zn-error__help">  help: </span>value `lang` was moved out, borrow or clone it instead
+
+<span class="zn-error__fatal">[Error]:</span> Compiler returned 1 error(s)</pre>
+</figure>

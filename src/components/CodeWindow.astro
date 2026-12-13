@@ -2,13 +2,20 @@
 import CopyButton from './CopyButton.astro';
 import { highlightZeen } from '../lib/highlight';
 
-const program = `use std.io;
+const program = `use std.string;
+
+fn divide(a: i32, b: i32) Result[i32, String] {
+  if (b == 0) {
+    return Result.Err(String.from("Division by zero"));
+  };
+
+  return Result.Ok(a / b);
+}
 
 fn main() {
-  let name = String.new();
-
-  if (Stdin.read_line(&name)) {
-    @println("Hello, {}!", name.trim());
+  switch (divide(7, 2)) {
+    .Ok(v) => @println("Result: {}", v),
+    .Err(e) => @println("Error: {}", e),
   }
 }`;
 

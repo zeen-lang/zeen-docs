@@ -1,7 +1,6 @@
 ---
 import CodeWindow from './CodeWindow.astro';
 import Icon from './Icon.astro';
-import InstallLine from './InstallLine.astro';
 
 const { data } = Astro.locals.starlightRoute.entry;
 const { title = data.title, tagline, actions = [] } = data.hero || {};
@@ -13,33 +12,26 @@ const { title = data.title, tagline, actions = [] } = data.hero || {};
 		{tagline && <p class="zn-hero__tagline" set:html={tagline} />}
 		{actions.length > 0 && (
 			<div class="zn-hero__actions">
-				{actions.map(({ text, link, attrs: extra = {} }, index) => (
-					<a
-						href={link}
-						class:list={['zn-btn', index === 0 ? 'zn-btn--filled' : 'zn-btn--outlined']}
-						{...extra}
-					>
-						{index === 0 ? (
-							<>
-								{text}
-								<Icon name="arrow_forward" size={18} />
-							</>
-						) : (
-							<>
-								<Icon name="github" size={17} />
-								{text}
-							</>
-						)}
-					</a>
-				))}
+				{actions.map(({ text, link, attrs: extra = {} }, index) => {
+					const isGithub = link.includes('github.com');
+					return (
+						<a
+							href={link}
+							class:list={['zn-btn', index === 0 ? 'zn-btn--filled' : 'zn-btn--outlined']}
+							{...extra}
+						>
+							{isGithub && <Icon name="github" size={17} />}
+							{text}
+							{index === 0 && <Icon name="arrow_forward" size={18} />}
+						</a>
+					);
+				})}
 			</div>
 		)}
 	</div>
 
 	<CodeWindow />
 </section>
-
-<InstallLine />
 
 <script>
 	const flashCopied = (button) => {
