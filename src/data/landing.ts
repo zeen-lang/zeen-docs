@@ -74,23 +74,25 @@ pub fn main(init: std.process.Init) !void {
 }`,
 };
 
-export const pointerExample = `fn main() {
-  let num: i32 = 123;
-  const ptr: *i32 = &num;
-
-  *ptr = 0;
-
-  @println("{}", num);
-}`;
-
-export const cInteropExample = `extern fn malloc(size: usize) *void;
-extern fn free(ptr: *void);
-
-fn main() {
-  const ptr: *i32 = @as(*i32, malloc(@sizeof(i32)));
+export const arrayPointerExample = `fn main() {
+  let arr: [4]i32 = {1, 2, 3, 4};
+  let ptr: *i32 = &arr[0];
 
   *ptr = 123;
+  *(ptr + 1) = 123;
+  *(ptr + 2) = 123;
+  *(ptr + 3) = 123;
+
+  @println("{:?}", arr);
+}`;
+
+export const allocatorExample = `use std.alloc;
+
+fn main() {
+  const ptr: *i32 = Allocator.alloc(@sizeof(i32));
+  *ptr = 2 + 2 * 2;
+
   @println("{}", *ptr);
 
-  free(@as(*void, ptr));
+  Allocator.dealloc(ptr);
 }`;

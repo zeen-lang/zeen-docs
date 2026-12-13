@@ -455,34 +455,50 @@
 /* familiar by design and direct control */
 
 [data-has-hero] .zn-langs {
+	margin: 0;
+	overflow: hidden;
+	background-color: var(--zn-surface-deep);
+	border: 1px solid var(--zn-hairline);
+	border-radius: 10px;
+	text-align: left;
+}
+
+[data-has-hero] .zn-langs__head,
+[data-has-hero] .zn-langs__body {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 16px;
 }
 
-[data-has-hero] .zn-lang {
-	display: grid;
-	grid-template-rows: auto minmax(0, 1fr);
-	gap: 8px;
-	min-width: 0;
+[data-has-hero] .zn-langs__head {
+	background-color: var(--zn-surface-raised);
+	border-bottom: 1px solid var(--zn-hairline);
 }
 
-[data-has-hero] .zn-lang .zn-window {
-	height: 100%;
-}
-
-[data-has-hero] .zn-lang__name {
-	margin: 0;
+[data-has-hero] .zn-langs__name {
+	padding: 8px 16px;
 	font-family: var(--zn-mono);
-	font-size: 13px;
-	line-height: 20px;
+	font-size: 12px;
+	line-height: 18px;
 	color: var(--sl-color-gray-3);
 }
 
-[data-has-hero] .zn-lang .zn-code {
+[data-has-hero] .zn-langs__name + .zn-langs__name,
+[data-has-hero] .zn-langs__code + .zn-langs__code {
+	border-left: 1px solid var(--zn-hairline);
+}
+
+[data-has-hero] .zn-langs__code {
 	padding: 14px 16px;
 	font-size: 12px;
 	line-height: 20px;
+}
+
+[data-has-hero] .zn-langs__code .l {
+	padding-left: 0;
+}
+
+[data-has-hero] .zn-langs__code .l::before {
+	content: none;
 }
 
 [data-has-hero] .zn-control {
@@ -744,8 +760,27 @@
 		grid-template-columns: minmax(0, 1fr);
 	}
 
-	[data-has-hero] .zn-langs {
+	[data-has-hero] .zn-langs__head {
+		display: none;
+	}
+
+	[data-has-hero] .zn-langs__body {
 		grid-template-columns: minmax(0, 1fr);
+	}
+
+	[data-has-hero] .zn-langs__code + .zn-langs__code {
+		border-top: 1px solid var(--zn-hairline);
+		border-left: 0;
+	}
+
+	[data-has-hero] .zn-langs__code::before {
+		content: attr(data-lang);
+		display: block;
+		margin-bottom: 6px;
+		font-family: var(--zn-mono);
+		font-size: 12px;
+		line-height: 18px;
+		color: var(--sl-color-gray-3);
 	}
 
 	[data-has-hero] .zn-oss__layout {

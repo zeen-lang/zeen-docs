@@ -21,7 +21,7 @@ import CompilerError from '../../components/CompilerError.astro';
 import Icon from '../../components/Icon.astro';
 import LangCompare from '../../components/LangCompare.astro';
 import ScrollReveal from '../../components/ScrollReveal.astro';
-import { cInteropExample, comptimeExample, moveExample, pointerExample } from '../../data/landing';
+import { allocatorExample, arrayPointerExample, comptimeExample, moveExample } from '../../data/landing';
 
 <section class="zn-features" data-reveal>
 	<h2 class="zn-features__title">Language features</h2>
@@ -78,8 +78,8 @@ import { cInteropExample, comptimeExample, moveExample, pointerExample } from '.
 			</div>
 
 			<div class="zn-control">
-				<CodeSample program={pointerExample} />
-				<CodeSample program={cInteropExample} />
+				<CodeSample program={arrayPointerExample} />
+				<CodeSample program={allocatorExample} />
 			</div>
 		</article>
 

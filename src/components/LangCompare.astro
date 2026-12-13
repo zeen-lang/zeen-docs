@@ -9,17 +9,18 @@ const cards = [
 ];
 ---
 
-<div class="zn-langs">
-	{cards.map((card) => (
-		<div class="zn-lang">
-			<p class="zn-lang__name">{card.name}</p>
-			<figure class="zn-window zn-window--panel">
-				<pre class="zn-code"><code>{card.lines.map((line) => (
-					<span class="l">{line.map((token) => (
-						token.style ? <span style={token.style}>{token.content}</span> : token.content
-					))}</span>
-				))}</code></pre>
-			</figure>
-		</div>
-	))}
-</div>
+<figure class="zn-langs">
+	<figcaption class="zn-langs__head">
+		{cards.map((card) => <span class="zn-langs__name">{card.name}</span>)}
+	</figcaption>
+
+	<div class="zn-langs__body">
+		{cards.map((card) => (
+			<pre class="zn-code zn-langs__code" data-lang={card.name}><code>{card.lines.map((line) => (
+				<span class="l">{line.map((token) => (
+					token.style ? <span style={token.style}>{token.content}</span> : token.content
+				))}</span>
+			))}</code></pre>
+		))}
+	</div>
+</figure>
