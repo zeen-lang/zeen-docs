@@ -3,11 +3,11 @@ const rows = [
 	{ name: 'Zeen', run: 16.2 },
 	{ name: 'Zig', run: 18.0 },
 	{ name: 'Rust', run: 22.3 },
-	{ name: 'Python', run: 187.7 },
+	{ name: 'Python', run: 187.7, clipped: true },
 ];
 
-const max = Math.max(...rows.map((row) => row.run));
-const width = (value: number) => Math.max(2, Math.round((value / max) * 100));
+const scale = 30;
+const width = (value: number) => Math.min(100, Math.round((value / scale) * 100));
 ---
 
 <figure class="zn-bench">
@@ -18,7 +18,7 @@ const width = (value: number) => Math.max(2, Math.round((value / max) * 100));
 
 	<ul class="zn-bars">
 		{rows.map((row) => (
-			<li class:list={['zn-bar', row.name === 'Zeen' && 'is-zeen']}>
+			<li class:list={['zn-bar', row.name === 'Zeen' && 'is-zeen', row.clipped && 'is-clipped']}>
 				<span class="zn-bar__name">{row.name}</span>
 				<span class="zn-bar__track">
 					<span class="zn-bar__fill" style={`width: ${width(row.run)}%`} />
@@ -28,11 +28,12 @@ const width = (value: number) => Math.max(2, Math.round((value / max) * 100));
 		))}
 	</ul>
 
-	<p class="zn-bench__note">Median of 7 runs on i5-11400F Arch Linux.</p>
-	<ul class="zn-bench__versions">
-		<li>Zeen: 0.8.0</li>
-		<li>Python (py_compile): 3.14.7</li>
-		<li>Rust: 1.98.1</li>
-		<li>Zig: 0.14.1</li>
-	</ul>
+	<div class="zn-axis" aria-hidden="true">
+		<span>0</span>
+		<span>15</span>
+		<span>30 ms</span>
+	</div>
+
+	<p class="zn-bench__note">Median of 7 runs on i5-11400F Arch Linux. Python is off the scale at 187.7 ms.</p>
+	<p class="zn-bench__versions">Zeen 0.8.0, Python 3.14.7 (py_compile), Rust 1.98.1, Zig 0.14.1.</p>
 </figure>

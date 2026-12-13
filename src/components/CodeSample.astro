@@ -2,20 +2,15 @@
 import { highlightZeen } from '../lib/highlight';
 
 interface Props {
-	title: string;
 	program: string;
 	class?: string;
 }
 
-const { title, program, class: className } = Astro.props;
+const { program, class: className } = Astro.props;
 const lines = await highlightZeen(program);
 ---
 
 <figure class:list={['zn-window', 'zn-window--panel', className]}>
-	<div class="zn-window__bar">
-		<span class="zn-window__file">{title}</span>
-	</div>
-
 	<pre class="zn-code"><code>{lines.map((line) => (
 		<span class="l">{line.map((token) => (
 			token.style ? <span style={token.style}>{token.content}</span> : token.content

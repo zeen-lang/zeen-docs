@@ -7,7 +7,7 @@ description: A modern systems programming language built on LLVM with move seman
 template: splash
 hero:
   title: Freedom without segmentation faults.
-  tagline: Zeen is a modern systems programming language that catches memory errors at compile time thanks to move semantics.
+  tagline: Zeen is a modern systems programming language. Move semantics catch memory errors at compile time, and raw pointers, manual memory and C interop keep the freedom of a systems language.
   actions:
     - text: Read the docs
       link: /getting-started/introduction/
@@ -22,11 +22,11 @@ import Icon from '../../components/Icon.astro';
 import ScrollReveal from '../../components/ScrollReveal.astro';
 import { comptimeExample, moveExample } from '../../data/landing';
 
-<section class="zn-features">
-	<h2 class="zn-features__title" data-reveal>Language features</h2>
+<section class="zn-features" data-reveal>
+	<h2 class="zn-features__title">Language features</h2>
 
 	<div>
-		<article class="zn-feature-row" data-reveal>
+		<article class="zn-feature-row">
 			<div class="zn-feature-row__copy">
 				<div class="zn-feature-row__head">
 					<Icon name="speed" size={22} class="zn-feature-row__icon" />
@@ -38,7 +38,7 @@ import { comptimeExample, moveExample } from '../../data/landing';
 			<Benchmark />
 		</article>
 
-		<article class="zn-feature-row" data-reveal>
+		<article class="zn-feature-row">
 			<div class="zn-feature-row__copy">
 				<div class="zn-feature-row__head">
 					<Icon name="swap_horiz" size={22} class="zn-feature-row__icon" />
@@ -49,12 +49,12 @@ import { comptimeExample, moveExample } from '../../data/landing';
 			</div>
 
 			<div class="zn-move">
-				<CodeSample title="main.zn" program={moveExample} />
+				<CodeSample program={moveExample} />
 				<CompilerError />
 			</div>
 		</article>
 
-		<article class="zn-feature-row" data-reveal>
+		<article class="zn-feature-row">
 			<div class="zn-feature-row__copy">
 				<div class="zn-feature-row__head">
 					<Icon name="tune" size={22} class="zn-feature-row__icon" />
@@ -65,7 +65,7 @@ import { comptimeExample, moveExample } from '../../data/landing';
 			</div>
 		</article>
 
-		<article class="zn-feature-row" data-reveal>
+		<article class="zn-feature-row">
 			<div class="zn-feature-row__copy">
 				<div class="zn-feature-row__head">
 					<Icon name="data_object" size={22} class="zn-feature-row__icon" />
@@ -75,14 +75,14 @@ import { comptimeExample, moveExample } from '../../data/landing';
 				<p class="zn-feature-row__body">The example below generates a whole struct at compile time and prints its fields at runtime.</p>
 			</div>
 
-			<CodeSample title="pair.zn" program={comptimeExample} />
+			<CodeSample program={comptimeExample} />
 		</article>
 	</div>
 </section>
 
 <section class="zn-tools" data-reveal>
 	<h2 class="zn-tools__title">Ready to use</h2>
-	<p class="zn-tools__lead">The release archive ships with a language server, editor plugins and Zora.</p>
+	<p class="zn-tools__lead">The release archive ships with a language server, editor plugins, Zora and the formatter.</p>
 
 	<div class="zn-tools__grid">
 		<a class="zn-tool" href="/toolchain/editors-plugins/">
