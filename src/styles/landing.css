@@ -153,7 +153,7 @@
 	font-size: 13px;
 	line-height: 20px;
 	color: var(--sl-color-gray-2);
-	white-space: normal;
+	white-space: pre;
 	tab-size: 2;
 }
 
@@ -181,8 +181,11 @@
 
 [data-has-hero] .zn-code .l {
 	position: relative;
-	display: block;
+	display: inline-block;
+	box-sizing: border-box;
+	width: 100%;
 	min-height: 1lh;
+	vertical-align: top;
 	padding-left: 3.9ch;
 	white-space: pre;
 	counter-increment: zn-line;
@@ -475,7 +478,7 @@
 }
 
 [data-has-hero] .zn-langs__name {
-	padding: 8px 16px;
+	padding: 6px 12px;
 	font-family: var(--zn-mono);
 	font-size: 12px;
 	line-height: 18px;
@@ -488,17 +491,17 @@
 }
 
 [data-has-hero] .zn-langs__code {
-	padding: 14px 16px;
+	padding: 10px 12px;
 	font-size: 12px;
 	line-height: 20px;
 }
 
 [data-has-hero] .zn-langs__code .l {
-	padding-left: 0;
+	padding-left: 3ch;
 }
 
 [data-has-hero] .zn-langs__code .l::before {
-	content: none;
+	width: 2ch;
 }
 
 [data-has-hero] .zn-control {
@@ -508,7 +511,13 @@
 }
 
 [data-has-hero] .zn-control .zn-window {
+	display: flex;
+	flex-direction: column;
 	height: 100%;
+}
+
+[data-has-hero] .zn-control .zn-code {
+	flex: 1 1 auto;
 }
 
 /* toolchain */
@@ -724,6 +733,15 @@
 
 	[data-has-hero] .zn-code .l::before {
 		content: none;
+	}
+
+	[data-has-hero] .zn-langs__code .l {
+		padding-left: 3ch;
+	}
+
+	[data-has-hero] .zn-langs__code .l::before {
+		content: counter(zn-line);
+		width: 2ch;
 	}
 
 	[data-has-hero] .zn-features,

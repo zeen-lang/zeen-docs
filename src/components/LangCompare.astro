@@ -1,4 +1,5 @@
 ---
+import CodeLines from './CodeLines.astro';
 import { highlightCode, highlightZeen } from '../lib/highlight';
 import { nameExamples } from '../data/landing';
 
@@ -16,11 +17,7 @@ const cards = [
 
 	<div class="zn-langs__body">
 		{cards.map((card) => (
-			<pre class="zn-code zn-langs__code" data-lang={card.name}><code>{card.lines.map((line) => (
-				<span class="l">{line.map((token) => (
-					token.style ? <span style={token.style}>{token.content}</span> : token.content
-				))}</span>
-			))}</code></pre>
+			<pre class="zn-code zn-langs__code" data-lang={card.name}><code><CodeLines lines={card.lines} /></code></pre>
 		))}
 	</div>
 </figure>

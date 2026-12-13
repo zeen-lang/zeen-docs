@@ -1,0 +1,18 @@
+---
+import type { ZeenLine } from '../lib/highlight';
+
+interface Props {
+	lines: ZeenLine[];
+}
+
+const { lines } = Astro.props;
+---
+
+{lines.map((line, index) => (
+	<Fragment>
+		<span class="l">{line.map((token) => (
+			token.style ? <span style={token.style}>{token.content}</span> : token.content
+		))}</span>
+		{index < lines.length - 1 ? '\n' : ''}
+	</Fragment>
+))}

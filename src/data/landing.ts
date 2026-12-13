@@ -56,15 +56,16 @@ fn main() {
     println!("Hello, {}!", name.trim());
 }`,
 	zig: `const std = @import("std");
+const Init = std.process.Init;
 const print = std.debug.print;
 
-pub fn main(init: std.process.Init) !void {
+pub fn main(init: Init) !void {
     print("Your name: ", .{});
 
     const io = init.io;
     var buf: [256]u8 = undefined;
-    var stdin =
-        std.Io.File.stdin().reader(io, &buf);
+    var stdin = std.Io.File.stdin()
+        .reader(io, &buf);
     const line = try stdin.interface
         .takeDelimiterExclusive('\\n');
 

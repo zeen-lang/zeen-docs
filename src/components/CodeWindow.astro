@@ -1,5 +1,6 @@
 ---
 import { highlightZeen } from '../lib/highlight';
+import CodeLines from './CodeLines.astro';
 
 const program = `use std.string;
 
@@ -23,10 +24,6 @@ const lines = await highlightZeen(program);
 
 <div class="zn-hero__code">
 	<figure class="zn-window">
-		<pre class="zn-code" tabindex="0"><code>{lines.map((line) => (
-			<span class="l">{line.map((token) => (
-				token.style ? <span style={token.style}>{token.content}</span> : token.content
-			))}</span>
-		))}</code></pre>
+		<pre class="zn-code" tabindex="0"><code><CodeLines lines={lines} /></code></pre>
 	</figure>
 </div>

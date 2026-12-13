@@ -1,5 +1,6 @@
 ---
 import { highlightZeen } from '../lib/highlight';
+import CodeLines from './CodeLines.astro';
 
 interface Props {
 	program: string;
@@ -11,9 +12,5 @@ const lines = await highlightZeen(program);
 ---
 
 <figure class:list={['zn-window', 'zn-window--panel', className]}>
-	<pre class="zn-code"><code>{lines.map((line) => (
-		<span class="l">{line.map((token) => (
-			token.style ? <span style={token.style}>{token.content}</span> : token.content
-		))}</span>
-	))}</code></pre>
+	<pre class="zn-code"><code><CodeLines lines={lines} /></code></pre>
 </figure>
