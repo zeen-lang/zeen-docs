@@ -1,0 +1,45 @@
+---
+const rows = [
+	{ name: 'Zeen', compile: 74.6, run: 16.2 },
+	{ name: 'Rust', compile: 49.5, run: 22.3 },
+	{ name: 'Zig', compile: 177.5, run: 18.0 },
+	{ name: 'Go', compile: 70.1, run: 10.3 },
+	{ name: 'Python', compile: 34.5, run: 187.7 },
+];
+
+const by = (key: 'compile' | 'run') => [...rows].sort((a, b) => a[key] - b[key]);
+const max = (key: 'compile' | 'run') => Math.max(...rows.map((row) => row[key]));
+const width = (value: number, key: 'compile' | 'run') => Math.max(3, Math.round((value / max(key)) * 100));
+const value = (ms: number) => `${Math.round(ms)} ms`;
+
+const charts = [
+	{ key: 'compile' as const, title: 'Build time', rows: by('compile') },
+	{ key: 'run' as const, title: 'Runtime', rows: by('run') },
+];
+---
+
+<figure class="zn-bench zn-feature-row__panel">
+	<figcaption class="zn-bench__head">
+		<span class="zn-bench__title">Binary tree</span>
+		<span class="zn-bench__meta">524,287 nodes</span>
+	</figcaption>
+
+	{charts.map((chart) => (
+		<div class="zn-chart">
+			<h4 class="zn-chart__title">{chart.title} <span>ms</span></h4>
+			<ul class="zn-bars">
+				{chart.rows.map((row) => (
+					<li class:list={['zn-bar', row.name === 'Zeen' && 'is-zeen']}>
+						<span class="zn-bar__name">{row.name}</span>
+						<span class="zn-bar__track">
+							<span class="zn-bar__fill" style={`width: ${width(row[chart.key], chart.key)}%`} />
+						</span>
+						<span class="zn-bar__value">{value(row[chart.key])}</span>
+					</li>
+				))}
+			</ul>
+		</div>
+	))}
+
+	<p class="zn-bench__note">Median of 5 builds with warm tool caches and 7 runs on an i5-11400F, Linux. Python builds with <code>py_compile</code>. Zeen 0.8.0, Rust 1.98.1, Zig 0.14.1, Go 1.27.2, Python 3.14.7.</p>
+</figure>

@@ -3,11 +3,11 @@ title: Zeen
 head:
   - tag: title
     content: Zeen
-description: A compiled systems language with move semantics, comptime and native LLVM output
+description: A modern systems programming language built on LLVM with ownership and automatic drops
 template: splash
 hero:
-  title: Move semantics for systems code
-  tagline: Zeen moves values between bindings, frees memory where a value dies, and checks ownership and types at build time.
+  title: Freedom without segmentation faults.
+  tagline: Zeen is a modern systems programming language built on LLVM. It uses ownership with automatic drops, and catches many memory errors at compile time.
   actions:
     - text: Read the docs
       link: /getting-started/introduction/
@@ -15,45 +15,107 @@ hero:
       link: https://github.com/zeen-lang/zeen
 ---
 
+import Benchmark from '../../components/Benchmark.astro';
+import CodeSample from '../../components/CodeSample.astro';
 import Icon from '../../components/Icon.astro';
-import FlowSteps from '../../components/FlowSteps.astro';
 import ScrollReveal from '../../components/ScrollReveal.astro';
+import { comptimeExample } from '../../data/landing';
 
 <section class="zn-features">
 	<h2 class="zn-features__title" data-reveal>Language features</h2>
 
-	<div class="zn-feature-grid">
-		<article class="zn-feature-card" data-reveal>
-			<div class="zn-feature-card__head">
-				<Icon name="speed" size={22} class="zn-feature-card__icon" />
-				<h3 class="zn-feature-card__title">Native performance</h3>
+	<div class="zn-feature-list">
+		<article class="zn-feature-row" data-reveal>
+			<div class="zn-feature-row__copy">
+				<div class="zn-feature-row__head">
+					<Icon name="speed" size={22} class="zn-feature-row__icon" />
+					<h3 class="zn-feature-row__title">Native performance</h3>
+				</div>
+				<p class="zn-feature-row__body">Zeen compiles through LLVM to a native binary. There is no interpreter, no garbage collector and no hidden runtime overhead.</p>
+				<p class="zn-feature-row__body">The benchmark builds a binary tree of 524,287 nodes, then walks it and frees every node. The same program is written for each language and measured on the same machine.</p>
 			</div>
-			<p class="zn-feature-card__body">Built on LLVM, Zeen compiles to optimized native code with the performance you expect from a systems language.</p>
+
+			<Benchmark />
 		</article>
 
-		<article class="zn-feature-card" data-reveal>
-			<div class="zn-feature-card__head">
-				<Icon name="tune" size={22} class="zn-feature-card__icon" />
-				<h3 class="zn-feature-card__title">Direct control</h3>
+		<article class="zn-feature-row zn-feature-row--flip" data-reveal>
+			<div class="zn-feature-row__copy">
+				<div class="zn-feature-row__head">
+					<Icon name="swap_horiz" size={22} class="zn-feature-row__icon" />
+					<h3 class="zn-feature-row__title">Ownership moves</h3>
+				</div>
+				<p class="zn-feature-row__body">Every value has one owner. Assigning it to another binding or passing it to a function moves the value, and the old binding can no longer be read. Using it again is a compile error.</p>
+				<p class="zn-feature-row__body">When the last owner goes out of scope, the value is dropped. No <code>free</code> calls and no garbage collector.</p>
 			</div>
-			<p class="zn-feature-card__body">No unnecessary restrictions. Zeen gives you direct control over your data, memory and program flow.</p>
+
+			<figure class="zn-proof zn-feature-row__panel">
+				<figcaption class="zn-proof__head">
+					<code>use_after_move</code>
+					<span class="zn-proof__tag">error</span>
+				</figcaption>
+				<pre class="zn-proof__code"><code>const lang = String.from("Zeen");
+const alias = lang;
+@println("{}", lang);</code></pre>
+				<p class="zn-proof__message">use of moved value <code>lang</code>, the value was moved into <code>alias</code></p>
+			</figure>
 		</article>
 
-		<article class="zn-feature-card" data-reveal>
-			<div class="zn-feature-card__head">
-				<Icon name="swap_horiz" size={22} class="zn-feature-card__icon" />
-				<h3 class="zn-feature-card__title">Move semantics</h3>
+		<article class="zn-feature-row" data-reveal>
+			<div class="zn-feature-row__copy">
+				<div class="zn-feature-row__head">
+					<Icon name="tune" size={22} class="zn-feature-row__icon" />
+					<h3 class="zn-feature-row__title">Direct control</h3>
+				</div>
+				<p class="zn-feature-row__body">Zeen leaves data, memory and program flow under your control. Raw pointers, a replaceable allocator and C interop are part of the language, not an add-on.</p>
+				<p class="zn-feature-row__body">You decide when memory is allocated and released. The compiler still tracks moves and drops, so the same buffer is not freed twice.</p>
 			</div>
-			<p class="zn-feature-card__body">Ownership moves between bindings and drops run where the value dies. Memory is released predictably, with no garbage collector and no borrow checker.</p>
+
+			<dl class="zn-spec zn-feature-row__panel">
+				<div><dt>Pointers</dt><dd>&#42;T, &#42;const T, [&#42;]T</dd></div>
+				<div><dt>Allocator</dt><dd>replaceable at runtime</dd></div>
+				<div><dt>C interop</dt><dd>direct FFI</dd></div>
+				<div><dt>Borrow checker</dt><dd>none</dd></div>
+				<div><dt>Restrictions</dt><dd>none on data or flow</dd></div>
+			</dl>
 		</article>
 
-		<article class="zn-feature-card" data-reveal>
-			<div class="zn-feature-card__head">
-				<Icon name="data_object" size={22} class="zn-feature-card__icon" />
-				<h3 class="zn-feature-card__title">Compile time</h3>
+		<article class="zn-feature-row zn-feature-row--flip" data-reveal>
+			<div class="zn-feature-row__copy">
+				<div class="zn-feature-row__head">
+					<Icon name="data_object" size={22} class="zn-feature-row__icon" />
+					<h3 class="zn-feature-row__title">Compile time</h3>
+				</div>
+				<p class="zn-feature-row__body">Constants, functions, blocks and structs can run during the build. The comptime engine runs them and splices the result into the program.</p>
+				<p class="zn-feature-row__body">The example below generates a whole struct at compile time and prints its fields at runtime.</p>
 			</div>
-			<p class="zn-feature-card__body">Constants, functions, blocks and structs run during the build. The comptime engine splices their results into the program.</p>
+
+			<CodeSample class="zn-feature-row__panel" title="pair.zn" program={comptimeExample} />
 		</article>
+	</div>
+</section>
+
+<section class="zn-tools" data-reveal>
+	<h2 class="zn-tools__title">Ready to use</h2>
+	<p class="zn-tools__lead">The release archive ships with a language server, editor plugins and Zora.</p>
+
+	<div class="zn-tools__grid">
+		<a class="zn-tool" href="/toolchain/editors-plugins/">
+			<h3 class="zn-tool__name">Editors Plugins / LSP</h3>
+			<p class="zn-tool__body">Diagnostics, completion, hover and formatting over standard LSP, with official VS Code and Neovim plugins.</p>
+			<span class="zn-tool__more">Set up an editor <Icon name="chevron_right" size={16} /></span>
+		</a>
+
+		<a class="zn-tool" href="/toolchain/package-manager/">
+			<h3 class="zn-tool__name">Package Manager</h3>
+			<p class="zn-tool__body">Zora creates projects, resolves git dependencies, builds, runs and tests them from one manifest.</p>
+			<span class="zn-tool__more">Read the Zora guide <Icon name="chevron_right" size={16} /></span>
+		</a>
+
+		<a class="zn-tool" href="#">
+			<h3 class="zn-tool__name">Formatter</h3>
+			<p class="zn-tool__body">Zeen code is formatted by the language server, so the style stays the same across editors.</p>
+			<span class="zn-tool__more">Read the guide <Icon name="chevron_right" size={16} /></span>
+		</a>
 	</div>
 </section>
 
@@ -61,7 +123,7 @@ import ScrollReveal from '../../components/ScrollReveal.astro';
 	<h2 class="zn-oss__title">Zeen is Open Source</h2>
 	<div class="zn-oss__card">
 		<div class="zn-oss__text">
-			<p class="zn-oss__body">Zeen is an open source programming language and contributions from the community are welcome! If you want to help out, check the <a href="https://github.com/zeen-lang/zeen/blob/main/CONTRIBUTING.md">Contribution Guide</a> to learn how to make your contribution to it.</p>
+			<p class="zn-oss__body">Zeen is an open source programming language and contributions from the community are welcome. If you want to help out, check the <a href="https://github.com/zeen-lang/zeen/blob/main/CONTRIBUTING.md">Contribution Guide</a> to learn how to make your contribution to it.</p>
 			<p class="zn-oss__body">You can report a bug or suggest improvements on the <a href="https://github.com/zeen-lang/zeen/issues">Issues</a> page. Use one of the templates and describe the problem in detail. Before reporting a security vulnerability, check <a href="https://github.com/zeen-lang/zeen/blob/main/SECURITY.md">SECURITY.md</a>.</p>
 			<p class="zn-oss__body">Zeen's compiler, standard library, LSP server and package manager (Zora) are licensed under the Apache 2.0 license. Feel free to read, fork and ship it.</p>
 		</div>
@@ -75,5 +137,4 @@ import ScrollReveal from '../../components/ScrollReveal.astro';
 	</div>
 </section>
 
-<FlowSteps />
 <ScrollReveal />
