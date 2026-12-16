@@ -1,14 +1,14 @@
 ---
 version: 0.8.0
 date: 2026-12-16
-description: Formatter, short enum variants, const addresses and Result fallbacks with the error.
+description: Formatter, short enum variants, const addresses and Result fallbacks.
 ---
 
-This release adds `zeen-fmt`, short enum variants, `&const` and error payloads in `Result.unwrap_or_else`. A block whose last statement diverges now satisfies its return type, and LSP completion after `.` resolves imported and core types and filters by the typed prefix. Taking the address of a `const` binding stays const, and the standard library uses mutable bindings where it writes through pointers.
+Added `zeen-fmt`, short enum variants, `&const`, error payloads in `Result.unwrap_or_else`, diverging blocks with never statements and LSP completion after `.`. `&` on a `const` binding gives `*const`, and `std` uses `let` where it writes through pointers.
 
 ## Formatter
 
-`zeen-fmt` formats `.zn` files according to the [Style Guide](/toolchain/style-guide/). The [Formatter](/toolchain/formatter/) page lists its flags. It ships in release archives, and the language server uses it for document formatting.
+`zeen-fmt` formats `.zn` files to the [Style Guide](/toolchain/style-guide/). Flags are listed on the [Formatter](/toolchain/formatter/) page. It ships in release archives and the LSP uses it for formatting.
 
 ```bash
 zeen-fmt src/
@@ -16,11 +16,11 @@ zeen-fmt --check src/
 zeen-fmt --emit stdout src/main.zn
 ```
 
-`--check` prints a diff and exits with status 1 when a file needs formatting. `--emit stdout` prints formatted sources without writing, and the default writes changed files in place. Directories are walked recursively and only `.zn` files are considered.
+`--check` prints a diff and exits 1 for unformatted files. `--emit stdout` prints without writing. Directories are walked recursively for `.zn` files.
 
 ## Short enum variants
 
-Variants can use the short `.Variant` form when the expected enum type is known. Empty variants, single-value payloads and struct payloads all have it:
+`.Variant` works when the expected type is an enum, for empty, single-value and struct payloads:
 
 ```zn
 enum Status {
@@ -50,7 +50,7 @@ fn main() {
 }
 ```
 
-The type comes from annotations, function arguments, `return`, struct fields, array elements, `if` and `switch` branches, `Option.Some` and `Result.Ok` payloads, or `@as`. `==` and `!=` accept the short form on either side for enums without payload. Without an expected enum type, write the full `Status.active` form. [Enums](/functions-closures/enums/) lists the contexts and the diagnostic for a missing type.
+The type comes from context: annotations, arguments, `return`, fields, array elements, branches, `Option.Some`/`Result.Ok` payloads and `@as`. `==` and `!=` accept short variants on either side for payload-free enums. Without an expected enum type, use `Status.active`. [Enums](/functions-closures/enums/) covers the diagnostic.
 
 ## `&const` and const pointers
 
@@ -72,7 +72,7 @@ zeen::typechecker::mismatch
   × expected type `*String`, but found `*const String`
 ```
 
-Use `let` for a binding the callee writes through. To ask for a const pointer from any expression, including a `let` binding or a mutable value, write `&const expr`. It always gives `*const T` and does not convert to a mutable pointer:
+Use `let` for a binding the callee writes through. `&const expr` gives `*const T` from any expression, including a `let` binding or mutable value:
 
 ```zn
 fn main() {
@@ -85,11 +85,11 @@ fn main() {
 }
 ```
 
-[Pointers](/language-basics/pointers/) covers the full set of pointer rules.
+[Pointers](/language-basics/pointers/) covers the full pointer rules.
 
 ## Result fallbacks
 
-`Result.unwrap_or_else` passes the `Err` payload to its closure, so the fallback can use the error value. The closure takes `CallableOnce(E) T`. `Option.unwrap_or_else` still calls a closure with no arguments.
+`Result.unwrap_or_else` passes the `Err` payload to its closure as `CallableOnce(E) T`. `Option.unwrap_or_else` takes no arguments.
 
 ```zn
 fn divide(a: i32, b: i32) Result[i32, i32] {
@@ -111,7 +111,7 @@ fn main() {
 
 ## Never statements
 
-A statement with a never expression, such as `@panic("unreachable");`, makes the whole block diverge. A closure or function can end in that block and still match its result type:
+A statement with a never expression such as `@panic("unreachable");` makes its block diverge. A function or closure can end in that block and still match its result type:
 
 ```zn
 fn pick(fail: bool) Result[i32, i32] {
@@ -132,14 +132,14 @@ fn main() {
 
 ## LSP
 
-Completion after `.` now includes methods and fields from imported modules and core types, and filters by the prefix typed after the dot. Semantic highlighting covers `&const` and short enum variants as well.
+Completion after `.` includes methods and fields from imported modules and core types, filtered by the typed prefix. Semantic highlighting covers `&const` and short enum variants.
 
 ## Fixes
 
-- Taking `&` of a `const` binding no longer coerces to a mutable pointer.
-- Generic function items used as values now instantiate with the expected type.
-- Taking the address of a function value materializes a temporary and compiles.
-- `std.http` and `std.time` use mutable bindings where they write through pointers, and `SystemTime.now()` works on Windows.
+- `&` on a `const` binding no longer coerces to a mutable pointer.
+- Generic function items used as values instantiate from the expected type.
+- Taking the address of a function value compiles.
+- `std.http` and `std.time` use `let` where they write through pointers. `SystemTime.now()` works on Windows.
 
 ## Full changelog
 
