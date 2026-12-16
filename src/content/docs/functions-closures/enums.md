@@ -5,7 +5,7 @@ description: Enum variants, payload extraction, tags, methods, Copy and Drop rul
 
 ## Variants
 
-An enum is a full type, like a struct: it takes generics and gets methods and `implement` blocks. A variant has one of three shapes: empty, a single value or an anonymous struct. Every variant is public.
+An enum is a type like a struct. It takes generics, methods and `implement` blocks. Each variant is empty, holds a single value or an anonymous struct, and is public.
 
 ```zn
 enum Value {
@@ -31,7 +31,63 @@ fn main() {
 }
 ```
 
-Struct payload fields are public and carry no methods of their own. An empty variant is used bare, while a payload variant needs its value. `Outcome` shows the generic form, which is how `Option` and `Result` are defined in core.
+Payload fields are public. An empty variant is used bare, while a payload variant takes a value. `Outcome` shows the generic form used by `Option` and `Result`.
+
+## Short variants
+
+When the expected type is an enum, write `.Variant` instead of `Type.Variant`. This works for empty variants, single-value payloads and struct payloads:
+
+```zn
+enum Status {
+  active,
+  idle,
+  code: i32,
+  point: {
+    x: i32,
+    y: i32,
+  },
+}
+
+fn main() {
+  const status: Status = .active;
+  const idle: Status = .idle;
+  const code: Status = .code(7);
+  const point: Status = .point { .x = 1, .y = 2 };
+  const many: [2]Status = { .active, .idle };
+  const chosen: Status = if (true) .active else .idle;
+
+  @println("{} {} {}", @enumTag(status), @enumTag(idle), @enumTag(many[0]));
+  @println("{} {} {}", code.code, point.point.x, @enumTag(chosen));
+}
+```
+
+The expected type comes from:
+
+- `const` or `let` annotations, function arguments and `return`
+- struct-init fields and array elements
+- `if` and `switch` branches
+- `Option.Some` and `Result.Ok` payloads
+- `@as` and generic annotations such as `const opt: Option[i32] = .Some(1);`
+
+`==` and `!=` accept the short form on either side for enums without payload, taking the type from the other operand:
+
+```zn
+enum Color {
+  red,
+  green,
+  blue,
+}
+
+fn main() {
+  const color: Color = .green;
+
+  @println("{} {}", color == .green, .red != color);
+}
+```
+
+Only enums without payload support `==` and `!=`. Compare payload enums through `switch` or `@enumTag`.
+
+Without an expected enum type, or with a non-enum type, use the full `Color.green` form. `const color = .green;` fails with `zeen::typechecker::anonymous_enum_variant_needs_context`, which suggests annotating the type.
 
 ## Extraction
 
@@ -51,17 +107,17 @@ fn main() {
 ```
 
 :::caution[Wrong variant in Release]
-Reading a variant that the value does not hold is a tag mismatch. Debug checks the tag and panics:
+Reading a variant the value does not hold is a tag mismatch. Debug checks the tag and panics:
 
 ```text
 *> thread "main" panicked:
 enum tag mismatch: requested tag `1` but found `0`
 ```
 
-Release runs no check and reads the wrong memory, so the result is undefined. Use `switch` when the variant is not known in advance.
+Release skips the check and reads the wrong memory, so use `switch` when the variant is not known.
 :::
 
-`switch` is the safe way to read a payload. Each arm binds it to a name, and empty variants match by name:
+`switch` is safe. It must cover every variant and works as a statement or expression. [Switch](/functions-closures/switch/) covers patterns, ranges and guards.
 
 ```zn
 enum Value {
@@ -84,9 +140,7 @@ fn main() {
 }
 ```
 
-The arms have to cover every variant. `switch` works as a statement and as an expression. [Switch](/functions-closures/switch/) covers patterns, ranges and guards.
-
-With `&` an arm binds a `*Payload` pointer into the enum instead of moving the payload out:
+With `&`, an arm binds a `*Payload` pointer instead of moving the payload out:
 
 ```zn
 enum Book {
@@ -102,7 +156,7 @@ fn main() {
 }
 ```
 
-`&_` discards a payload safely. Bare `_` moves it into a dead local and drops it, which is a hard error for a payload that needs dropping:
+`&_` discards a payload safely. Bare `_` tries to drop it and fails for payloads that need a drop:
 
 ```text
 zeen::mir::discard_drop_payload
@@ -126,11 +180,11 @@ fn main() {
 }
 ```
 
-`@variantCount(T)` returns how many variants the enum has, and `@variantNames(T)` returns their names as `[N][]const char`. An empty-only enum is `Copy`, implements `Display`, `Debug` and `==`, and prints its variant name. A value-carrying enum has none of those, so compare it through `switch` or `@enumTag`; `==` on one reports `zeen::typecheck::enum_not_comparable`.
+`@variantCount(T)` returns the variant count, and `@variantNames(T)` returns their names as `[N][]const char`. An empty-only enum is `Copy`, implements `Display`, `Debug` and `==`, and prints its variant name. A payload enum cannot use `==` (`zeen::typecheck::enum_not_comparable`) and needs `switch` or `@enumTag`.
 
 ## Methods
 
-Enums take the same `self` receivers as structs, and methods can live in the body or in an `implement` block:
+Enums use the same `self` receivers as structs. Methods can live in the body or in an `implement` block:
 
 ```zn
 enum Counter {
@@ -154,7 +208,7 @@ fn main() {
 }
 ```
 
-`Self` is the enum type. A generic enum gets an `implement` with the owner generics, and methods can return `Self` or the concrete enum type:
+`Self` is the enum type. A generic enum gets an `implement` with its generics, and methods can return `Self` or the concrete enum type:
 
 ```zn
 enum Maybe[T] {
@@ -216,7 +270,7 @@ fn main() {
 
 ## Copy and Drop
 
-An enum derives `Copy` on its own: it is `Copy` when every payload is, and move-only otherwise. `implement Copy : Foo {}` marks an enum with a move-only payload copyable, so use it only where copying is safe:
+An enum is `Copy` when every payload is. `implement Copy : Foo {}` forces it on an enum with a move-only payload, so use it only when copying is safe:
 
 ```zn
 enum Book {
@@ -231,7 +285,7 @@ fn main() {
 }
 ```
 
-This version moves `a` into `b`, and reading `a` afterwards reports `zeen::dataflow::use_after_move`.
+Here `a` is moved into `b`. Reading `a` after the move reports `zeen::dataflow::use_after_move`.
 
 An enum needs a drop when any payload needs one, unless `Drop` is implemented explicitly:
 
@@ -255,4 +309,4 @@ fn main() {
 }
 ```
 
-Without an explicit `Drop`, the compiler generates one that switches on the tag and drops the live payload. An empty-only enum stores just the `u8` tag. A type with an explicit `Drop` cannot give a payload away by value, because the partial value would skip the custom drop; that read reports `zeen::typecheck::enum_extract_from_drop`. Borrow with `&` instead.
+Without an explicit `Drop`, the compiler drops the live payload by tag. An empty-only enum stores just the `u8` tag. A type with an explicit `Drop` cannot give a payload away by value (that reports `zeen::typecheck::enum_extract_from_drop`), so borrow with `&` instead.

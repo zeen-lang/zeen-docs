@@ -205,4 +205,4 @@ fn main() {
 }
 ```
 
-`&` needs a place such as a binding or a field. `*` on a pointer reads the value, and writing through the pointer needs a mutable `*T`.
+`&` takes a binding, field, literal or other expression. `*` on a pointer reads the value, and writing through the pointer needs a mutable `*T`.

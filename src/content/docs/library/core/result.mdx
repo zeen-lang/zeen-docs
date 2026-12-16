@@ -40,7 +40,7 @@ import { Badge, Card } from '@astrojs/starlight/components';
   pub fn unwrap_or(self, default: T) T;
   ```
   ```zn
-  pub fn unwrap_or_else[F: CallableOnce() T](self, f: F) T;
+  pub fn unwrap_or_else[F: CallableOnce(E) T](self, f: F) T;
   ```
   ```zn
   pub fn expect(self, msg: []const char) T;
@@ -80,3 +80,25 @@ import { Badge, Card } from '@astrojs/starlight/components';
   **Interfaces:**
   - `core.ops` : `Copy` (when `T` and `E` are `Copy`)
 </Card>
+
+`unwrap_or_else` passes the `Err` payload to the closure, so the fallback can use the error value:
+
+```zn
+fn divide(a: i32, b: i32) Result[i32, i32] {
+  if (b == 0)
+    return Result.Err(-1);
+
+  return Result.Ok(a / b);
+}
+
+fn main() {
+  const value = divide(7, 0).unwrap_or_else(|error| {
+    @println("error: {}", error);
+    return 0;
+  });
+
+  @println("value: {}", value);
+}
+```
+
+`Option.unwrap_or_else` is different: its closure takes no arguments and runs on `None`.

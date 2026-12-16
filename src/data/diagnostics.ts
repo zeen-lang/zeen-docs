@@ -288,6 +288,14 @@ fn main() {}`
     example: `struct Point {\n  x: i32,\n  y: i32,\n}\n\nfn main() {\n  const p = .{ .x = 1, .y = 2 };\n\n  @println("{}", p.x);\n}`,
   },
   {
+    code: 'zeen::typechecker::anonymous_enum_variant_needs_context',
+    severity: 'error',
+    stage: 'zeen-typecheck',
+    message: 'Cannot infer the enum type of `.active`, expected an enum.',
+    help: 'Annotate the type, for example `let x: Status = .active;`.',
+    example: `enum Status {\n  active,\n  idle,\n}\n\nfn main() {\n  const status = .active;\n}`,
+  },
+  {
     code: 'zeen::typechecker::arg_count_mismatch',
     severity: 'error',
     stage: 'zeen-typecheck',

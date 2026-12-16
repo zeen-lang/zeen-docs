@@ -21,9 +21,40 @@ fn main() {
 }
 ```
 
-`&` needs a place, so `&123` is rejected while `&num` and `&value.field` work. `*T` converts to `*const T` on its own, which is why a function that only reads takes `*const T` and accepts both.
+`&` works on a binding, a field or a literal such as `123`, which gets a temporary. `*T` converts to `*const T` on its own, which is why a function that only reads takes `*const T` and accepts both.
 
 The binding decides the pointer type: `&` on a `let` value gives `*T`, and `&` on a `const` value gives `*const T`. A `*const T` cannot stand in for `*T`, so a write through it is rejected. This is why `@memset(&buffer, 0)` needs `let buffer`: a const array gives `*const [N]u8`, which is not a writable destination.
+
+The same rule catches API calls that need a mutable pointer. Here `buf` is `const`, so `&buf` has type `*const String` while `read_line` expects `*String`:
+
+```zn
+use std.io;
+use std.string;
+
+fn main() {
+  const buf = String.new();
+  Stdin.read_line(&buf);
+}
+```
+
+```text
+zeen::typechecker::mismatch
+
+  × expected type `*String`, but found `*const String`
+```
+
+Make the binding `let buf` when the callee writes into it. To ask for a const pointer explicitly, write `&const expr`. It gives `*const T` from any expression, including a `let` binding or a mutable value, and makes the read-only intent visible at the call site:
+
+```zn
+fn main() {
+  let value = 123;
+  value += 1;
+
+  const constant: *const i32 = &const value;
+
+  @println("{}", *constant);
+}
+```
 
 ## Dereference
 
