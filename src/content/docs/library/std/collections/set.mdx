@@ -23,6 +23,14 @@ import { Badge, Card } from '@astrojs/starlight/components';
 > }
 > ```
 
+:::caution[Pointer invalidation]
+This can reallocate and invalidate pointers from `get` and `slot`, and the iterator from `iter`:
+
+- `insert`
+
+`remove` shifts entries inside a bucket. The compiler does not check this, and the rule also covers pointers from functions or stored in fields.
+:::
+
 ## Structures
 <Card title="HashSet[T: Hash + Eq]">
   Hash set with separate chaining

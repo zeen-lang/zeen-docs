@@ -24,6 +24,17 @@ import { Badge, Card } from '@astrojs/starlight/components';
 > }
 > ```
 
+:::caution[Pointer invalidation]
+`ChannelState.items` is a `Deque[T]`. These channel methods can reallocate or move its elements, invalidating pointers and slices into it:
+
+- `send`
+- `try_send`
+- `recv`
+- `try_recv`
+
+The compiler does not check this, and the rule also covers pointers from functions or stored in fields.
+:::
+
 ## Structures
 <Card title="Mutex[T]">
   Mutual exclusion lock protecting shared data

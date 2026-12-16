@@ -10,6 +10,15 @@ import { Badge, Card } from '@astrojs/starlight/components';
 
 > Max-heap over ordered items.
 
+:::caution[Pointer invalidation]
+These can invalidate a pointer from `peek`:
+
+- `push`
+- `pop`
+
+`push` can reallocate the underlying list and reorder elements. `pop` removes the root and reorders the rest. The compiler does not check this, and the rule also covers pointers from functions or stored in fields.
+:::
+
 ## Structures
 <Card title="BinaryHeap[T: Ord]">
   Max-heap over ordered items

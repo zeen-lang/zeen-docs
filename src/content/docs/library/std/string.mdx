@@ -24,6 +24,20 @@ import { Badge, Card } from '@astrojs/starlight/components';
 > }
 > ```
 
+:::caution[Pointer invalidation]
+These can reallocate and invalidate pointers from `get_ptr`, slices from `trim`, `trim_start`, `trim_end` and `to_bytes`, and `RuneIter` from `runes`:
+
+- `push`
+- `push_str`
+- `push_string`
+- `push_rune`
+- `push_runes`
+- `insert`
+- `replace`
+
+The compiler does not check this, and the rule also covers pointers from functions or stored in fields.
+:::
+
 ## Structures
 
 <Card title="String">

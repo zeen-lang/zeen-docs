@@ -25,6 +25,20 @@ import { Badge, Card } from '@astrojs/starlight/components';
 > }
 > ```
 
+:::caution[Pointer invalidation]
+These can reallocate and invalidate pointers from `get_ptr`, slices from `slice`, `Index`/`IndexPtr` values, and iterators from `iter` or `iter_mut`:
+
+- `push`
+- `insert`
+- `append`
+- `extend`
+- `resize`
+- `reserve`
+- `shrink_to_fit`
+
+`insert` when it fits, `sort`, `sort_by`, `reverse`, `swap`, `remove`, `swap_remove` and `clear` move or replace elements without reallocating. The compiler does not check this, and the rule also covers pointers from functions or stored in fields. Custom containers follow their own rules and are not covered.
+:::
+
 ## Structures
 
 <Card title="List[T]">

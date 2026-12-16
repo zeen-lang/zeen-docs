@@ -10,6 +10,17 @@ import { Badge, Card } from '@astrojs/starlight/components';
 
 > Double ended queue with constant time ends.
 
+:::caution[Pointer invalidation]
+These can reallocate or move elements and invalidate pointers from `front`, `back`, `get` and `get_mut`:
+
+- `push_front`
+- `push_back`
+- `pop_front`
+- `pop_back`
+
+`pop_front` and `pop_back` move elements between the internal lists when one side is empty. The compiler does not check this, and the rule also covers pointers from functions or stored in fields.
+:::
+
 ## Structures
 <Card title="Deque[T]">
   Double ended queue

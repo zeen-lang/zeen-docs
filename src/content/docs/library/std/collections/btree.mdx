@@ -10,6 +10,20 @@ import { Badge, Card } from '@astrojs/starlight/components';
 
 > Sorted map and set.
 
+:::caution[Pointer invalidation]
+In `BTreeMap`, these can reallocate or shift entries, invalidating pointers from `get` and `get_mut`, and iterators from `keys` and `values`:
+
+- `insert`
+- `remove`
+
+In `BTreeSet`, these can reallocate or shift entries, invalidating the iterator from `iter`:
+
+- `insert`
+- `remove`
+
+The compiler does not check this, and the rule also covers pointers from functions or stored in fields.
+:::
+
 ## Structures
 <Card title="BTreeMap[K: Ord, V]">
   Sorted map keyed by ordered keys

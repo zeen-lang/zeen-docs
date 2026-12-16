@@ -28,6 +28,16 @@ import { Badge, Card } from '@astrojs/starlight/components';
 > }
 > ```
 
+:::caution[Pointer invalidation]
+These can reallocate and invalidate pointers from `get`, `get_mut`, `slot` and `value_at`, and iterators from `iter` or `iter_mut`:
+
+- `insert`
+- `push_entry`
+- `entry` with `or_insert` or `or_insert_with` when it inserts
+
+`remove` and `remove_entry` shift entries inside a bucket. The compiler does not check this, and the rule also covers pointers from functions or stored in fields.
+:::
+
 ## Structures
 <Card title="HashMap[K: Hash + Eq, V]">
   Hash map with separate chaining
