@@ -1,0 +1,146 @@
+---
+version: 0.8.0
+date: 2026-12-16
+description: Formatter, short enum variants, const addresses and Result fallbacks with the error.
+---
+
+This release adds `zeen-fmt`, short enum variants, `&const` and error payloads in `Result.unwrap_or_else`. A block whose last statement diverges now satisfies its return type, and LSP completion after `.` resolves imported and core types and filters by the typed prefix. Taking the address of a `const` binding stays const, and the standard library uses mutable bindings where it writes through pointers.
+
+## Formatter
+
+`zeen-fmt` formats `.zn` files according to the [Style Guide](/toolchain/style-guide/). The [Formatter](/toolchain/formatter/) page lists its flags. It ships in release archives, and the language server uses it for document formatting.
+
+```bash
+zeen-fmt src/
+zeen-fmt --check src/
+zeen-fmt --emit stdout src/main.zn
+```
+
+`--check` prints a diff and exits with status 1 when a file needs formatting. `--emit stdout` prints formatted sources without writing, and the default writes changed files in place. Directories are walked recursively and only `.zn` files are considered.
+
+## Short enum variants
+
+Variants can use the short `.Variant` form when the expected enum type is known. Empty variants, single-value payloads and struct payloads all have it:
+
+```zn
+enum Status {
+  active,
+  idle,
+  code: i32,
+  point: {
+    x: i32,
+    y: i32,
+  },
+}
+
+enum Color {
+  red,
+  green,
+  blue,
+}
+
+fn main() {
+  const status: Status = .active;
+  const code: Status = .code(7);
+  const point: Status = .point { .x = 1, .y = 2 };
+  const color: Color = .green;
+  const same = color == .green;
+
+  @println("{} {} {} {}", @enumTag(status), code.code, point.point.x, same);
+}
+```
+
+The type comes from annotations, function arguments, `return`, struct fields, array elements, `if` and `switch` branches, `Option.Some` and `Result.Ok` payloads, or `@as`. `==` and `!=` accept the short form on either side for enums without payload. Without an expected enum type, write the full `Status.active` form. [Enums](/functions-closures/enums/) lists the contexts and the diagnostic for a missing type.
+
+## `&const` and const pointers
+
+`&` on a `const` binding gives `*const T`, so it cannot pass where `*T` is expected:
+
+```zn
+use std.io;
+use std.string;
+
+fn main() {
+  const buf = String.new();
+  Stdin.read_line(&buf);
+}
+```
+
+```text
+zeen::typechecker::mismatch
+
+  × expected type `*String`, but found `*const String`
+```
+
+Use `let` for a binding the callee writes through. To ask for a const pointer from any expression, including a `let` binding or a mutable value, write `&const expr`. It always gives `*const T` and does not convert to a mutable pointer:
+
+```zn
+fn main() {
+  let value = 123;
+  value += 1;
+
+  const constant: *const i32 = &const value;
+
+  @println("{}", *constant);
+}
+```
+
+[Pointers](/language-basics/pointers/) covers the full set of pointer rules.
+
+## Result fallbacks
+
+`Result.unwrap_or_else` passes the `Err` payload to its closure, so the fallback can use the error value. The closure takes `CallableOnce(E) T`. `Option.unwrap_or_else` still calls a closure with no arguments.
+
+```zn
+fn divide(a: i32, b: i32) Result[i32, i32] {
+  if (b == 0)
+    return Result.Err(-1);
+
+  return Result.Ok(a / b);
+}
+
+fn main() {
+  const value = divide(7, 0).unwrap_or_else(|error| {
+    @println("error: {}", error);
+    return 0;
+  });
+
+  @println("value: {}", value);
+}
+```
+
+## Never statements
+
+A statement with a never expression, such as `@panic("unreachable");`, makes the whole block diverge. A closure or function can end in that block and still match its result type:
+
+```zn
+fn pick(fail: bool) Result[i32, i32] {
+  if (fail)
+    return Result.Err(-1);
+
+  Result.Ok(7)
+}
+
+fn main() {
+  const value = pick(false).unwrap_or_else(|_error| {
+    @panic("unreachable");
+  });
+
+  @println("{}", value);
+}
+```
+
+## LSP
+
+Completion after `.` now includes methods and fields from imported modules and core types, and filters by the prefix typed after the dot. Semantic highlighting covers `&const` and short enum variants as well.
+
+## Fixes
+
+- Taking `&` of a `const` binding no longer coerces to a mutable pointer.
+- Generic function items used as values now instantiate with the expected type.
+- Taking the address of a function value materializes a temporary and compiles.
+- `std.http` and `std.time` use mutable bindings where they write through pointers, and `SystemTime.now()` works on Windows.
+
+## Full changelog
+
+https://github.com/zeen-lang/zeen/compare/v0.7.0...v0.8.0
