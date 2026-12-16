@@ -67,9 +67,11 @@ export default defineConfig({
 					label: 'Toolchain',
 					items: [
 						{ label: 'Compiler', slug: 'toolchain/compiler' },
-						{ label: 'Linking', slug: 'toolchain/linking' },
 						{ label: 'Editors Plugins', slug: 'toolchain/editors-plugins' },
 						{ label: 'Package Manager', slug: 'toolchain/package-manager' },
+						{ label: 'Formatter', slug: 'toolchain/formatter' },
+						{ label: 'Style Guide', slug: 'toolchain/style-guide' },
+						{ label: 'Linking', slug: 'toolchain/linking' },
 					],
 				},
 
