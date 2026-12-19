@@ -1,0 +1,14 @@
+---
+version: 0.8.2
+date: 2026-12-19
+description: Formatter fixes for switch patterns and escaped char literals.
+---
+
+## Fixes
+
+- `zeen-fmt` keeps quotes around string patterns in `switch` and preserves comments inside `switch` arms.
+- Char and byte char patterns escape special characters (`'\n'`, `'\t'`, `'\\'`). Byte chars keep the `b` prefix, and bytes above `0x7E` print as `\xNN`.
+
+## Full changelog
+
+https://github.com/zeen-lang/zeen/compare/v0.8.0...v0.8.2
